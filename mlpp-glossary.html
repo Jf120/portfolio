@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Case Study: MLPP (Mayan Language Preservation Project) — Web Development Internship on mayanlanguages.wiki featuring Drupal, Views Bulk Operations, frontend cleanup, and an interactive Data Audit Mini-App.">
-  <meta name="keywords" content="MLPP, Mayan Language Preservation Project, mayanlanguages.wiki, Drupal, Views Bulk Operations, PHP, Web Development Intern, Jorge Flores">
-  <title>MLPP Glossary &amp; Audit Case Study | jafc.portfolio() — Jorge Flores</title>
+  <meta name="description" content="Case Study: Mayan Language Preservation Project (mayanlanguages.wiki) — Fall 2026 Web Development Internship featuring a public Interactive Anatomical Model, Multilingual Translation &amp; Media Coverage Analytics across 13+ languages, Data Integrity Audit Tool with hook_entity_presave + VBO sanitization, and Frontend Simplification.">
+  <meta name="keywords" content="MLPP, Mayan Language Preservation Project, mayanlanguages.wiki, Drupal, Views, Views Bulk Operations, Entity Reference, Asset Injector, hook_entity_presave, PHP, Twig, CSS Grid, Jorge Flores">
+  <title>MLPP Glossary &amp; Anatomical Model Case Study | jafc.portfolio() — Jorge Flores</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,6 @@
   <link rel="stylesheet" href="./css/pages.css">
   <script defer src="./js/utils.js"></script>
   <script defer src="./js/components.js"></script>
-  <script defer src="./js/mini-apps.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -32,31 +31,37 @@
             <a class="breadcrumb-link" href="./projects.html">← All Projects</a>
             <a class="breadcrumb-link" href="./projects.html?category=engineering">Engineering Builds</a>
           </div>
-          <span class="eyebrow">Case Study 03 // Web Development Internship</span>
-          <h1>MLPP Glossary &amp; Data Audit</h1>
+          <span class="eyebrow">Case Study 03 // Fall 2026 Web Development Internship</span>
+          <h1>Mayan Language Preservation Project</h1>
 
           <p class="page-hero-lead" data-jargon-view="off">
-            I'm helping preserve Mayan languages online at
-            <a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki</a>.
-            When I started my internship, their progress charts showed up blank. Invisible leftover
-            formatting in the database was fooling the site. I cleaned out the junk data, redesigned the
-            pages, and added live percentage trackers for each dictionary.
+            The Mayan Language Preservation Project runs an open-access digital dictionary at
+            <a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki</a>
+            supporting 13+ languages—including Kʼicheʼ, Qʼeqchiʼ, Mam, Kaqchikel, Qʼanjobʼal, Chuj, Akateko,
+            Ixil, Achi, Poqomam, Poqomchiʼ, Spanish, and English. During my Fall 2026 internship, I unlocked
+            an interactive body-part diagram for the public, built a live dashboard tracking 2,000+ words across
+            every language, and created an audit tool that automatically cleans out invisible formatting bugs.
           </p>
 
           <p class="page-hero-lead" data-jargon-view="on">
-            Core web engineering for the <strong>Mayan Language Preservation Project</strong>
-            (<a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki</a>).
-            I redesigned the frontend, simplified messy legacy HTML, and used Drupal Views Bulk Operations
-            to clear empty markup breaking backend reporting so researchers can track translation and media
-            percentages accurately.
+            During my Fall 2026 internship with the <strong>Mayan Language Preservation Project</strong>
+            (<a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki</a>),
+            I re-architected the public interactive anatomical model (<code>/anatomical-model</code>) using
+            relational <code>field_word</code> Entity References and a 16-field localized Views Attachment UI,
+            engineered an aggregated translation and media coverage dashboard (<code>/word-statistics</code>)
+            across 2,000+ glossary entries and 13+ languages, and built a companion audit tool
+            (<code>/word-statistics/audit</code>) backed by <code>hook_entity_presave</code> sanitization and
+            Views Bulk Operations (VBO).
           </p>
 
           <jargon-toggle></jargon-toggle>
 
           <div class="hero-cta-group">
-            <a class="btn btn-primary" href="#mlpp-mini-app">Try Interactive Audit Mini-App ↓</a>
-            <a class="btn btn-secondary" href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">
               Visit mayanlanguages.wiki ↗
+            </a>
+            <a class="btn btn-secondary" href="https://mayanlanguages.wiki/anatomical-model" target="_blank" rel="noopener noreferrer">
+              Live Anatomical Model ↗
             </a>
           </div>
         </div>
@@ -64,13 +69,17 @@
         <aside class="nb-card profile-facts-card" data-jargon-view="off" aria-label="MLPP plain-English summary">
           <div class="collection-preview-meta">
             <span class="nb-tag nb-tag--amber">PLAIN_ENGLISH.SUMMARY</span>
-            <span class="eyebrow">Sep – Dec 2026</span>
+            <span class="eyebrow">Fall 2026 (Sep – Dec)</span>
           </div>
 
           <dl class="facts-list">
             <div class="facts-row">
               <dt>What it is</dt>
-              <dd>An online Mayan language dictionary</dd>
+              <dd>Open-access glossary for 13+ Mayan languages</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Live website</dt>
+              <dd><a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki ↗</a></dd>
             </div>
             <div class="facts-row">
               <dt>My role</dt>
@@ -81,20 +90,21 @@
               <dd>Dir. Winston Scott · Sup. Wyatt Bruchhauser</dd>
             </div>
             <div class="facts-row">
-              <dt>Main fix</dt>
-              <dd>Brought blank progress stats back to life</dd>
+              <dt>What I shipped</dt>
+              <dd>Public Body-Part Diagram · 2,000+ Word Stats · Audit &amp; Auto-Clean Tool</dd>
             </div>
           </dl>
 
           <p style="font-size: var(--text-sm);">
-            Try the interactive demo below to see how one invisible tag can fool a whole progress report.
+            Explore the live multilingual dictionary and interactive learning tools at
+            <a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer"><strong>mayanlanguages.wiki</strong></a>.
           </p>
         </aside>
 
         <aside class="nb-card profile-facts-card" data-jargon-view="on" aria-label="MLPP internship specifications">
           <div class="collection-preview-meta">
             <span class="nb-tag nb-tag--amber">INTERNSHIP.SPEC</span>
-            <span class="eyebrow">Sep – Dec 2026</span>
+            <span class="eyebrow">Fall 2026 (Sep – Dec)</span>
           </div>
 
           <dl class="facts-list">
@@ -107,23 +117,28 @@
               <dd>Mayan Language Preservation Project</dd>
             </div>
             <div class="facts-row">
+              <dt>Live Site</dt>
+              <dd><a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki ↗</a></dd>
+            </div>
+            <div class="facts-row">
               <dt>Leadership</dt>
               <dd>Dir. Winston Scott · Sup. Wyatt Bruchhauser</dd>
             </div>
             <div class="facts-row">
-              <dt>Domain</dt>
-              <dd>mayanlanguages.wiki</dd>
+              <dt>Scale &amp; Routes</dt>
+              <dd>13+ Languages · 2,000+ Words · /anatomical-model · /word-statistics</dd>
             </div>
           </dl>
 
           <div>
             <span class="eyebrow" style="display: block; margin-bottom: 0.5rem;">Core Stack</span>
             <ul class="tag-list">
-              <li class="nb-tag nb-tag--amber">Drupal</li>
-              <li class="nb-tag">Views Bulk Operations</li>
-              <li class="nb-tag">PHP</li>
-              <li class="nb-tag">HTML5 &amp; CSS3</li>
-              <li class="nb-tag">Backend Auditing</li>
+              <li class="nb-tag nb-tag--amber">Drupal (Views, VBO, Entity Ref)</li>
+              <li class="nb-tag">PHP &amp; Twig</li>
+              <li class="nb-tag">JavaScript (ES6+)</li>
+              <li class="nb-tag">CSS Grid &amp; SVG Hotspots</li>
+              <li class="nb-tag">HTML5 Audio</li>
+              <li class="nb-tag">Asset Injector</li>
             </ul>
           </div>
         </aside>
@@ -135,57 +150,69 @@
         <div class="section-header">
           <div class="section-header-copy">
             <span class="eyebrow">Plain English // The Story</span>
-            <h2 id="mlpp-plain-heading">Fixing Invisible Bugs for a Mayan Dictionary</h2>
+            <h2 id="mlpp-plain-heading">Modernizing Public Learning &amp; Dictionary Tracking Across 13+ Languages</h2>
           </div>
+          <a class="btn btn-sm btn-secondary" href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">
+            Open mayanlanguages.wiki ↗
+          </a>
         </div>
 
         <div class="case-grid-2">
           <article class="nb-card pillar-card">
-            <span class="pillar-index">01 // WHAT IT IS</span>
-            <h3>A Living Dictionary for Mayan Languages</h3>
+            <span class="pillar-index">01 // PUBLIC ANATOMICAL MODEL (/anatomical-model)</span>
+            <h3>Unlocking an Interactive Body-Part Diagram for Everyone</h3>
             <p>
-              The Mayan Language Preservation Project runs <strong>mayanlanguages.wiki</strong>. Scholars
-              and native speakers use it to document Mayan words (like Q'eqchi', Kaqchikel, and K'iche').
-              They add translations and audio recordings so the languages stay alive.
+              The site had an interactive human body diagram for learning 29+ body parts across 13+ languages,
+              but it only worked for logged-in staff and risked duplicating word entries. I rebuilt it so any
+              public visitor on <a href="https://mayanlanguages.wiki/anatomical-model" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki/anatomical-model</a>
+              can click numbered hotspots across <em>Face</em>, <em>Upper Body</em>, <em>Lower Body</em>, and
+              <em>Back</em>, compare two languages side by side with native audio players, and see every button
+              and tab automatically translate into their chosen site language.
             </p>
           </article>
 
           <article class="nb-card pillar-card">
-            <span class="pillar-index">02 // WHY I BUILT IT</span>
-            <h3>Blank Reports and an Outdated Layout</h3>
+            <span class="pillar-index">02 // TRANSLATION &amp; MEDIA DASHBOARD (/word-statistics)</span>
+            <h3>Real-Time Progress Across 2,000+ Words &amp; 13+ Languages</h3>
             <p>
-              When someone cleared out a text box in the editor, it often left invisible blank spacing
-              behind. To the computer, that empty box still looked filled in. That broke the project's
-              progress stats. On top of that, the site looked old and needed a simpler layout.
+              Project coordinators needed an easy way to see which Mayan dictionaries needed audio recordings
+              or definitions next. I built a live statistics page that groups over 2,000 glossary words across
+              13+ languages (Kʼicheʼ, Qʼeqchiʼ, Mam, Kaqchikel, Qʼanjobʼal, Chuj, Akateko, Ixil, Achi,
+              Poqomam, Poqomchiʼ, Spanish, and English) and calculates exact completion percentages against the
+              English baseline.
             </p>
           </article>
 
           <article class="nb-card pillar-card">
-            <span class="pillar-index">03 // HOW IT WORKS</span>
-            <h3>Bulk Cleanup, Cleaner Pages, and Live Percentages</h3>
+            <span class="pillar-index">03 // DATA QUALITY AUDIT &amp; AUTO-CLEAN (/word-statistics/audit)</span>
+            <h3>Catching Invisible Tags and Inherited English Audio</h3>
             <p>
-              Fixing thousands of dictionary entries by hand would take forever. Instead, I ran an
-              automated bulk cleanup to wipe out those empty formatting leftovers. Then I redesigned the
-              pages with simpler code and added live percentage counters for translations and audio.
+              While checking the new stats dashboard, I noticed several languages showed inflated definition
+              and audio counts. The text editor was saving invisible blank tags (<code>&lt;p&gt;&lt;/p&gt;</code>
+              and <code>&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code>) that the database counted as real definitions, and
+              new translations were inheriting English <code>.mp3</code> files. I built a filterable audit tool
+              with one-click edit links, ran bulk cleanups, and added an automatic save check so empty tags are
+              wiped clean before they ever touch the database.
             </p>
           </article>
 
           <article class="nb-card pillar-card">
-            <span class="pillar-index">04 // WHAT CAME OUT OF IT</span>
-            <h3>Real Numbers the Team Can Trust</h3>
+            <span class="pillar-index">04 // FRONTEND SIMPLIFICATION &amp; CUSTOM TOOLING</span>
+            <h3>Cleaner Pages and Faster Workflows for Linguists</h3>
             <p>
-              The blank reporting charts came back to life right away. The site is cleaner and much
-              easier for future interns to edit. Best of all, linguists can finally track real dictionary
-              progress.
+              Beyond the anatomical model and statistics tools, I simplified bloated legacy HTML and inline
+              styles across <a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer"><strong>mayanlanguages.wiki</strong></a>
+              using clean CSS variables and built custom Drupal modules and bulk admin views that save linguists
+              hours of repetitive data entry.
             </p>
           </article>
         </div>
 
         <div class="nb-card jargon-cta-strip">
           <div>
-            <strong>Want to see the Drupal &amp; Views details?</strong>
+            <strong>Want the Drupal Views, Entity Reference &amp; PHP architecture?</strong>
             <p style="font-size: var(--text-sm); margin-top: 0.2rem;">
-              Flip Jargon ON for the Situation/Action/Result breakdown and Drupal Views Bulk Operations details.
+              Flip Jargon ON for the full Situation/Action/Result matrix and deep-dive breakdown of all four engineering initiatives.
             </p>
           </div>
           <button type="button" class="btn btn-sm btn-primary" data-set-jargon="on" data-scroll-top>
@@ -202,7 +229,7 @@
             <span class="eyebrow">01 // Impact Highlights (SAR)</span>
             <h2 id="sar-title">Verified Situation · Action · Result</h2>
           </div>
-          <span class="nb-tag nb-tag--sky">Active Internship Metrics</span>
+          <span class="nb-tag nb-tag--sky">Fall 2026 Engineering Outcomes</span>
         </div>
 
         <div class="case-table-wrap">
@@ -216,124 +243,27 @@
             </thead>
             <tbody>
               <tr>
-                <td>Backend reporting metrics were coming back blank across language glossary views.</td>
-                <td>Cleared empty HTML tags stored inside Drupal fields using targeted bulk cleanup operations.</td>
-                <td><strong>Restored accurate reporting and tracking pipelines.</strong></td>
+                <td>Legacy anatomical learning prototype relied on an employee-authenticated internal API and disconnected body-part nodes, blocking public visitors and risking duplicated definitions/audio across 29+ landmarks and 13+ languages.</td>
+                <td>Linked <code>Anatomical Model Body Parts</code> to canonical <code>Word</code> nodes via an Entity Reference pointer (<code>field_word</code>), resolved multilingual JOIN duplication in Drupal Views, engineered a responsive CSS Grid + percentage-anchored SVG hotspot comparator, and attached a 16-field translatable UI configuration node via a Views Attachment.</td>
+                <td><strong>Unlocked public access to <code>/anatomical-model</code> with tag-based Drupal caching, zero data duplication, and 100% localized UI controls.</strong></td>
               </tr>
               <tr>
-                <td>Outdated styling and tangled frontend templates made the site hard to use and maintain.</td>
-                <td>Did a full website UI redesign and simplified the underlying HTML structure.</td>
-                <td><strong>Cleaner user experience and much simpler page maintenance.</strong></td>
+                <td>Project coordinators lacked real-time visibility into translation progress and multimedia completeness across 13+ languages against the 2,000+ word English baseline.</td>
+                <td>Built an aggregated Drupal Views reporting dashboard (<code>/word-statistics</code>, <code>Use aggregation: Yes</code>) grouping by <code>langcode</code> with <code>COUNT(DISTINCT nid)</code> for words plus non-null counts for audio, images, definitions, and example sentences.</td>
+                <td><strong>Replaced manual spreadsheet tracking with live completion percentages benchmarked dynamically against the English corpus.</strong></td>
               </tr>
               <tr>
-                <td>No easy way to see dictionary translation progress across languages.</td>
-                <td>Set up dynamic Drupal Views percentage calculations for translation and media auditing.</td>
-                <td><strong>Gave contributors live, accurate completion numbers per language.</strong></td>
+                <td>Cross-checking <code>/word-statistics</code> exposed false-positive inflation caused by invisible CKEditor tags (<code>&lt;p&gt;&lt;/p&gt;</code>, <code>&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code>) counted by SQL <code>COUNT()</code> and newly created translations inheriting source English <code>.mp3</code> files.</td>
+                <td>Engineered an unaggregated companion audit view (<code>/word-statistics/audit</code>) with exposed language and grouped <code>Has / Missing</code> filters, implemented <code>hook_entity_presave</code> sanitization to strip blank markup to <code>NULL</code> on save, and executed Views Bulk Operations (VBO) cleanups.</td>
+                <td><strong>Eliminated ghost HTML and inherited audio false positives, restoring trustworthy dictionary metrics and one-click editorial triage.</strong></td>
+              </tr>
+              <tr>
+                <td>Fragile inline styles, bloated CMS HTML wrappers, and repetitive administrative tasks slowed down frontend maintenance and linguistic contributors.</td>
+                <td>Refactored legacy overrides via Drupal Asset Injector into maintainable CSS custom properties and developed custom Drupal modules and bulk administrative views.</td>
+                <td><strong>Streamlined site maintainability and reduced manual data-entry overhead for distributed linguistic teams.</strong></td>
               </tr>
             </tbody>
           </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="mlpp-mini-app" aria-labelledby="mlpp-demo-heading">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-header-copy">
-            <span class="eyebrow">Interactive Sandbox Demo</span>
-            <h2 id="mlpp-demo-heading">Mini-App: Views Bulk HTML Cleanup &amp; Translation Auditor</h2>
-          </div>
-          <span class="demo-badge">Live Client-Side Simulation</span>
-        </div>
-
-        <p data-jargon-view="off" style="margin-bottom: var(--space-4); max-width: 68ch;">
-          Click <strong>Run Views Bulk Cleanup</strong> below to watch how wiping out invisible empty tags
-          instantly fixes the broken translation percentages (using sample glossary entries).
-        </p>
-
-        <div class="sandbox-shell" role="region" aria-label="Interactive MLPP glossary audit simulator">
-          <div class="sandbox-bar">
-            <div class="sandbox-bar-title">
-              <div class="window-dots" aria-hidden="true">
-                <span class="window-dot window-dot--orange"></span>
-                <span class="window-dot window-dot--amber"></span>
-                <span class="window-dot window-dot--sky"></span>
-              </div>
-              <span>mlpp_views_audit_sandbox.js — Synthetic Sample Data</span>
-            </div>
-            <span>Drupal Views · VBO Cleanup Simulation</span>
-          </div>
-
-          <div class="sandbox-body">
-            <div class="sandbox-toolbar">
-              <div class="filter-pills" role="group" aria-label="Filter glossary entries by language">
-                <button type="button" class="filter-btn is-active" data-mlpp-lang="all" aria-pressed="true">
-                  All Languages
-                </button>
-                <button type="button" class="filter-btn" data-mlpp-lang="Q'eqchi'" aria-pressed="false">
-                  Q'eqchi'
-                </button>
-                <button type="button" class="filter-btn" data-mlpp-lang="Kaqchikel" aria-pressed="false">
-                  Kaqchikel
-                </button>
-                <button type="button" class="filter-btn" data-mlpp-lang="K'iche'" aria-pressed="false">
-                  K'iche'
-                </button>
-              </div>
-
-              <div class="sandbox-field-group">
-                <button type="button" class="btn btn-sm btn-primary" id="mlpp-run-cleanup-btn">
-                  Run Views Bulk Cleanup →
-                </button>
-                <button type="button" class="btn btn-sm btn-surface" id="mlpp-reset-dirty-btn">
-                  Simulate Broken Raw HTML
-                </button>
-              </div>
-            </div>
-
-            <div class="case-grid-3">
-              <div class="nb-card" style="padding: var(--space-4);">
-                <span class="eyebrow">Reporting Health</span>
-                <p id="mlpp-kpi-status" style="font-weight: 800; color: var(--ink-primary); margin-top: 0.35rem;">
-                  Loading...
-                </p>
-              </div>
-              <div class="nb-card" style="padding: var(--space-4);">
-                <span class="eyebrow">Translation Progress %</span>
-                <p id="mlpp-kpi-translation" style="font-size: 1.4rem; font-weight: 800; color: var(--ink-primary); margin-top: 0.25rem;">
-                  --
-                </p>
-                <div class="progress-meter" style="margin-top: 0.45rem;">
-                  <div class="progress-meter-fill" id="mlpp-translation-bar" style="width: 12%;"></div>
-                </div>
-              </div>
-              <div class="nb-card" style="padding: var(--space-4);">
-                <span class="eyebrow">Audio / Media Linked %</span>
-                <p id="mlpp-kpi-media" style="font-size: 1.4rem; font-weight: 800; color: var(--ink-primary); margin-top: 0.25rem;">
-                  --
-                </p>
-              </div>
-            </div>
-
-            <div class="case-table-wrap">
-              <table class="case-table">
-                <thead>
-                  <tr>
-                    <th>Lexical Entry</th>
-                    <th>Stored Drupal Field Value</th>
-                    <th>Views Reporting State</th>
-                    <th>Inspect</th>
-                  </tr>
-                </thead>
-                <tbody id="mlpp-audit-tbody"></tbody>
-              </table>
-            </div>
-
-            <div>
-              <span class="eyebrow" style="display: block; margin-bottom: 0.45rem;">Node Markup Diff Inspector</span>
-              <pre class="sidecar-preview" id="mlpp-diff-inspector" aria-live="polite"></pre>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -342,40 +272,62 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
-            <span class="eyebrow">03 // Core Engineering Pillars</span>
-            <h2 id="scope-title">Frontend Simplification &amp; Drupal Infrastructure</h2>
+            <span class="eyebrow">02 // Key Engineering Initiatives</span>
+            <h2 id="scope-title">Four Core Drupal &amp; Frontend Architecture Builds</h2>
           </div>
+          <span class="nb-tag nb-tag--amber">13+ Languages · 2,000+ Words</span>
         </div>
 
-        <div class="case-grid-3">
+        <div class="case-grid-2">
           <article class="nb-card pillar-card">
-            <span class="pillar-index">01 // SITE ARCHITECTURE</span>
-            <h3>UI Redesign &amp; HTML Simplification</h3>
+            <span class="pillar-index">01 // /anatomical-model · PUBLIC COMPARATOR</span>
+            <h3>Public Interactive Anatomical Model &amp; Side-by-Side Language Comparator</h3>
             <p>
-              Replaced cluttered Drupal markup and deeply nested wrappers with cleaner semantic HTML5,
-              making glossary search, contributor pages, and mobile navigation faster to update and easier
-              for linguists to read.
+              <strong>The Challenge:</strong> The legacy tool queried an authenticated internal API restricted to logged-in staff and kept body-part nodes separate from canonical <code>Word</code> nodes, risking duplicated definitions, example sentences, and audio across 29+ landmarks and 13+ languages.
             </p>
+            <ul class="timeline-bullets" style="margin-top: 0.65rem;">
+              <li><strong>Zero-Duplication Relational Modeling:</strong> Linked <code>Anatomical Model Body Parts</code> to canonical <code>Word</code> entities via a single Entity Reference pointer (<code>field_word</code>).</li>
+              <li><strong>Server-Rendered Data Hydration:</strong> Built the <code>anatomical_model</code> Drupal View with required entity relationships and language filters to eliminate multilingual JOIN row duplication and emit cache-tagged DOM payloads.</li>
+              <li><strong>Responsive CSS Grid &amp; SVG Hotspots:</strong> Engineered section filters (<em>Face</em>, <em>Upper Body</em>, <em>Lower Body</em>, <em>Back</em>), percentage-anchored circular SVG hotspots, and dual-language comparison cards with native HTML5 <code>&lt;audio&gt;</code> players and image fallbacks.</li>
+              <li><strong>100% Translatable UI Controls:</strong> Attached a 16-field translatable UI configuration node via a Views Attachment (<code>Interface text language selected for page</code>) so every tab, button, and empty-state label localizes automatically without Twig hacks or XSS filter warnings.</li>
+            </ul>
           </article>
 
           <article class="nb-card pillar-card">
-            <span class="pillar-index">02 // DRUPAL MODULES</span>
-            <h3>Views Bulk Operations &amp; Dynamic Tracking</h3>
+            <span class="pillar-index">02 // /word-statistics · COVERAGE ANALYTICS</span>
+            <h3>Multilingual Translation &amp; Media Coverage Dashboard</h3>
             <p>
-              Configured Custom Views Bulk Operations (VBO) workflows and dynamic Drupal Views
-              aggregations. That removed slow manual cleanup work and gave the team live media and
-              translation coverage per language.
+              <strong>The Challenge:</strong> Coordinators lacked real-time visibility into translation progress and multimedia completeness across 13+ languages (Kʼicheʼ, Qʼeqchiʼ, Mam, Kaqchikel, Qʼanjobʼal, Chuj, Akateko, Ixil, Achi, Poqomam, Poqomchiʼ, Spanish, and English), making it hard to prioritize recording and translation sprints across a 2,000+ word baseline.
             </p>
+            <ul class="timeline-bullets" style="margin-top: 0.65rem;">
+              <li><strong>SQL-Backed Views Aggregation:</strong> Built an aggregated Drupal Views reporting dashboard (<code>Use aggregation: Yes</code>) grouping glossary entities by <code>langcode</code>.</li>
+              <li><strong>Distinct Entity &amp; Media Metrics:</strong> Computed unique translated words via <code>COUNT(DISTINCT nid)</code> alongside non-null counts for audio recordings, images, definitions, and example sentences.</li>
+              <li><strong>Dynamic Progress Benchmarking:</strong> Implemented live baseline calculations comparing each Mayan language's translated word count against the English corpus (<code>en</code>) to surface real-time completion percentages.</li>
+            </ul>
           </article>
 
           <article class="nb-card pillar-card">
-            <span class="pillar-index">03 // DATA AUDITING</span>
-            <h3>Eliminating Ghost HTML Artifacts</h3>
+            <span class="pillar-index">03 // /word-statistics/audit · DATA INTEGRITY</span>
+            <h3>Content Quality Audit Tool &amp; Automated HTML Sanitization</h3>
             <p>
-              Rich-text editors left non-empty whitespace tags (like <code>&lt;p&gt;&lt;br&gt;&amp;nbsp;&lt;/p&gt;</code>)
-              that tricked Drupal field checks and broke summary metrics. Clearing out those empty nodes
-              restored accurate counts across the entire wiki.
+              <strong>The Challenge:</strong> Cross-checking <code>/word-statistics</code> uncovered inflated definition and audio counts in several languages caused by two systemic CMS issues: CKEditor saving invisible empty markup (<code>&lt;p&gt;&lt;/p&gt;</code>, <code>&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code>) that SQL <code>COUNT()</code> treated as non-null, and new translations inheriting source English <code>.mp3</code> references.
             </p>
+            <ul class="timeline-bullets" style="margin-top: 0.65rem;">
+              <li><strong>Companion Audit Display:</strong> Engineered an unaggregated audit view (<code>/word-statistics/audit</code>) with exposed language dropdowns, grouped <code>Has / Missing</code> status filters, pagination, and one-click edit links.</li>
+              <li><strong>Automated Prevention &amp; Bulk Cleanup:</strong> Implemented <code>hook_entity_presave</code> sanitization to strip empty HTML tags and non-breaking spaces to <code>NULL</code> on save, paired with custom Views Bulk Operations (VBO) workflows to remediate legacy records.</li>
+            </ul>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">04 // ASSET INJECTOR &amp; CUSTOM MODULES</span>
+            <h3>CMS Frontend Simplification &amp; Editorial Workflow Optimization</h3>
+            <p>
+              <strong>The Challenge:</strong> Legacy inline styles, deeply nested CMS wrappers, and manual administrative steps made frontend updates fragile and slowed down content contributors.
+            </p>
+            <ul class="timeline-bullets" style="margin-top: 0.65rem;">
+              <li><strong>Design-System CSS Architecture:</strong> Refactored bloated CMS HTML and CSS overrides across <a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki</a> via Drupal Asset Injector into clean, maintainable CSS custom properties.</li>
+              <li><strong>Custom Editorial Tooling:</strong> Developed custom Drupal modules and bulk administrative views that streamline day-to-day workflows for linguists and content managers.</li>
+            </ul>
           </article>
         </div>
       </div>
@@ -385,13 +337,17 @@
       <div class="container">
         <div class="cta-banner">
           <div>
-            <span class="eyebrow" style="color: #111315;">Explore More</span>
-            <h2>See my client work or the live spelling bee game</h2>
+            <span class="eyebrow" style="color: #111315;">Explore Live Platform &amp; More Work</span>
+            <h2>Visit mayanlanguages.wiki or check out my other engineering builds</h2>
             <p style="margin-top: 0.75rem;">
-              Try the interactive mini-apps inside JMF Survey and BeeNight, or open my full resume.
+              Explore the live Mayan Language Preservation Project dictionary at <strong>mayanlanguages.wiki</strong>,
+              or see my work on JMF Survey and BeeNight.
             </p>
           </div>
           <div class="cta-actions">
+            <a class="btn btn-surface" href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">
+              Visit mayanlanguages.wiki ↗
+            </a>
             <a class="btn btn-surface" href="./jmf-survey.html">JMF Survey + Mini-App →</a>
             <a class="btn btn-surface" href="./beenight.html">BeeNight Study →</a>
             <a class="btn btn-surface" href="./about.html">About &amp; Resume</a>

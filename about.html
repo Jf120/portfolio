@@ -97,18 +97,20 @@
             <div class="timeline-meta">
               <span class="nb-tag nb-tag--amber">MLPP · mayanlanguages.wiki</span>
               <span class="eyebrow">Web Development Intern</span>
-              <span class="eyebrow">Sep 2026 – Dec 2026</span>
+              <span class="eyebrow">Fall 2026 (Sep – Dec)</span>
               <span class="eyebrow">Dir. Winston Scott · Sup. Wyatt Bruchhauser</span>
             </div>
             <div class="timeline-content">
-              <h3>Drupal Glossary Infrastructure, Frontend Redesign &amp; Data Auditing</h3>
+              <h3>Interactive Anatomical Model, Translation Analytics &amp; Data Integrity Tooling</h3>
               <ul class="timeline-bullets">
-                <li><strong>Fixed Blank Backend Metrics:</strong> Found and cleared empty HTML tags inside Drupal fields using Views Bulk Operations, which got broken reporting pipelines working again.</li>
-                <li><strong>Redesigned the Frontend:</strong> Built a cleaner UI for <code>mayanlanguages.wiki</code> and simplified messy legacy HTML so the site is much easier to maintain.</li>
-                <li><strong>Added Live Translation Tracking:</strong> Set up custom Drupal Views percentage calculations to track translation and audio/media progress across Mayan dictionaries.</li>
+                <li><strong>Public Interactive Anatomical Model (<code>/anatomical-model</code>):</strong> Replaced an employee-only API prototype with a public, cache-friendly diagram linking 29+ body parts to canonical <code>Word</code> nodes via <code>field_word</code> Entity References, percentage-anchored SVG hotspots, dual-language HTML5 audio comparison cards, and a 16-field localized Views Attachment UI.</li>
+                <li><strong>Translation &amp; Media Coverage Analytics (<code>/word-statistics</code>):</strong> Built an aggregated Drupal Views dashboard grouping 2,000+ glossary entries across 13+ languages with <code>COUNT(DISTINCT nid)</code> and dynamic completion percentages benchmarked against the English corpus.</li>
+                <li><strong>Content Quality Audit &amp; Automated Sanitization (<code>/word-statistics/audit</code>):</strong> Diagnosed false-positive metric inflation caused by invisible CKEditor tags (<code>&lt;p&gt;&lt;/p&gt;</code>, <code>&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code>) and inherited English <code>.mp3</code> references, shipping an unaggregated audit view with <code>hook_entity_presave</code> sanitization and Views Bulk Operations (VBO) cleanup.</li>
+                <li><strong>CMS Frontend Simplification &amp; Custom Tooling:</strong> Refactored legacy CMS HTML/CSS structures via Drupal Asset Injector into maintainable CSS custom properties and developed custom Drupal modules for linguists.</li>
               </ul>
               <div class="hero-cta-group no-print" style="margin-top: 0;">
-                <a class="btn btn-sm btn-primary" href="./mlpp-glossary.html">MLPP Case Study + Audit Mini-App →</a>
+                <a class="btn btn-sm btn-primary" href="./mlpp-glossary.html">MLPP Case Study →</a>
+                <a class="btn btn-sm btn-secondary" href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">Visit mayanlanguages.wiki ↗</a>
               </div>
             </div>
           </article>
