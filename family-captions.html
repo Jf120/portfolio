@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <script src="./js/theme.js"></script>
+  <script src="./js/jargon-toggle.js"></script>
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
@@ -31,23 +32,64 @@
             <a class="breadcrumb-link" href="./projects.html">← All Projects</a>
             <a class="breadcrumb-link" href="./projects.html?category=personal">Personal Builds</a>
           </div>
-          <span class="eyebrow">Personal Case Study 02 // Collaborative Genealogy Archive</span>
+          <span class="eyebrow">Personal Case Study 02 // Family Photo Story App</span>
           <h1>Family Captions</h1>
-          <p class="page-hero-lead">
-            A mobile-first collaborative web platform built ahead of a family reunion to preserve
-            perishable oral history across <strong>20,000+ photographs</strong>—elevating an early
-            prototype kicked off by my father-in-law <strong>Chris</strong> into a hardened,
-            zero-lock-in multi-user archive that also sparked my lasting love for
-            <strong>Neo-Brutalist web design</strong>.
+
+          <p class="page-hero-lead" data-jargon-view="off">
+            My father-in-law <strong>Chris</strong> had thousands of old family photos. He wanted a way
+            for aunts, uncles, and grandparents to sit together at a family reunion and type in who's in
+            each picture before those stories are forgotten. I took his early prototype and made it sturdy
+            enough for <strong>20,000+ photos</strong> and every relative's phone (and fell in love with
+            this chunky high-contrast design style along the way).
           </p>
+
+          <p class="page-hero-lead" data-jargon-view="on">
+            A mobile-first collaborative web app built ahead of a family reunion to capture stories across
+            <strong>20,000+ photos</strong>. I took an early prototype started by my father-in-law
+            <strong>Chris</strong> and hardened it into a multi-user React and SQLite archive with zero
+            vendor lock-in (which also inspired this whole site's <strong>Neo-Brutalist</strong> style).
+          </p>
+
+          <jargon-toggle></jargon-toggle>
+
           <div class="hero-cta-group">
             <a class="btn btn-primary" href="#family-mini-app">Try Light-Table Mini-App ↓</a>
-            <a class="btn btn-surface" href="#architecture">System Architecture ↓</a>
-            <a class="btn btn-surface" href="#engineering">Engineering Deep Dive ↓</a>
+            <a class="btn btn-surface" href="#architecture" data-jargon-view="on">System Architecture ↓</a>
+            <a class="btn btn-surface" href="#engineering" data-jargon-view="on">Engineering Deep Dive ↓</a>
           </div>
         </div>
 
-        <aside class="nb-card profile-facts-card" aria-label="Family Captions specifications">
+        <aside class="nb-card profile-facts-card" data-jargon-view="off" aria-label="Family Captions plain-English summary">
+          <div class="collection-preview-meta">
+            <span class="nb-tag nb-tag--amber">PLAIN_ENGLISH.SUMMARY</span>
+            <span class="eyebrow">Family Project</span>
+          </div>
+
+          <dl class="facts-list">
+            <div class="facts-row">
+              <dt>What it is</dt>
+              <dd>A shared family photo captioning tool</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Started by</dt>
+              <dd>Chris (my father-in-law)</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Photo count</dt>
+              <dd>20,000+ family pictures</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Design impact</dt>
+              <dd>Inspired this portfolio's bold look</dd>
+            </div>
+          </dl>
+
+          <p style="font-size: var(--text-sm);">
+            Try the demo below to pretend you're Uncle Bob or Aunt Elena adding a memory to an old photo.
+          </p>
+        </aside>
+
+        <aside class="nb-card profile-facts-card" data-jargon-view="on" aria-label="Family Captions specifications">
           <div class="collection-preview-meta">
             <span class="nb-tag nb-tag--amber">PERSONAL_BUILD.SPEC</span>
             <span class="eyebrow">Private Family Archive</span>
@@ -88,31 +130,100 @@
       </div>
     </section>
 
-    <section class="section" aria-label="Key architectural metrics">
+    <section class="section" data-jargon-view="off" aria-labelledby="family-plain-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">Plain English // The Story</span>
+            <h2 id="family-plain-heading">Saving Family Memories Before They Fade</h2>
+          </div>
+        </div>
+
+        <div class="case-grid-2">
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">01 // WHAT IT IS</span>
+            <h3>A Simple Reunion Website With Zero Passwords</h3>
+            <p>
+              Every family has a box (or hard drive) of old photos where only one or two older relatives
+              know who is in the back row. Family Captions puts those pictures on a clean phone page.
+              Relatives just type their first name, flip through photos, and write down who is in them and
+              the story behind them.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">02 // WHY I BUILT IT</span>
+            <h3>Easy Enough for Grandparents, Safe From Accidental Deletes</h3>
+            <p>
+              Making older aunts and uncles download an app or remember a password stops the project
+              before it starts. Also, two siblings might remember a different year or name. So one
+              person's save can't overwrite another person's memory (and editing your own note still saves
+              the old version too).
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">03 // HOW IT WORKS</span>
+            <h3>Side-by-Side Memories &amp; Giant High-Contrast Buttons</h3>
+            <p>
+              Everyone's notes show up side by side above the text box, tagged "pretty sure" or "just
+              guessing." For older eyes on small phone screens, I used thick black borders, large text,
+              and zero faint gray buttons. When you're done, you can download a ZIP folder with the
+              photos and plain <code>.txt</code> story files.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">04 // WHAT CAME OUT OF IT</span>
+            <h3>20,000+ Photos Ready &amp; A New Favorite Design Style</h3>
+            <p>
+              It bridged Chris's Mac photo library with everyone else's phones and Windows laptops, and
+              saved every edit with full history. Seeing how well bold, no-nonsense buttons worked for
+              my family changed how I design websites. That's the exact reason this entire portfolio looks
+              the way it does.
+            </p>
+          </article>
+        </div>
+
+        <div class="nb-card jargon-cta-strip">
+          <div>
+            <strong>Want to see the SQLite transactions, Apple Photos bridge, and image pipeline?</strong>
+            <p style="font-size: var(--text-sm); margin-top: 0.2rem;">
+              Flip Jargon ON for the <code>node:sqlite</code> WAL schema, <code>osxphotos</code> fallback, Sharp rotation, and streaming ZIP code.
+            </p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-set-jargon="on" data-scroll-top>
+            Turn Jargon: ON →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-jargon-view="on" aria-label="Key architectural metrics">
       <div class="container">
         <div class="kpi-grid">
           <article class="nb-card nb-card--amber kpi-card">
             <span class="eyebrow" style="color: #111315;">Archive Scale</span>
             <span class="kpi-value">20,000+</span>
-            <p>Apple Photos &amp; external drive images indexed and bridged via immutable UUIDs.</p>
+            <p>Apple Photos and external drive images indexed and matched by immutable UUIDs.</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Built-In Storage</span>
             <span class="kpi-value">4 Tables</span>
-            <p>Concurrent SQLite WAL schema with transactional edit audit history and skips.</p>
+            <p>SQLite WAL schema with transactional edit history and per-user photo skips.</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Backend Footprint</span>
             <span class="kpi-value">4 Deps</span>
-            <p>Only 4 production npm packages—zero ORMs and zero runtime bloat to maintain.</p>
+            <p>Only 4 production npm packages (no ORMs and no heavy server dependencies to maintain).</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Data Portability</span>
             <span class="kpi-value">ZIP + .TXT</span>
-            <p>Streaming selective ZIP archives pairing photos with human-readable story files &amp; JSON.</p>
+            <p>Streaming ZIP downloads pairing photos with readable <code>.txt</code> story files and JSON.</p>
           </article>
         </div>
       </div>
@@ -122,11 +233,17 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
-            <span class="eyebrow">00 // Interactive Sandbox Demo</span>
+            <span class="eyebrow">Interactive Sandbox Demo</span>
             <h2 id="family-demo-heading">Mini-App: Light-Table Captioning &amp; Audit History</h2>
           </div>
           <span class="demo-badge">Live Client-Side Simulation</span>
         </div>
+
+        <p data-jargon-view="off" style="margin-bottom: var(--space-4); max-width: 68ch;">
+          Pick a family member at the top, click a photo card, and add or edit a memory. Notice how two
+          relatives can save different stories on the same photo without erasing each other, and editing your
+          own note saves the previous draft in the history box below.
+        </p>
 
         <div class="sandbox-shell" role="region" aria-label="Interactive Family Captions light-table and edit audit simulator">
           <div class="sandbox-bar">
@@ -224,7 +341,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="origin-heading">
+    <section class="section" data-jargon-view="on" aria-labelledby="origin-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -238,10 +355,10 @@
             <span class="pillar-index">01 // FROM PROTOTYPE TO SHIPPABLE PRODUCT</span>
             <h3>Elevating Chris's Foundation</h3>
             <p>
-              Chris initiated the vision, wrote the reunion brief, and spun up an initial prototype on
-              his Mac to rescue fading family memories. Rather than starting over, I treated his brief
-              and instincts as the spec—hardening concurrency, ingesting cross-platform uploads, adding
-              audit trails, and making it rock-solid for every relative's phone.
+              Chris came up with the idea, wrote the reunion brief, and built an early prototype on his
+              Mac to save fading family stories. Instead of throwing his work away and starting over, I
+              used his brief as the spec: I hardened concurrent writes, added browser uploads for non-Mac
+              relatives, built edit history, and made the UI solid on every phone.
             </p>
           </article>
 
@@ -250,8 +367,8 @@
             <h3>Simple Name Entry Meets Protected Uploads</h3>
             <p>
               Requiring passwords or app store installs stops older aunts, uncles, and grandparents cold
-              in a living room. Contributors simply enter their first name to browse, verify, and add
-              memories—while batch media uploads sit cleanly behind a separate passphrase gate.
+              in a living room. Relatives just type their first name to browse and add stories, while batch
+              photo uploads sit behind a separate passphrase check.
             </p>
           </article>
 
@@ -259,10 +376,10 @@
             <span class="pillar-index">03 // GENEALOGICAL INTEGRITY</span>
             <h3>Preserving Disagreement Rather Than Overwriting</h3>
             <p>
-              When two siblings remember different years or faces in a photo, both guesses are vital
-              historical clues. Omitting unique constraints per contributor lets multiple relatives save
-              memories side-by-side tagged as <em>"pretty sure"</em> or <em>"just guessing"</em>, with
-              existing notes displayed above the form for corroboration.
+              When two siblings remember different years or faces in a photo, both guesses are useful
+              clues. Leaving off unique constraints per contributor lets multiple relatives save notes
+              side by side tagged as <em>"pretty sure"</em> or <em>"just guessing"</em>, with existing
+              notes shown right above the form.
             </p>
           </article>
 
@@ -270,17 +387,17 @@
             <span class="pillar-index">04 // DESIGN DISCOVERY</span>
             <h3>How Reunion Readability Sparked Neo-Brutalism</h3>
             <p>
-              Polishing this utility-first interface around <code>IBM Plex Mono</code>, a strict
-              <code>16px</code> minimum font floor, sharp <code>0px</code> radii, high-contrast monochrome
-              surfaces, and oversized <code>52px</code> buttons let historical photos stand as the sole
-              source of color—and sparked my love for Neo-Brutalism.
+              Designing this interface around <code>IBM Plex Mono</code>, a strict <code>16px</code>
+              minimum font size, sharp <code>0px</code> corners, high-contrast black/white surfaces, and
+              big <code>52px</code> buttons let the old photos carry all the color. That experience is
+              what sparked my love for Neo-Brutalism.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="architecture" aria-labelledby="architecture-heading">
+    <section class="section" id="architecture" data-jargon-view="on" aria-labelledby="architecture-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -303,7 +420,7 @@
             <div class="arch-node arch-node--accent">
               <span class="eyebrow" style="color: #111315;">Database Engine</span>
               <h3><code>node:sqlite</code> (WAL)</h3>
-              <p>Built-in synchronous SQLite in Write-Ahead Logging mode with 4 UUID-anchored tables &amp; edit history.</p>
+              <p>Built-in synchronous SQLite in Write-Ahead Logging mode with 4 UUID-keyed tables &amp; edit history.</p>
             </div>
 
             <div class="arch-arrow" aria-hidden="true">→</div>
@@ -311,7 +428,7 @@
             <div class="arch-node">
               <span class="eyebrow">SPA Views</span>
               <h3>5 Focused Screens</h3>
-              <p>Sequential queue with history back-stack, 60-item paginated light-table grid, peer notes, and batch upload.</p>
+              <p>One-by-one queue with back-stack, 60-item light-table grid, peer notes, and batch upload.</p>
             </div>
 
             <div class="arch-arrow" aria-hidden="true">→</div>
@@ -319,7 +436,7 @@
             <div class="arch-node arch-node--sky">
               <span class="eyebrow" style="color: #111315;">Zero Lock-In</span>
               <h3>Streaming ZIP + Sidecars</h3>
-              <p><code>archiver</code> streams collision-safe <code>{stem}_{uuid8}.jpg</code> photos alongside readable <code>.txt</code> stories &amp; JSON.</p>
+              <p><code>archiver</code> streams collision-safe <code>{stem}_{uuid8}.jpg</code> photos alongside <code>.txt</code> stories &amp; JSON.</p>
             </div>
           </div>
         </div>
@@ -328,34 +445,34 @@
           <article class="nb-card pillar-card">
             <h3>UUID-Anchored Archive Safety</h3>
             <p>
-              Photos never touch private iCloud credentials online. Records key on immutable Apple
-              Photos UUIDs (or <code>randomUUID()</code> on browser uploads), preventing classic
-              <code>IMG_0001.JPG</code> collisions and enabling future round-trip metadata write-back.
+              Private iCloud credentials never go near the server. Records key on immutable Apple Photos
+              UUIDs (or <code>randomUUID()</code> for browser uploads), avoiding <code>IMG_0001.JPG</code>
+              filename collisions and keeping future metadata write-back possible.
             </p>
           </article>
 
           <article class="nb-card pillar-card">
             <h3>Four-Table Relational Core</h3>
             <p>
-              Models <code>photos</code>, multi-author <code>captions</code> (with SQL-checked
-              confidence labels), composite-key <code>skips</code> via <code>INSERT OR IGNORE</code> so
-              skipping unfamiliar faces never blocks anyone else, and append-only <code>caption_history</code>.
+              Stores <code>photos</code>, multi-author <code>captions</code> (with SQL-checked confidence
+              labels), composite-key <code>skips</code> via <code>INSERT OR IGNORE</code> so skipping a
+              photo never hides it from other relatives, and append-only <code>caption_history</code>.
             </p>
           </article>
 
           <article class="nb-card pillar-card">
             <h3>Zero Router Bloat on Frontend</h3>
             <p>
-              Instead of dragging in heavy state managers or routing dependencies, the React SPA
-              coordinates sequential captioning, "My Notes", 60-thumb pagination, and batch downloads
-              cleanly with return-position tracking so light-table browsing never loses your place.
+              Instead of adding heavy state libraries or routers, the React SPA handles the caption queue,
+              "My Notes", 60-thumb pagination, and batch downloads directly while remembering your scroll
+              position on the light-table grid.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="engineering" aria-labelledby="engineering-heading">
+    <section class="section" id="engineering" data-jargon-view="on" aria-labelledby="engineering-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -370,11 +487,10 @@
             <div class="timeline-content">
               <h3>Non-Destructive Edit Auditing via Atomic SQL Transactions</h3>
               <p>
-                Allowing inline edits on "My Notes" creates risk if a relative accidentally erases an
-                earlier story. Refactoring caption updates to copy the existing row into
-                <code>caption_history</code> inside an explicit <code>BEGIN / COMMIT / ROLLBACK</code>
-                SQLite transaction ensures past memories are always recoverable from a clean
-                on-demand drawer.
+                Letting people edit their own notes in "My Notes" creates a risk if someone accidentally
+                deletes an earlier detail. Wrapping updates in an explicit <code>BEGIN / COMMIT / ROLLBACK</code>
+                SQLite transaction that copies the old row into <code>caption_history</code> first keeps
+                every prior version recoverable from a history drawer.
               </p>
             </div>
           </article>
@@ -384,10 +500,9 @@
             <div class="timeline-content">
               <h3>Zero-Compile Portability Using Native <code>node:sqlite</code></h3>
               <p>
-                Because native C++ bindings (<code>better-sqlite3</code>) failed V8 compilation on
-                Chris's Node v26 runtime, migrating to Node's built-in <code>node:sqlite</code>
-                (<code>DatabaseSync</code>) paired with <code>WAL</code> concurrency eliminated native
-                build chains completely across macOS development and Linux hosting.
+                Native C++ bindings (<code>better-sqlite3</code>) failed to compile on Chris's Node v26
+                setup. Moving to Node's built-in <code>node:sqlite</code> (<code>DatabaseSync</code>)
+                with <code>WAL</code> mode removed native build steps across both macOS and Linux hosting.
               </p>
             </div>
           </article>
@@ -397,12 +512,11 @@
             <div class="timeline-content">
               <h3>Hybrid Media Pipeline: iCloud Fallback + EXIF Auto-Rotation</h3>
               <p>
-                Because iCloud-optimized Macs frequently mark non-destructive edits without caching
-                rendered files locally, the Python <code>osxphotos</code> extractor gracefully falls
-                back to unedited originals instead of skipping precious photos. Meanwhile, browser
-                uploads on Windows, Android, or iOS pass through <code>sharp().rotate()</code> to bake
-                smartphone EXIF orientation directly into standardized <code>1920px</code> views and
-                <code>400px</code> grid thumbnails.
+                iCloud-optimized Macs often track edits without storing the rendered image file locally, so
+                our Python <code>osxphotos</code> script falls back to the unedited original instead of
+                dropping the photo. Browser uploads on Windows, Android, or iOS run through
+                <code>sharp().rotate()</code> to bake EXIF rotation into <code>1920px</code> display
+                copies and <code>400px</code> thumbnails.
               </p>
             </div>
           </article>
@@ -412,11 +526,10 @@
             <div class="timeline-content">
               <h3>Streaming Portable Exports &amp; WCAG Contrast Hardening</h3>
               <p>
-                Selectively exporting albums pipes directly into HTTP responses via streaming
-                <code>archiver</code> ZIP generation without buffering large photo sets in memory.
-                During UI hardening, replacing faded <code>opacity: 0.35</code> disabled styling with
-                opaque neutral grey (<code>opacity: 1</code>) preserved strict WCAG legibility for every
-                family member.
+                Album exports pipe straight into the HTTP response using streaming <code>archiver</code>
+                ZIP generation without buffering huge photo folders in RAM. On the UI side, replacing faint
+                <code>opacity: 0.35</code> disabled buttons with solid neutral gray (<code>opacity: 1</code>)
+                kept text readable for every age group.
               </p>
             </div>
           </article>
@@ -480,12 +593,12 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="decisions-heading">
+    <section class="section" id="decisions-heading" data-jargon-view="on" aria-labelledby="decisions-title">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
             <span class="eyebrow">04 // Technical Decisions Summary</span>
-            <h2 id="decisions-heading">Constraints &amp; Architectural Solutions</h2>
+            <h2 id="decisions-title">Constraints &amp; Architectural Solutions</h2>
           </div>
         </div>
 
@@ -501,28 +614,28 @@
             <tbody>
               <tr>
                 <td><strong>Node v26 SQLite Builds</strong></td>
-                <td>Native C++ addons failed against modern Node v26 headers across dev environments.</td>
-                <td>Adopted built-in <code>node:sqlite</code> (<code>DatabaseSync</code>) with WAL concurrency—zero native compile steps.</td>
+                <td>Native C++ addons failed to compile against Node v26 headers across dev machines.</td>
+                <td>Switched to built-in <code>node:sqlite</code> (<code>DatabaseSync</code>) with WAL concurrency so there are zero native build steps.</td>
               </tr>
               <tr>
                 <td><strong>Uncached iCloud Edits</strong></td>
-                <td>iCloud Macs flag edited images whose rendered outputs may not exist locally.</td>
-                <td>Built a fallback path in Python <code>osxphotos</code> exporting unedited originals rather than dropping photos.</td>
+                <td>iCloud Macs flag edited images whose rendered files may not be downloaded locally.</td>
+                <td>Added a fallback in Python <code>osxphotos</code> to export the unedited original instead of skipping photos.</td>
               </tr>
               <tr>
                 <td><strong>Non-Mac Relatives</strong></td>
-                <td>Family members on Android, Windows, or phones couldn't use local macOS export scripts.</td>
-                <td>Engineered cross-platform browser upload ingestion using <code>multer</code> + <code>sharp</code> with instant SQLite registration.</td>
+                <td>Relatives on Android, Windows, or iPhones couldn't run local Mac export scripts.</td>
+                <td>Built cross-platform browser upload ingestion using <code>multer</code> + <code>sharp</code> with instant SQLite registration.</td>
               </tr>
               <tr>
                 <td><strong>Multi-Author Memory Edits</strong></td>
-                <td>Inline edits risked losing earlier nuances; conflicting stories needed equal visibility.</td>
+                <td>Inline edits risked erasing earlier details, and differing memories needed equal weight.</td>
                 <td>Logged immutable snapshots into <code>caption_history</code> inside transactions and displayed peer notes above forms.</td>
               </tr>
               <tr>
                 <td><strong>Long-Term Family Custody</strong></td>
-                <td>Oral history must outlive any single web server or framework.</td>
-                <td>Built streaming collision-safe ZIP archives bundling JPEGs, human-readable <code>.txt</code> sidecars, and JSON manifests.</td>
+                <td>Family stories have to outlive any single web server or framework.</td>
+                <td>Built streaming collision-safe ZIP exports bundling JPEGs, plain <code>.txt</code> story files, and JSON manifests.</td>
               </tr>
             </tbody>
           </table>
@@ -530,24 +643,23 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="takeaway-heading">
+    <section class="section" id="takeaway-heading" data-jargon-view="on" aria-labelledby="takeaway-title">
       <div class="container">
         <div class="case-grid-2">
           <article class="nb-card nb-card--amber manifesto-card">
             <div style="display: flex; flex-direction: column; gap: var(--space-3);">
               <span class="eyebrow" style="color: #111315;">05 // Personal Takeaway</span>
-              <h2 id="takeaway-heading" style="font-size: var(--text-2xl);">Falling in Love with Neo-Brutalism</h2>
+              <h2 id="takeaway-title" style="font-size: var(--text-2xl);">Falling in Love with Neo-Brutalism</h2>
               <p>
-                More than any database trick, hardening Family Captions permanently shaped my design
-                compass. Stripping decorative fluff down to honest monochrome typography, crisp rules,
-                WCAG contrast even on disabled states, and giant clickable targets directly helped my
-                family interact naturally—and inspired the Neo-Brutalist portfolio you are exploring right
-                now.
+                More than any database trick, hardening Family Captions permanently shaped how I design
+                interfaces. Stripping away decoration down to clean mono typography, crisp borders, high
+                contrast even on disabled buttons, and huge tap targets directly helped my family use the
+                app naturally (and inspired this whole portfolio).
               </p>
             </div>
             <blockquote class="manifesto-quote">
-              "Bridging 'it works on a laptop' to 'my whole family can preserve 20,000 memories together'
-              is why building software from scratch feels like magic."
+              "Bridging 'it works on a laptop' to 'my whole family can save 20,000 memories together'
+              is why building software from scratch feels so rewarding."
             </blockquote>
           </article>
 
@@ -556,10 +668,10 @@
               <span class="eyebrow">Accessibility Rigor &amp; Next Iterations</span>
               <h3>Built for Every Generation &amp; Screen</h3>
               <p>
-                Running on four core dependencies preserves clarity alongside strict interface
-                guardrails: a <code>16px</code> text floor, <code>52px</code> hit targets, zero
-                faded opacity on disabled states, full keyboard navigation across queues, and clean
-                UUID round-trips ready for offline reunion hosting or Apple Photos write-backs.
+                Staying on four production dependencies keeps the app easy to maintain alongside strict UI
+                guardrails: a <code>16px</code> text floor, <code>52px</code> tap targets, solid contrast on
+                disabled states, full keyboard navigation across queues, and clean UUID round-trips ready
+                for offline reunion hosting or Apple Photos write-backs.
               </p>
             </div>
             <div class="hero-cta-group" style="margin-top: 0;">
@@ -576,9 +688,9 @@
         <div class="cta-banner">
           <div>
             <span class="eyebrow" style="color: #111315;">Explore More</span>
-            <h2>See how programming serves work, community, and family</h2>
+            <h2>See how coding serves work, community, and family</h2>
             <p style="margin-top: 0.75rem;">
-              Inspect my active MLPP internship, browse ElizaPlaybill, or explore the full project archive.
+              Check out Timeline, browse ElizaPlaybill, or explore the full project archive.
             </p>
           </div>
           <div class="cta-actions">

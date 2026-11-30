@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <script src="./js/theme.js"></script>
+  <script src="./js/jargon-toggle.js"></script>
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
@@ -30,14 +31,23 @@
             <a class="breadcrumb-link" href="./projects.html">← All Projects</a>
             <a class="breadcrumb-link" href="./projects.html?category=personal">Personal Builds</a>
           </div>
-          <span class="eyebrow">Personal Case Study 04 // Interactive Birthday Experience</span>
+          <span class="eyebrow">Personal Case Study 04 // Interactive Birthday Gift</span>
           <h1>ElizaPlaybill</h1>
-          <p class="page-hero-lead">
-            A bespoke, mobile-first web application modeled after an authentic Broadway
-            <em>Playbill</em> magazine for Eliza's 26th birthday—reframed from blank-card paralysis
-            into pure frontend engineering, with zero AI prose, zero templates, and zero runtime
-            dependencies.
+
+          <p class="page-hero-lead" data-jargon-view="off">
+            It was our first birthday together, and Eliza loves Broadway. Instead of squeezing everything
+            onto a paper card, I built a 7-page Playbill website you swipe through on your phone. No AI
+            text, no templates, and real notes from her close friends hidden inside the song list.
           </p>
+
+          <p class="page-hero-lead" data-jargon-view="on">
+            A mobile-first web app modeled after an authentic Broadway <em>Playbill</em> booklet for
+            Eliza's 26th birthday. Turning blank-card paralysis into clean frontend work with zero AI prose,
+            zero templates, and zero external runtime libraries.
+          </p>
+
+          <jargon-toggle></jargon-toggle>
+
           <div class="hero-cta-group">
             <a
               class="btn btn-primary"
@@ -47,11 +57,41 @@
             >
               Launch Live Playbill ↗
             </a>
-            <a class="btn btn-surface" href="#architecture">Architecture &amp; Engineering ↓</a>
+            <a class="btn btn-surface" href="#architecture" data-jargon-view="on">Architecture &amp; Engineering ↓</a>
           </div>
         </div>
 
-        <aside class="nb-card profile-facts-card" aria-label="ElizaPlaybill specifications">
+        <aside class="nb-card profile-facts-card" data-jargon-view="off" aria-label="ElizaPlaybill plain-English summary">
+          <div class="collection-preview-meta">
+            <span class="nb-tag nb-tag--amber">PLAIN_ENGLISH.SUMMARY</span>
+            <span class="eyebrow">Live Keepsake</span>
+          </div>
+
+          <dl class="facts-list">
+            <div class="facts-row">
+              <dt>What it is</dt>
+              <dd>A swipeable Broadway Playbill birthday gift</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Made for</dt>
+              <dd>Eliza (now my wife!)</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Built in</dt>
+              <dd>~30 hours in April 2026</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Special touch</dt>
+              <dd>Friend tributes hidden inside the song list</dd>
+            </div>
+          </dl>
+
+          <p style="font-size: var(--text-sm);">
+            Best viewed on a phone (or a narrow window) so you can swipe page by page like a real theater program.
+          </p>
+        </aside>
+
+        <aside class="nb-card profile-facts-card" data-jargon-view="on" aria-label="ElizaPlaybill specifications">
           <div class="collection-preview-meta">
             <span class="nb-tag nb-tag--amber">PERSONAL_BUILD.SPEC</span>
             <span class="eyebrow">Live on Render</span>
@@ -92,37 +132,105 @@
       </div>
     </section>
 
-    <section class="section" aria-label="Key technical metrics">
+    <section class="section" data-jargon-view="off" aria-labelledby="eliza-plain-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">Plain English // The Story</span>
+            <h2 id="eliza-plain-heading">Turning a Blank Birthday Card Into a Broadway Booklet</h2>
+          </div>
+        </div>
+
+        <div class="case-grid-2">
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">01 // WHAT IT IS</span>
+            <h3>A 7-Page Mini Playbill on Your Phone</h3>
+            <p>
+              It looks like the yellow-bannered Playbill booklet you get at a Broadway show. You swipe
+              sideways through seven pages: the cover, a cast and credits page for friends and family, and
+              an Act I &amp; II song list. It also has two parody ads (one hides a 4-photo collage), a
+              letter from me, and a 5-star review at the end.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">02 // WHY I BUILT IT</span>
+            <h3>Blank-Card Paralysis</h3>
+            <p>
+              Eliza collects Playbills and loves New York. I wanted her 26th birthday gift to feel
+              special, our first birthday together. Whenever I stared at a blank paper card or tried to
+              pick colors, I froze up. Coding is how I express myself best, so using Playbill's real
+              design rules got me unstuck right away.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">03 // HOW IT WORKS</span>
+            <h3>Tap a Song Title, Read a Friend's Note</h3>
+            <p>
+              Each song in Act I and Act II is named after a word that describes Eliza (<em>Whimsical</em>,
+              <em>Genuine</em>, <em>Extraordinary</em>, and more). Tap any song, and a birthday message
+              from one of her close friends pops up. Friends were still texting me notes that morning, so
+              keeping the messages in one neat list file let me drop them in within seconds.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">04 // WHAT CAME OUT OF IT</span>
+            <h3>She Loved It (And Now We're Married)</h3>
+            <p>
+              I built the whole site in about 30 hours and put it online for free. She can open it
+              anytime on her phone. Best outcome possible: that chapter led straight into us getting
+              married.
+            </p>
+          </article>
+        </div>
+
+        <div class="nb-card jargon-cta-strip">
+          <div>
+            <strong>Want to see the touch-swipe math, bundle size, and carousel bug fix?</strong>
+            <p style="font-size: var(--text-sm); margin-top: 0.2rem;">
+              Flip Jargon ON for the 7-page SPA layout, ~4.1 KB Vanilla JS, TouchEvent threshold logic, and cache-safe image fade.
+            </p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-set-jargon="on" data-scroll-top>
+            Turn Jargon: ON →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-jargon-view="on" aria-label="Key technical metrics">
       <div class="container">
         <div class="kpi-grid">
           <article class="nb-card nb-card--amber kpi-card">
             <span class="eyebrow" style="color: #111315;">JavaScript Bundle</span>
             <span class="kpi-value">~4.1 KB</span>
-            <p>122 lines of pure Vanilla ES6+ logic powered directly by native Browser APIs.</p>
+            <p>122 lines of plain Vanilla ES6+ using native Browser APIs with zero dependencies.</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Compiled Styles</span>
             <span class="kpi-value">~4.8 KB</span>
-            <p>266 lines of Flexbox, Grid, Playbill typography rules, transitions &amp; cues.</p>
+            <p>266 lines of Flexbox, Grid, Playbill typography rules, transitions, and cues.</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Booklet Structure</span>
             <span class="kpi-value">7 Pages</span>
-            <p>Unified horizontal booklet spanning Playbill cover, cast, Act I/II songs &amp; finale.</p>
+            <p>Single horizontal track spanning cover, cast, Act I/II songs, parody ads, note &amp; finale.</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Authorship</span>
             <span class="kpi-value">0 AI</span>
-            <p>Zero templates, zero external JS packages—100% personal writing and inside jokes.</p>
+            <p>Zero templates and zero external JS packages (100% personal writing and inside jokes).</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="story-heading">
+    <section class="section" data-jargon-view="on" aria-labelledby="story-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -136,10 +244,9 @@
             <span class="pillar-index">01 // THE CHALLENGE</span>
             <h3>Why Physical Cards Fell Short</h3>
             <p>
-              I wanted to make an unforgettable 26th birthday card for my New York &amp; Broadway
-              Playbill–collecting partner—our first birthday celebrated together. Hand-lettering,
-              picking stationery colors from scratch, and facing an empty white page made creative
-              work stall out fast.
+              I wanted to make an unforgettable 26th birthday card for my New York and Broadway
+              Playbill-collecting partner (our first birthday together). Hand-lettering, picking colors
+              from scratch, and staring at a blank white card stalled my progress fast.
             </p>
           </article>
 
@@ -147,10 +254,10 @@
             <span class="pillar-index">02 // DOMAIN MODELING</span>
             <h3>Using Broadway Playbill Grammar as a Spec</h3>
             <p>
-              Instead of fighting a blank canvas, I treated software as my artistic medium. Locking
-              the visual grammar to Playbill yellow (<code>#fde513</code>), crisp <code>1px</code>
-              black rules, and an <code>Oswald</code> + <code>Lora</code> + <code>Playfair Display</code>
-              type hierarchy eliminated guesswork instantly.
+              Instead of fighting a blank page, I used software as my medium. Locking the design to
+              Playbill yellow (<code>#fde513</code>), crisp <code>1px</code> black borders, and an
+              <code>Oswald</code> + <code>Lora</code> + <code>Playfair Display</code> type hierarchy
+              removed the guesswork immediately.
             </p>
           </article>
 
@@ -158,11 +265,10 @@
             <span class="pillar-index">03 // COLLABORATIVE STORYTELLING</span>
             <h3>Close Friends Disguised as Musical Numbers</h3>
             <p>
-              Rather than packing every feeling into a single block of prose, friends became cast
-              members performing Act I &amp; Act II songs titled after Eliza's traits
-              (<em>Whimsical</em>, <em>Indescribable</em>, <em>Genuine</em>, <em>Assertive</em>,
-              <em>Extraordinary</em>, <em>Thoughtful</em>, <em>Lighthearted</em>)—opening heartfelt
-              tributes when tapped.
+              Rather than dumping all the feelings into one long wall of text, friends became cast members
+              performing Act I &amp; Act II songs named after Eliza's traits (<em>Whimsical</em>,
+              <em>Indescribable</em>, <em>Genuine</em>, <em>Assertive</em>, <em>Extraordinary</em>,
+              <em>Thoughtful</em>, <em>Lighthearted</em>). Tapping any song opens that friend's tribute.
             </p>
           </article>
 
@@ -170,17 +276,17 @@
             <span class="pillar-index">04 // RAPID DATA UPDATES</span>
             <h3>Zero-Stress Sprint Edits via Decoupled JSON</h3>
             <p>
-              With active building compressed into a focused ~30-hour birthday sprint, friend
-              messages kept arriving up to the morning of the surprise. Storing tributes cleanly inside
-              static <code>messages.json</code> meant cast and message changes took seconds with zero
-              layout risk.
+              With the build compressed into a ~30-hour birthday sprint, friend messages kept coming in
+              right up to the morning of the surprise. Keeping tributes inside a static
+              <code>messages.json</code> file meant adding or editing a message took seconds without
+              touching layout code.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="architecture" aria-labelledby="architecture-heading">
+    <section class="section" id="architecture" data-jargon-view="on" aria-labelledby="architecture-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -195,7 +301,7 @@
             <div class="arch-node">
               <span class="eyebrow">Viewport Lock</span>
               <h3><code>#app-container</code></h3>
-              <p>Locked to <code>100vw × 100vh</code> with <code>overflow: hidden</code> to stop native browser rubber-banding.</p>
+              <p>Locked to <code>100vw × 100vh</code> with <code>overflow: hidden</code> to stop native browser bounce.</p>
             </div>
 
             <div class="arch-arrow" aria-hidden="true">→</div>
@@ -203,7 +309,7 @@
             <div class="arch-node arch-node--accent">
               <span class="eyebrow" style="color: #111315;">GPU Track</span>
               <h3><code>#page-track</code></h3>
-              <p>Flex row housing 7 full-width pages animated via GPU-composited <code>translateX(-100vw)</code> transforms.</p>
+              <p>Flex row holding 7 full-width pages animated via GPU-friendly <code>translateX(-100vw)</code> transforms.</p>
             </div>
 
             <div class="arch-arrow" aria-hidden="true">→</div>
@@ -211,7 +317,7 @@
             <div class="arch-node">
               <span class="eyebrow">Scroll Isolation</span>
               <h3>7 <code>.page</code> Panels</h3>
-              <p>Each booklet page enables independent vertical <code>overflow-y: auto</code> for long billing credits or letters.</p>
+              <p>Each booklet page has its own vertical <code>overflow-y: auto</code> for long credits or letters.</p>
             </div>
 
             <div class="arch-arrow" aria-hidden="true">→</div>
@@ -219,7 +325,7 @@
             <div class="arch-node arch-node--sky">
               <span class="eyebrow" style="color: #111315;">Flyweight UI</span>
               <h3>JSON + Single Modal</h3>
-              <p>One startup <code>fetch('messages.json')</code> populates a reusable XSS-safe overlay modal across songs.</p>
+              <p>One startup <code>fetch('messages.json')</code> fills one reusable XSS-safe modal across all songs.</p>
             </div>
           </div>
         </div>
@@ -237,17 +343,17 @@
               <tr>
                 <td><strong>01</strong></td>
                 <td>Playbill Cover</td>
-                <td>Signature <code>#fde513</code> masthead, custom venue billing (Eccles Theater), portrait artwork, and animated swipe cue.</td>
+                <td>Signature <code>#fde513</code> masthead, custom venue billing (Eccles Theater), portrait art, and animated swipe cue.</td>
               </tr>
               <tr>
                 <td><strong>02</strong></td>
                 <td>Billing &amp; Credits</td>
-                <td>3-column CSS Grid cast roster celebrating friends &amp; family, humorous production credits, and parody sponsors.</td>
+                <td>3-column CSS Grid cast roster celebrating friends &amp; family, funny production credits, and parody sponsors.</td>
               </tr>
               <tr>
                 <td><strong>03</strong></td>
                 <td>Musical Numbers (Act I &amp; II)</td>
-                <td>Print-faithful flexbox <code>.leader-dots</code> aligning songs and cast; tapping any title opens that friend's tribute.</td>
+                <td>Print-style flexbox <code>.leader-dots</code> aligning songs and cast; tapping any title opens that friend's tribute.</td>
               </tr>
               <tr>
                 <td><strong>04</strong></td>
@@ -257,17 +363,17 @@
               <tr>
                 <td><strong>05</strong></td>
                 <td>Director's Note</td>
-                <td>Justified long-form personal birthday letter rendered in crisp <code>Playfair Display</code> closed with a signature PNG.</td>
+                <td>Justified long-form personal birthday letter set in <code>Playfair Display</code> and closed with a signature PNG.</td>
               </tr>
               <tr>
                 <td><strong>06</strong></td>
                 <td>Interactive Ad II (<em>BF-26 Model</em>)</td>
-                <td>Tongue-in-cheek relationship parody product ad matching vintage Broadway magazine copywriting.</td>
+                <td>Tongue-in-cheek relationship parody product ad matching vintage Broadway magazine copy.</td>
               </tr>
               <tr>
                 <td><strong>07</strong></td>
                 <td>Birthday Finale</td>
-                <td>5-star Broadway critic review framing a final birthday salute over custom commemorative photography.</td>
+                <td>5-star Broadway critic review framing a final birthday salute over custom commemorative photos.</td>
               </tr>
             </tbody>
           </table>
@@ -275,7 +381,7 @@
       </div>
     </section>
 
-    <section class="section" id="highlights" aria-labelledby="highlights-heading">
+    <section class="section" id="highlights" data-jargon-view="on" aria-labelledby="highlights-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -290,10 +396,9 @@
             <div class="timeline-content">
               <h3>Consolidating Multi-Page Files Into an Instant Booklet</h3>
               <p>
-                Early sketches separated views across standalone HTML documents, which broke booklet
-                immersion with full-page flashes and repeatedly discarded fetched tribute state.
-                Consolidating all seven scenes into one horizontal track eliminated page transitions
-                and kept startup fetching to a single request.
+                My first sketches split each page into separate HTML files, which caused white page
+                flashes and re-fetched tribute JSON on every turn. Putting all seven scenes into one
+                horizontal track removed page reloads and kept startup to a single fetch.
               </p>
             </div>
           </article>
@@ -303,11 +408,11 @@
             <div class="timeline-content">
               <h3>Tap vs. Swipe Disambiguation &amp; Scroll Dead-Zone Filtering</h3>
               <p>
-                Supporting horizontal swipes, vertical reading scroll, and clickable song/photo elements
-                on one mobile screen requires guarding against zero-drag taps. Because simple taps never
-                trigger <code>touchmove</code> (leaving <code>currentX === 0</code>), checking
+                Supporting horizontal page swipes, vertical reading scroll, and clickable song/photo
+                elements on one phone screen meant guarding against zero-drag taps. Because simple taps
+                never fire <code>touchmove</code> (leaving <code>currentX === 0</code>), checking
                 <code>startX !== 0 &amp;&amp; currentX !== 0</code> and requiring a <code>50px</code>
-                swipe threshold guarantees intentional flips without fighting vertical reading.
+                swipe threshold makes page flips feel solid without interrupting vertical reading.
               </p>
             </div>
           </article>
@@ -317,11 +422,11 @@
             <div class="timeline-content">
               <h3>Race-Condition-Safe Cross-Fade Carousel &amp; XSS-Safe Modals</h3>
               <p>
-                For the <em>MemoryMix</em> ad carousel, assigning <code>carouselImg.onload</code>
-                <em>before</em> updating <code>carouselImg.src</code> eliminates a classic browser-cache
-                race condition where cached JPEGs complete synchronously and stall at
-                <code>opacity: 0</code>. Meanwhile, assigning <code>textContent</code> in the singleton
-                song modal renders emojis and punctuation cleanly with zero HTML injection exposure.
+                For the <em>MemoryMix</em> ad carousel, setting <code>carouselImg.onload</code>
+                <em>before</em> updating <code>carouselImg.src</code> avoids a classic browser-cache race
+                condition where cached JPEGs finish instantly and get stuck at <code>opacity: 0</code>.
+                Using <code>textContent</code> in the song modal also renders emojis and punctuation cleanly
+                with zero HTML injection risk.
               </p>
             </div>
           </article>
@@ -384,23 +489,22 @@ carouselImg.<span class="function">addEventListener</span>(<span class="string">
           <span class="eyebrow">Post-Launch Retrospective // Edge Cases &amp; Desktop Parity</span>
           <h3 style="margin-top: 0.35rem;">What I Would Harden Next for Production Reuse</h3>
           <p style="margin-top: 0.4rem;">
-            Because this gift shipped in a 30-hour sprint specifically for Eliza's phone screen, a
-            subsequent iteration for broad desktop users would add three structural upgrades directly
-            applied in my later portfolio UI work: explicit <code>ArrowLeft</code> / <code>ArrowRight</code>
-            keyboard &amp; on-screen button navigation, timer cancellation (<code>clearTimeout</code> /
-            <code>transitionend</code> guards) against rapid multi-taps on the photo carousel, and
-            percentage-based track offsets avoiding scrollbar width drift.
+            Because this gift shipped in a 30-hour sprint made specifically for Eliza's phone screen, a
+            wider desktop version would add three upgrades I later used on this portfolio:
+            <code>ArrowLeft</code> / <code>ArrowRight</code> keyboard and button navigation, timer
+            cancellation (<code>clearTimeout</code> / <code>transitionend</code> checks) if someone taps
+            the photo carousel rapidly, and percentage-based track offsets to avoid scrollbar width drift.
           </p>
         </article>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="outcome-heading">
+    <section class="section" id="outcome-heading" data-jargon-view="on" aria-labelledby="outcome-title">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
             <span class="eyebrow">04 // Impact &amp; Reflection</span>
-            <h2 id="outcome-heading">Why Building for People You Love Matters</h2>
+            <h2 id="outcome-title">Why Building for People You Love Matters</h2>
           </div>
         </div>
 
@@ -410,10 +514,9 @@ carouselImg.<span class="function">addEventListener</span>(<span class="string">
               <span class="eyebrow" style="color: #111315;">Best Possible Product Metric</span>
               <h3>From First Birthday Surprise to Marriage</h3>
               <p>
-                ElizaPlaybill turned a blank-card block into an interactive keepsake tailored to
-                Eliza's love of Broadway and New York—delivered free over HTTPS with zero server
-                maintenance. Best of all, coding has always been how I speak from the heart: that
-                chapter led right into us getting married.
+                ElizaPlaybill turned blank-card paralysis into a personal keepsake built around Eliza's love
+                for Broadway and New York (hosted free over HTTPS with zero maintenance). Coding has always
+                been how I speak from the heart, and that chapter led straight into us getting married.
               </p>
             </div>
             <a
@@ -432,10 +535,10 @@ carouselImg.<span class="function">addEventListener</span>(<span class="string">
               <span class="eyebrow">Engineering Takeaway</span>
               <h3>Right-Sizing Tech Beats Framework Overkill</h3>
               <p>
-                Skipping bundlers and heavy SPA frameworks for a 30-hour weekend build kept code small
-                (~9 KB total JS + CSS), deployment instant on Render's free tier, and iteration joyful.
-                It proved that the exact same instinct behind enterprise architecture—modularity, clear
-                state boundaries, clean constraints—makes personal coding endlessly fun.
+                Skipping bundlers and heavy SPA frameworks for a 30-hour weekend build kept the whole app
+                tiny (~9 KB total JS + CSS), instant to host on Render's free tier, and genuinely fun to
+                write. Clear state boundaries and clean constraints make personal projects just as
+                satisfying as work systems.
               </p>
             </div>
             <div class="hero-cta-group" style="margin-top: 0;">
@@ -452,9 +555,9 @@ carouselImg.<span class="function">addEventListener</span>(<span class="string">
         <div class="cta-banner">
           <div>
             <span class="eyebrow" style="color: #111315;">Keep Exploring</span>
-            <h2>Inspect my enterprise systems, active internship, or photography</h2>
+            <h2>Check out my other personal builds or client systems</h2>
             <p style="margin-top: 0.75rem;">
-              Try the live mini-apps in Family Captions, JMF Survey, and MLPP Glossary.
+              Try the live mini-apps in Timeline, Family Captions, JMF Survey, and MLPP Glossary.
             </p>
           </div>
           <div class="cta-actions">

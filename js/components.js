@@ -243,8 +243,7 @@
                   <span class="brand-text">jafc.portfolio()</span>
                 </a>
                 <p>
-                  Jorge Flores — Frontend &amp; Full-Stack Software Engineer (Ensign College '27).
-                  Coding with craft, family, and clarity in Salt Lake City, UT.
+                  Jorge Flores (Ensign College '27). Software engineer in Salt Lake City who builds things for work, family, and fun.
                 </p>
               </div>
 
@@ -270,7 +269,7 @@
             </div>
 
             <div class="footer-bottom">
-              <span>© ${displayYear} Jorge Flores (jafc120). Zero-dependency HTML, CSS &amp; JS on GitHub Pages.</span>
+              <span>© ${displayYear} Jorge Flores (jafc120). Plain HTML, CSS, and JS on GitHub Pages.</span>
               <a href="#top" class="btn btn-sm btn-surface">↑ Back to top</a>
             </div>
           </div>
@@ -285,27 +284,75 @@
         <aside class="nb-card profile-facts-card" aria-label="Photography field specs">
           <div class="collection-preview-meta">
             <span class="nb-tag nb-tag--amber">FIELD_LENS.SPEC</span>
-            <span class="eyebrow">Creative Hobby</span>
+            <span class="eyebrow">Off the Clock</span>
           </div>
           <dl class="facts-list">
             <div class="facts-row">
               <dt>Subjects</dt>
-              <dd>Moab Red Rock · Autumn Light · Street</dd>
+              <dd>Moab Red Rock · Fall Leaves · Street</dd>
             </div>
             <div class="facts-row">
-              <dt>Color Pipeline</dt>
-              <dd>Grain · Shadow Depth · Natural Contrast</dd>
+              <dt>Look</dt>
+              <dd>Film Grain · Deep Shadows · Warm Contrast</dd>
             </div>
             <div class="facts-row">
-              <dt>Exports</dt>
-              <dd>Full-Res Mobile Wallpapers (Free)</dd>
+              <dt>Downloads</dt>
+              <dd>Full-Res Phone Wallpapers (Free)</dd>
             </div>
           </dl>
           <p style="font-size: var(--text-sm);">
-            Photography keeps my visual eye sharp for UI contrast, composition, and pacing.
+            Taking photos gets me away from the screen and keeps my eye sharp for contrast and framing when I go back to building UIs.
           </p>
         </aside>
       `;
+    }
+  }
+
+  class JargonToggle extends HTMLElement {
+    connectedCallback() {
+      this.innerHTML = `
+        <div class="jargon-toggle-bar" role="region" aria-label="Case study technical detail level">
+          <div class="jargon-toggle-top">
+            <span class="eyebrow">Reading Mode</span>
+            <div class="jargon-toggle-group" role="group" aria-label="Toggle technical jargon">
+              <button
+                type="button"
+                class="jargon-toggle-btn is-active"
+                data-jargon-choice="off"
+                aria-pressed="true"
+              >
+                Jargon: OFF
+              </button>
+              <button
+                type="button"
+                class="jargon-toggle-btn"
+                data-jargon-choice="on"
+                aria-pressed="false"
+              >
+                Jargon: ON
+              </button>
+            </div>
+          </div>
+          <p class="jargon-toggle-hint" data-jargon-hint>
+            Showing the plain-English version. Flip Jargon ON for the code, architecture, and specs.
+          </p>
+        </div>
+      `;
+
+      this.querySelectorAll('[data-jargon-choice]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const choice = btn.getAttribute('data-jargon-choice') === 'on' ? 'on' : 'off';
+          if (window.JargonManager) {
+            window.JargonManager.setMode(choice, true);
+          } else {
+            document.documentElement.dataset.jargon = choice;
+          }
+        });
+      });
+
+      if (window.JargonManager) {
+        window.JargonManager.syncControls();
+      }
     }
   }
 
@@ -317,6 +364,9 @@
   }
   if (!customElements.get('collection-intro')) {
     customElements.define('collection-intro', CollectionIntro);
+  }
+  if (!customElements.get('jargon-toggle')) {
+    customElements.define('jargon-toggle', JargonToggle);
   }
 
   // Bind any copy-email buttons across pages once DOM is ready.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Engineering Case Study: MLPP (Mayan Language Preservation Project) — Web Development Internship on mayanlanguages.wiki featuring Drupal modules, Views Bulk Operations, frontend simplification, and an interactive Data Audit Mini-App.">
+  <meta name="description" content="Case Study: MLPP (Mayan Language Preservation Project) — Web Development Internship on mayanlanguages.wiki featuring Drupal, Views Bulk Operations, frontend cleanup, and an interactive Data Audit Mini-App.">
   <meta name="keywords" content="MLPP, Mayan Language Preservation Project, mayanlanguages.wiki, Drupal, Views Bulk Operations, PHP, Web Development Intern, Jorge Flores">
   <title>MLPP Glossary &amp; Audit Case Study | jafc.portfolio() — Jorge Flores</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <script src="./js/theme.js"></script>
+  <script src="./js/jargon-toggle.js"></script>
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
@@ -31,15 +32,27 @@
             <a class="breadcrumb-link" href="./projects.html">← All Projects</a>
             <a class="breadcrumb-link" href="./projects.html?category=engineering">Engineering Builds</a>
           </div>
-          <span class="eyebrow">Case Study 03 // Active Web Development Internship</span>
+          <span class="eyebrow">Case Study 03 // Web Development Internship</span>
           <h1>MLPP Glossary &amp; Data Audit</h1>
-          <p class="page-hero-lead">
-            Core engineering across the <strong>Mayan Language Preservation Project</strong>
-            (<a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki</a>)
-            glossary infrastructure—redesigning the frontend architecture, simplifying legacy HTML,
-            and resolving Drupal Views data integrity bottlenecks so language scholars can track live
-            translation progress accurately.
+
+          <p class="page-hero-lead" data-jargon-view="off">
+            I'm helping preserve Mayan languages online at
+            <a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki</a>.
+            When I started my internship, their progress charts showed up blank. Invisible leftover
+            formatting in the database was fooling the site. I cleaned out the junk data, redesigned the
+            pages, and added live percentage trackers for each dictionary.
           </p>
+
+          <p class="page-hero-lead" data-jargon-view="on">
+            Core web engineering for the <strong>Mayan Language Preservation Project</strong>
+            (<a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki</a>).
+            I redesigned the frontend, simplified messy legacy HTML, and used Drupal Views Bulk Operations
+            to clear empty markup breaking backend reporting so researchers can track translation and media
+            percentages accurately.
+          </p>
+
+          <jargon-toggle></jargon-toggle>
+
           <div class="hero-cta-group">
             <a class="btn btn-primary" href="#mlpp-mini-app">Try Interactive Audit Mini-App ↓</a>
             <a class="btn btn-secondary" href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">
@@ -48,7 +61,37 @@
           </div>
         </div>
 
-        <aside class="nb-card profile-facts-card" aria-label="MLPP internship specifications">
+        <aside class="nb-card profile-facts-card" data-jargon-view="off" aria-label="MLPP plain-English summary">
+          <div class="collection-preview-meta">
+            <span class="nb-tag nb-tag--amber">PLAIN_ENGLISH.SUMMARY</span>
+            <span class="eyebrow">Sep – Dec 2026</span>
+          </div>
+
+          <dl class="facts-list">
+            <div class="facts-row">
+              <dt>What it is</dt>
+              <dd>An online Mayan language dictionary</dd>
+            </div>
+            <div class="facts-row">
+              <dt>My role</dt>
+              <dd>Web Development Intern</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Team</dt>
+              <dd>Dir. Winston Scott · Sup. Wyatt Bruchhauser</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Main fix</dt>
+              <dd>Brought blank progress stats back to life</dd>
+            </div>
+          </dl>
+
+          <p style="font-size: var(--text-sm);">
+            Try the interactive demo below to see how one invisible tag can fool a whole progress report.
+          </p>
+        </aside>
+
+        <aside class="nb-card profile-facts-card" data-jargon-view="on" aria-label="MLPP internship specifications">
           <div class="collection-preview-meta">
             <span class="nb-tag nb-tag--amber">INTERNSHIP.SPEC</span>
             <span class="eyebrow">Sep – Dec 2026</span>
@@ -87,12 +130,77 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="sar-heading">
+    <section class="section" data-jargon-view="off" aria-labelledby="mlpp-plain-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">Plain English // The Story</span>
+            <h2 id="mlpp-plain-heading">Fixing Invisible Bugs for a Mayan Dictionary</h2>
+          </div>
+        </div>
+
+        <div class="case-grid-2">
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">01 // WHAT IT IS</span>
+            <h3>A Living Dictionary for Mayan Languages</h3>
+            <p>
+              The Mayan Language Preservation Project runs <strong>mayanlanguages.wiki</strong>. Scholars
+              and native speakers use it to document Mayan words (like Q'eqchi', Kaqchikel, and K'iche').
+              They add translations and audio recordings so the languages stay alive.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">02 // WHY I BUILT IT</span>
+            <h3>Blank Reports and an Outdated Layout</h3>
+            <p>
+              When someone cleared out a text box in the editor, it often left invisible blank spacing
+              behind. To the computer, that empty box still looked filled in. That broke the project's
+              progress stats. On top of that, the site looked old and needed a simpler layout.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">03 // HOW IT WORKS</span>
+            <h3>Bulk Cleanup, Cleaner Pages, and Live Percentages</h3>
+            <p>
+              Fixing thousands of dictionary entries by hand would take forever. Instead, I ran an
+              automated bulk cleanup to wipe out those empty formatting leftovers. Then I redesigned the
+              pages with simpler code and added live percentage counters for translations and audio.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">04 // WHAT CAME OUT OF IT</span>
+            <h3>Real Numbers the Team Can Trust</h3>
+            <p>
+              The blank reporting charts came back to life right away. The site is cleaner and much
+              easier for future interns to edit. Best of all, linguists can finally track real dictionary
+              progress.
+            </p>
+          </article>
+        </div>
+
+        <div class="nb-card jargon-cta-strip">
+          <div>
+            <strong>Want to see the Drupal &amp; Views details?</strong>
+            <p style="font-size: var(--text-sm); margin-top: 0.2rem;">
+              Flip Jargon ON for the Situation/Action/Result breakdown and Drupal Views Bulk Operations details.
+            </p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-set-jargon="on" data-scroll-top>
+            Turn Jargon: ON →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sar-heading" data-jargon-view="on" aria-labelledby="sar-title">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
             <span class="eyebrow">01 // Impact Highlights (SAR)</span>
-            <h2 id="sar-heading">Verified Situation · Action · Result</h2>
+            <h2 id="sar-title">Verified Situation · Action · Result</h2>
           </div>
           <span class="nb-tag nb-tag--sky">Active Internship Metrics</span>
         </div>
@@ -108,19 +216,19 @@
             </thead>
             <tbody>
               <tr>
-                <td>Blank backend reporting metrics across language glossary views.</td>
-                <td>Cleared breaking empty HTML tags across stored Drupal fields via targeted bulk cleanup.</td>
+                <td>Backend reporting metrics were coming back blank across language glossary views.</td>
+                <td>Cleared empty HTML tags stored inside Drupal fields using targeted bulk cleanup operations.</td>
                 <td><strong>Restored accurate reporting and tracking pipelines.</strong></td>
               </tr>
               <tr>
-                <td>Outdated visual styling and fragmented frontend templates hurting UX.</td>
-                <td>Executed full website UI redesign and simplified underlying HTML structure.</td>
-                <td><strong>Modernized frontend experience and page maintainability.</strong></td>
+                <td>Outdated styling and tangled frontend templates made the site hard to use and maintain.</td>
+                <td>Did a full website UI redesign and simplified the underlying HTML structure.</td>
+                <td><strong>Cleaner user experience and much simpler page maintenance.</strong></td>
               </tr>
               <tr>
-                <td>Zero visibility into dictionary translation progress across languages.</td>
-                <td>Built dynamic Drupal Views percentage calculations for translation &amp; media auditing.</td>
-                <td><strong>Enabled precise real-time completion metrics for contributors.</strong></td>
+                <td>No easy way to see dictionary translation progress across languages.</td>
+                <td>Set up dynamic Drupal Views percentage calculations for translation and media auditing.</td>
+                <td><strong>Gave contributors live, accurate completion numbers per language.</strong></td>
               </tr>
             </tbody>
           </table>
@@ -132,11 +240,16 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
-            <span class="eyebrow">02 // Interactive Sandbox Demo</span>
+            <span class="eyebrow">Interactive Sandbox Demo</span>
             <h2 id="mlpp-demo-heading">Mini-App: Views Bulk HTML Cleanup &amp; Translation Auditor</h2>
           </div>
           <span class="demo-badge">Live Client-Side Simulation</span>
         </div>
+
+        <p data-jargon-view="off" style="margin-bottom: var(--space-4); max-width: 68ch;">
+          Click <strong>Run Views Bulk Cleanup</strong> below to watch how wiping out invisible empty tags
+          instantly fixes the broken translation percentages (using sample glossary entries).
+        </p>
 
         <div class="sandbox-shell" role="region" aria-label="Interactive MLPP glossary audit simulator">
           <div class="sandbox-bar">
@@ -225,12 +338,12 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="scope-heading">
+    <section class="section" id="scope-heading" data-jargon-view="on" aria-labelledby="scope-title">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
             <span class="eyebrow">03 // Core Engineering Pillars</span>
-            <h2 id="scope-heading">Frontend Simplification &amp; Drupal Infrastructure</h2>
+            <h2 id="scope-title">Frontend Simplification &amp; Drupal Infrastructure</h2>
           </div>
         </div>
 
@@ -239,9 +352,9 @@
             <span class="pillar-index">01 // SITE ARCHITECTURE</span>
             <h3>UI Redesign &amp; HTML Simplification</h3>
             <p>
-              Streamlined cluttered Drupal markup and nested wrappers into clean semantic HTML5
-              components, making glossary search, contributor pages, and mobile navigation faster to
-              maintain and easier for linguists to read.
+              Replaced cluttered Drupal markup and deeply nested wrappers with cleaner semantic HTML5,
+              making glossary search, contributor pages, and mobile navigation faster to update and easier
+              for linguists to read.
             </p>
           </article>
 
@@ -249,9 +362,9 @@
             <span class="pillar-index">02 // DRUPAL MODULES</span>
             <h3>Views Bulk Operations &amp; Dynamic Tracking</h3>
             <p>
-              Built and configured custom Views Bulk Operations (VBO) workflows alongside dynamic
-              Drupal Views aggregations—eliminating manual content cleanup bottlenecks while
-              tracking media coverage per language.
+              Configured Custom Views Bulk Operations (VBO) workflows and dynamic Drupal Views
+              aggregations. That removed slow manual cleanup work and gave the team live media and
+              translation coverage per language.
             </p>
           </article>
 
@@ -259,9 +372,9 @@
             <span class="pillar-index">03 // DATA AUDITING</span>
             <h3>Eliminating Ghost HTML Artifacts</h3>
             <p>
-              Rich-text editors left non-empty whitespace nodes (like <code>&lt;p&gt;&lt;br&gt;&amp;nbsp;&lt;/p&gt;</code>)
-              that tricked field-presence queries into breaking summary metrics. Sanitizing empty
-              nodes restored clean quantitative counts across the entire wiki.
+              Rich-text editors left non-empty whitespace tags (like <code>&lt;p&gt;&lt;br&gt;&amp;nbsp;&lt;/p&gt;</code>)
+              that tricked Drupal field checks and broke summary metrics. Clearing out those empty nodes
+              restored accurate counts across the entire wiki.
             </p>
           </article>
         </div>
@@ -273,14 +386,14 @@
         <div class="cta-banner">
           <div>
             <span class="eyebrow" style="color: #111315;">Explore More</span>
-            <h2>See enterprise PHP architecture or my real-time TypeScript party SaaS</h2>
+            <h2>See my client work or the live spelling bee game</h2>
             <p style="margin-top: 0.75rem;">
-              Try the interactive mini-apps inside JMF Survey and BeeNight, or check out my full resume.
+              Try the interactive mini-apps inside JMF Survey and BeeNight, or open my full resume.
             </p>
           </div>
           <div class="cta-actions">
             <a class="btn btn-surface" href="./jmf-survey.html">JMF Survey + Mini-App →</a>
-            <a class="btn btn-surface" href="./beenight.html">BeeNight (TS) + Mini-App →</a>
+            <a class="btn btn-surface" href="./beenight.html">BeeNight Study →</a>
             <a class="btn btn-surface" href="./about.html">About &amp; Resume</a>
           </div>
         </div>

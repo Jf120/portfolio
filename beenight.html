@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Case Study: BeeNight — Multi-screen live spelling bee platform engineered in TypeScript 5.5, React 18, Node.js, Socket.IO, BroadcastChannel, and procedural Web Audio API. Live on Render.">
+  <meta name="description" content="Case Study: BeeNight — Multi-screen live spelling bee platform built in TypeScript 5.5, React 18, Node.js, Socket.IO, BroadcastChannel, and Web Audio API. Live on Render.">
   <meta name="keywords" content="BeeNight, Spelling Bee, TypeScript, React 18, Socket.IO, BroadcastChannel, Web Audio API, Local-First SaaS, Jorge Flores">
   <title>BeeNight Spelling Bee Case Study | jafc.portfolio() — Jorge Flores</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <script src="./js/theme.js"></script>
+  <script src="./js/jargon-toggle.js"></script>
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
@@ -30,15 +31,24 @@
             <a class="breadcrumb-link" href="./projects.html">← All Projects</a>
             <a class="breadcrumb-link" href="./projects.html?category=engineering">Engineering Builds</a>
           </div>
-          <span class="eyebrow">Case Study 02 // Public TypeScript Multi-Screen SaaS</span>
+          <span class="eyebrow">Case Study 02 // Live Spelling Bee Game Show</span>
           <h1>BeeNight — Live Spelling Bee</h1>
-          <p class="page-hero-lead">
-            A real-time, multi-screen interactive game-show platform built in <strong>TypeScript 5.5</strong>
-            &amp; <strong>React 18</strong> that brings the energy and responsiveness of <em>Kahoot!</em> to live,
-            in-person spelling bees. Born as a custom game show for our apartment housewarming party with my wife,
-            then re-architected into a <strong>Local-First, Ephemeral Multi-Room SaaS</strong> where anyone can
-            host a live spelling bee with zero account sign-up, zero database cost, and complete tenant privacy.
+
+          <p class="page-hero-lead" data-jargon-view="off">
+            Think <em>Kahoot!</em>, except made for a real spelling bee in your living room. My wife and I
+            built it for our housewarming party. The TV shows the timer and confetti while the host runs
+            everything from a phone. Friends loved it, so I put it online for free with no sign-up.
           </p>
+
+          <p class="page-hero-lead" data-jargon-view="on">
+            A multi-screen game show app built in <strong>TypeScript 5.5</strong> and <strong>React 18</strong>
+            that brings <em>Kahoot!</em>-style energy to live, spoken spelling bees. It started as a custom game
+            for our apartment housewarming party, then I rebuilt it as a local-first, multi-room web app where
+            anyone can host a bee with zero sign-up, zero database cost, and clean tenant isolation.
+          </p>
+
+          <jargon-toggle></jargon-toggle>
+
           <div class="hero-cta-group">
             <a
               class="btn btn-primary"
@@ -48,12 +58,46 @@
             >
               Launch Live BeeNight App ↗
             </a>
-            <a class="btn btn-secondary" href="#code-highlights">Inspect TypeScript Deep Dives ↓</a>
-            <a class="btn btn-surface" href="#architecture">System Architecture ↓</a>
+            <a class="btn btn-secondary" href="#code-highlights" data-jargon-view="on">Inspect TypeScript Deep Dives ↓</a>
+            <a class="btn btn-surface" href="#architecture" data-jargon-view="on">System Architecture ↓</a>
           </div>
         </div>
 
-        <aside class="nb-card profile-facts-card" aria-label="BeeNight technical specifications">
+        <aside class="nb-card profile-facts-card" data-jargon-view="off" aria-label="BeeNight plain-English summary">
+          <div class="collection-preview-meta">
+            <span class="nb-tag nb-tag--amber">PLAIN_ENGLISH.SUMMARY</span>
+            <span class="eyebrow">Free Live App</span>
+          </div>
+
+          <dl class="facts-list">
+            <div class="facts-row">
+              <dt>What it is</dt>
+              <dd>A TV + phone spelling bee game</dd>
+            </div>
+            <div class="facts-row">
+              <dt>How it started</dt>
+              <dd>Our apartment housewarming party</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Who uses it</dt>
+              <dd>Game nights, classrooms, parties</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Sign-up needed</dt>
+              <dd>None (runs right in your browser)</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Hosting cost</dt>
+              <dd>$0 database cost</dd>
+            </div>
+          </dl>
+
+          <p style="font-size: var(--text-sm);">
+            Open the TV screen on a laptop, scan the QR code with your phone, and you're the host.
+          </p>
+        </aside>
+
+        <aside class="nb-card profile-facts-card" data-jargon-view="on" aria-label="BeeNight technical specifications">
           <div class="collection-preview-meta">
             <span class="nb-tag nb-tag--amber">TYPESCRIPT_SAAS.SPEC</span>
             <span class="eyebrow">Public Live App on Render</span>
@@ -99,37 +143,105 @@
       </div>
     </section>
 
-    <section class="section" aria-label="Key production metrics">
+    <section class="section" data-jargon-view="off" aria-labelledby="beenight-plain-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">Plain English // The Story</span>
+            <h2 id="beenight-plain-heading">How a Housewarming Game Turned Into a Public App</h2>
+          </div>
+        </div>
+
+        <div class="case-grid-2">
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">01 // WHAT IT IS</span>
+            <h3>A Real Game Show Using Two Screens</h3>
+            <p>
+              BeeNight splits the game into two screens that stay in sync. Plug your laptop into a TV for
+              the big stage (timers, word hints, leaderboards, and confetti). Then your phone acts as a
+              private remote. It shows the word's definition, how to say it, and big Correct / Wrong / Skip
+              buttons.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">02 // WHY I BUILT IT</span>
+            <h3>Trivia Apps Didn't Fit a Spoken Spelling Bee</h3>
+            <p>
+              My wife and I moved into a new apartment and wanted a spelling bee for our housewarming.
+              Every trivia app we tried expected guests to tap multiple-choice answers on their phones.
+              None of them worked when someone stands up to spell out loud while an emcee judges. So I
+              built our own.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">03 // HOW IT WORKS</span>
+            <h3>Saved in Your Browser, Synced by QR Code</h3>
+            <p>
+              I wanted anyone to use it without me paying for cloud databases or storing party photos.
+              Everything saves right inside the host's browser (shrinking guest selfies so they barely take
+              up space). You scan a QR code on the TV with your phone to pair up. All the chimes and
+              buzzers are generated live with zero audio files.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">04 // WHAT CAME OUT OF IT</span>
+            <h3>Our Friends Loved It (And Now Anyone Can Play)</h3>
+            <p>
+              The housewarming bee was a huge hit. Since it costs me $0 in databases to keep up, I left
+              it online for teachers, youth groups, and friend nights. Multiple parties can play at once
+              in private rooms. Nobody ever sees another group's photos or word lists.
+            </p>
+          </article>
+        </div>
+
+        <div class="nb-card jargon-cta-strip">
+          <div>
+            <strong>Want to see the code, architecture, and nerdy details?</strong>
+            <p style="font-size: var(--text-sm); margin-top: 0.2rem;">
+              Flip Jargon ON to read about the TypeScript engine, SHA-256 QR pairing, Web Audio synth, and localStorage image compression.
+            </p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-set-jargon="on" data-scroll-top>
+            Turn Jargon: ON →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-jargon-view="on" aria-label="Key production metrics">
       <div class="container">
         <div class="kpi-grid">
           <article class="nb-card nb-card--amber kpi-card">
             <span class="eyebrow" style="color: #111315;">Tab-to-TV Sync</span>
             <span class="kpi-value">&lt; 5ms</span>
-            <p>Intra-browser <code>BroadcastChannel</code> (`beenight_sync_v1`) stays instant even if party Wi-Fi drops.</p>
+            <p>Same-browser <code>BroadcastChannel</code> (<code>beenight_sync_v1</code>) stays instant even if party Wi-Fi drops.</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Avatar Compression</span>
             <span class="kpi-value">&gt; 99%</span>
-            <p>HTML5 Canvas downscales 3–8MB guest photos into ~15–25KB (<code>256×256</code> JPEG at 0.82 quality).</p>
+            <p>HTML5 Canvas shrinks 3–8MB guest photos down to ~15–25KB (<code>256×256</code> JPEG at 0.82 quality).</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Audio Asset Payload</span>
             <span class="kpi-value">0 KB</span>
-            <p>100% procedural Web Audio API synthesis (dual-oscillator chimes, buzzers, ticks, drumrolls &amp; fanfare).</p>
+            <p>All sound effects (chimes, buzzers, ticks, drumrolls, fanfare) are generated live with the Web Audio API.</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Multi-Tenant Capacity</span>
             <span class="kpi-value">500 Rooms</span>
-            <p>Concurrent isolated rooms (<code>room:BEE-XXXX</code>) in RAM with 12h TTL eviction and $0/mo DB overhead.</p>
+            <p>Isolated rooms (<code>room:BEE-XXXX</code>) held in RAM with 12h TTL cleanup and $0/mo DB cost.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="origin-heading">
+    <section class="section" data-jargon-view="on" aria-labelledby="origin-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -150,14 +262,13 @@
           <span class="pillar-index">ORIGIN STORY // HOUSEWARMING PARTY → PUBLIC SAAS</span>
           <h3 style="margin-top: 0.35rem;">Why Existing Trivia Apps Fell Short</h3>
           <p style="margin-top: 0.5rem;">
-            When my wife and I moved into our new apartment together, we decided to host an interactive spelling
-            bee for our housewarming party. Existing party trivia tools were designed around multiple-choice
-            phone quizzes rather than <strong>live verbal stage performance</strong>—where an emcee judges spoken
-            spelling in real time while a living-room TV drives crowd engagement. After the housewarming party
-            became a hit with our friends, I re-architected BeeNight from a single-household LAN build into a
-            public, multi-room SaaS platform with <strong>5 live-switchable broadcast themes</strong>, platform-locked
-            branding (<code>PLATFORM_BRANDING</code> separated from mutable <code>GameConfig</code>), and
-            progressive disclosure separating essential setup (<em>Rules &amp; Theme</em>) from power-user
+            When my wife and I moved into our new apartment together, we wanted to host a live spelling
+            bee for our housewarming party. Existing trivia apps were built around multiple-choice phone
+            quizzes, not a spoken stage game where an emcee judges spelling in real time while a living-room
+            TV keeps the crowd engaged. After the party was a hit with our friends, I rebuilt BeeNight from
+            a single-house LAN app into a public multi-room site with <strong>5 switchable broadcast themes</strong>,
+            locked platform branding (<code>PLATFORM_BRANDING</code> kept separate from <code>GameConfig</code>),
+            and progressive disclosure separating basic setup (<em>Rules &amp; Theme</em>) from power-user
             modifiers (<em>Advanced Features</em>).
           </p>
         </div>
@@ -167,10 +278,10 @@
             <span class="pillar-index">01 // /tv BROADCAST STAGE</span>
             <h3>Living-Room 10-Foot Display</h3>
             <p>
-              Cinematic TV display featuring contestant spotlight cards, countdown timers, progressive hint
-              reveals, animated leaderboards, synthesized game-show audio, and <code>canvas-confetti</code>
-              celebrations. Decluttered on Lobby, Ranks, and Podium views with a presence-aware
-              <strong>Pair Host QR</strong> button that collapses into a subtle status badge once a Host connects.
+              Big-screen TV view with contestant spotlight cards, countdown timers, progressive letter
+              hints, animated leaderboards, synthesized sound effects, and <code>canvas-confetti</code>
+              bursts. Keeps Lobby, Ranks, and Podium views clean with a <strong>Pair Host QR</strong>
+              button that shrinks into a small status badge once the host connects.
             </p>
           </article>
 
@@ -178,10 +289,10 @@
             <span class="pillar-index">02 // /host TELEPROMPTER</span>
             <h3>Mobile Emcee Remote Control</h3>
             <p>
-              Smartphone remote giving the host private phonetic pronunciations, definitions, example sentences,
-              <code>window.speechSynthesis</code> audio playback, one-tap judgment controls (<code>Correct</code>,
-              <code>Wrong</code>, <code>Skip</code>), and stage-contextual presentation controls over LAN or
-              public HTTPS.
+              Phone remote giving the host private pronunciations, definitions, example sentences,
+              <code>window.speechSynthesis</code> audio playback, one-tap judgment buttons
+              (<code>Correct</code>, <code>Wrong</code>, <code>Skip</code>), and stage controls over
+              local Wi-Fi or public HTTPS.
             </p>
           </article>
 
@@ -189,9 +300,9 @@
             <span class="pillar-index">03 // /admin PRODUCTION STUDIO</span>
             <h3>Pre-Show Roster &amp; Word Bank Suite</h3>
             <p>
-              Zero-login production desk for importing contestant rosters via sanitized CSV, non-destructively
-              framing guest portraits, curating tiered word banks, configuring streak multipliers and sudden-death
-              finals, stepping through a 25-action undo stack, and exporting/importing JSON backups.
+              Zero-login setup screen for importing contestants via sanitized CSV, cropping guest
+              photos cleanly, managing tiered word banks, setting streak multipliers and sudden-death
+              finals, using a 25-action undo stack, and saving/loading JSON backups.
             </p>
           </article>
         </div>
@@ -209,43 +320,45 @@
               <tr>
                 <td><code>LOBBY</code></td>
                 <td>
-                  Renders exclusively <code>LobbyPresentationCard.tsx</code> so the emcee can step through
-                  pre-game contestant bios and portraits without exposing active round buttons.
+                  Shows only <code>LobbyPresentationCard.tsx</code> so the emcee can introduce contestants
+                  and portraits without accidentally tapping active round buttons.
                 </td>
                 <td>
-                  Full-bleed contestant introduction spotlight and presence-aware QR pairing modal with human-readable
-                  passphrase (e.g., <code>HONEY-CROWN-42</code>).
+                  Full-screen contestant spotlight and a QR pairing modal with a human-readable
+                  passphrase (like <code>HONEY-CROWN-42</code>).
                 </td>
               </tr>
               <tr>
                 <td><code>ACTIVE_TURN</code></td>
                 <td>
-                  Renders the active speller card, private teleprompter (phonetics, definition, example sentence),
-                  progressive hint triggers, and sticky bottom judgment bar (<code>Correct</code>, <code>Wrong</code>, <code>Skip</code>).
+                  Shows the current speller, private teleprompter (phonetics, definition, example sentence),
+                  hint buttons, and a sticky bottom bar (<code>Correct</code>, <code>Wrong</code>, <code>Skip</code>).
                 </td>
                 <td>
-                  10-foot speller spotlight, live countdown timer, masked letter slots with progressive hint
-                  reveals, and procedural Web Audio chimes/buzzers.
+                  10-foot speller spotlight, live countdown timer, masked letter tiles with progressive
+                  hints, and synthesized chimes or buzzers.
                 </td>
               </tr>
               <tr>
                 <td><code>LEADERBOARD</code></td>
                 <td>
-                  Renders <code>HostLeaderboardCard.tsx</code> with live survival statistics, elimination counts,
-                  and one-tap round transition controls.
+                  Renders <code>HostLeaderboardCard.tsx</code> with survival stats, elimination counts,
+                  and a one-tap button to start the next round.
                 </td>
                 <td>
-                  Animated standings table with streak indicators, survival badges, and clean footer-free broadcast framing.
+                  Animated standings table with streak badges, survival indicators, and clean framing
+                  with no footer clutter.
                 </td>
               </tr>
               <tr>
                 <td><code>PODIUM</code></td>
                 <td>
-                  Renders <code>HostPodiumCard.tsx</code> (Winners Podium Controller) with remote TV confetti and
-                  victory fanfare triggers.
+                  Renders <code>HostPodiumCard.tsx</code> (Winners Podium Controller) with remote TV
+                  confetti and fanfare buttons.
                 </td>
                 <td>
-                  1st/2nd/3rd place championship podium with <code>canvas-confetti</code> bursts and synthesized fanfare.
+                  1st/2nd/3rd place podium with <code>canvas-confetti</code> bursts and synthesized
+                  victory fanfare.
                 </td>
               </tr>
             </tbody>
@@ -254,7 +367,7 @@
       </div>
     </section>
 
-    <section class="section" id="architecture" aria-labelledby="architecture-heading">
+    <section class="section" id="architecture" data-jargon-view="on" aria-labelledby="architecture-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -265,10 +378,10 @@
         </div>
 
         <p style="margin-bottom: var(--space-5); max-width: 75ch;">
-          To transition BeeNight from a private housewarming prototype into a public multi-tenant SaaS without
-          paying for database hosting or storing personally identifiable guest photos on a server, all game rules
-          live in a single zero-dependency TypeScript engine (<code>src/domain/gameEngine.ts</code>) shared
-          isomorphically between the React client and the stateless Node.js Socket.IO relay.
+          Why did I move state into the browser? Because I wanted anyone to host a game publicly without me
+          paying for a database or storing private guest photos on a server. Every game rule lives in one
+          zero-dependency TypeScript file (<code>src/domain/gameEngine.ts</code>) shared between the React
+          client and a stateless Node.js Socket.IO relay.
         </p>
 
         <div class="arch-diagram-frame" role="region" aria-label="BeeNight local-first architecture flow">
@@ -277,8 +390,8 @@
               <span class="eyebrow">Host Laptop Browser (Source of Truth)</span>
               <h3>Admin (/admin) + TV (/tv)</h3>
               <p>
-                Persists state in <code>localStorage</code> (<code>beenight.gameState.v1</code>) and syncs across
-                tabs in <strong>&lt;5ms</strong> via <code>BroadcastChannel</code> (<code>beenight_sync_v1</code>).
+                Saves state in <code>localStorage</code> (<code>beenight.gameState.v1</code>) and syncs
+                across tabs in <strong>&lt;5ms</strong> via <code>BroadcastChannel</code> (<code>beenight_sync_v1</code>).
               </p>
             </div>
 
@@ -288,8 +401,8 @@
               <span class="eyebrow" style="color: #111315;">Isomorphic Domain Core</span>
               <h3>Pure TS Engine (gameEngine.ts)</h3>
               <p>
-                Scoring formulas, streak multipliers, sudden-death finals, 25-step undo snapshots, CSV sanitization,
-                and strict config whitelisting.
+                Scoring math, streak multipliers, sudden-death finals, 25-step undo snapshots, CSV
+                sanitization, and strict config whitelisting.
               </p>
             </div>
 
@@ -299,8 +412,8 @@
               <span class="eyebrow">Stateless Node.js Relay</span>
               <h3>Ephemeral Room Map (stateStore.ts)</h3>
               <p>
-                Scoped rooms (<code>room:BEE-XXXX</code>) held in RAM with a 12-hour TTL and 500-room LRU cap.
-                Re-hydrates via <code>state:push</code> on reconnect.
+                Rooms (<code>room:BEE-XXXX</code>) live in RAM with a 12-hour TTL and 500-room cap.
+                Re-hydrates via <code>state:push</code> if a client reconnects.
               </p>
             </div>
 
@@ -310,8 +423,8 @@
               <span class="eyebrow" style="color: #111315;">Mobile Devices (LAN / Web)</span>
               <h3>Host Remote (/host?room=BEE-XXXX)</h3>
               <p>
-                Capability-token QR pairing (<code>&amp;auth=&lt;sha256&gt;</code>) authenticates the emcee's phone
-                instantly with zero cross-talk between concurrent parties.
+                Capability-token QR pairing (<code>&amp;auth=&lt;sha256&gt;</code>) pairs the emcee's
+                phone right away with zero cross-talk between parties.
               </p>
             </div>
           </div>
@@ -319,7 +432,7 @@
       </div>
     </section>
 
-    <section class="section" id="code-highlights" aria-labelledby="code-highlights-heading">
+    <section class="section" id="code-highlights" data-jargon-view="on" aria-labelledby="code-highlights-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -334,12 +447,12 @@
             <span class="pillar-index">HIGHLIGHT 01 // src/domain/gameEngine.ts</span>
             <h3>Isomorphic Config Whitelisting &amp; Schema Self-Healing</h3>
             <p>
-              Because BeeNight hydrates state from browser <code>localStorage</code>, imported JSON backup files,
-              and untrusted WebSocket payloads, schema drift or legacy keys could corrupt runtime state or overwrite
-              platform-owned branding. Using <code>DEFAULT_GAME_CONFIG</code> as the single runtime source of truth
-              eliminates manual validation boilerplate while guaranteeing that deprecated or unauthorized fields
-              (such as legacy <code>eventTitle</code> / <code>eventSubtitle</code>) are stripped during both
-              hydration (<code>normalizeHydratedGameState</code>) and live <code>admin:updateConfig</code> events.
+              BeeNight loads state from <code>localStorage</code>, imported JSON backups, and WebSocket
+              messages, so old schema keys could easily break runtime state or overwrite site branding.
+              Using <code>DEFAULT_GAME_CONFIG</code> as the single source of truth avoids repetitive
+              validation code and strips deprecated keys (like old <code>eventTitle</code> /
+              <code>eventSubtitle</code>) during both hydration (<code>normalizeHydratedGameState</code>)
+              and live <code>admin:updateConfig</code> events.
             </p>
             <aside class="code-window" style="margin-top: auto;" aria-label="Config whitelisting snippet">
               <div class="code-window-bar">
@@ -371,12 +484,12 @@
             <span class="pillar-index">HIGHLIGHT 02 // src/utils/crypto.ts</span>
             <h3>Pure-TypeScript FIPS 180-4 SHA-256 &amp; QR Capability Pairing</h3>
             <p>
-              When a Host scans the TV's QR code over a local Wi-Fi network (<code>http://192.168.x.x:5173</code>),
-              browsers treat non-HTTPS LAN origins as insecure contexts and disable <code>window.crypto.subtle</code>.
-              I implemented a zero-dependency FIPS 180-4 SHA-256 engine in pure TypeScript. Each session generates a
-              memorable passphrase (e.g., <code>HONEY-CROWN-42</code>), stores only <code>passphraseSalt</code> and
-              <code>passphraseHash</code>, and embeds the capability hash in the QR URL
-              (<code>?room=BEE-XXXX&amp;auth=&lt;hash&gt;</code>) for instant one-scan authentication.
+              When a host scans the TV's QR code over home Wi-Fi (<code>http://192.168.x.x:5173</code>),
+              browsers treat plain HTTP LAN URLs as insecure and disable <code>window.crypto.subtle</code>.
+              I wrote a small FIPS 180-4 SHA-256 helper in pure TypeScript. Each session creates a
+              memorable passphrase (like <code>HONEY-CROWN-42</code>), saves only
+              <code>passphraseSalt</code> and <code>passphraseHash</code>, and puts the capability hash
+              inside the QR URL (<code>?room=BEE-XXXX&amp;auth=&lt;hash&gt;</code>) for instant pairing.
             </p>
             <aside class="code-window" style="margin-top: auto;" aria-label="SHA-256 implementation snippet">
               <div class="code-window-bar">
@@ -409,13 +522,13 @@
             <span class="pillar-index">HIGHLIGHT 03 // src/components/ParticipantAvatar.tsx</span>
             <h3>Non-Destructive Face Focal Framing for Contestant Avatars</h3>
             <p>
-              Party guests submit portraits in wildly different aspect ratios (vertical selfies, group shots,
-              off-center crops). Re-encoding images on every pan/zoom adjustment would degrade JPEG quality and
-              bloat <code>localStorage</code>. Instead, <code>ParticipantAvatar.tsx</code> pairs a single
-              <code>256×256</code> compressed JPEG data URL with three focal coordinates
-              (<code>photoFocusX</code>, <code>photoFocusY</code>, <code>photoScale</code>). Binding both
-              <code>objectPosition</code> and <code>transformOrigin</code> to the same percentage coordinates scales
-              directly around the contestant's face across circular badges and 16:9 TV spotlight cards.
+              Guests send portraits in every shape (vertical selfies, group shots, off-center crops).
+              Re-encoding the image every time someone adjusts pan or zoom would ruin quality and fill
+              <code>localStorage</code>. Instead, <code>ParticipantAvatar.tsx</code> pairs one compressed
+              <code>256×256</code> JPEG data URL with three framing numbers
+              (<code>photoFocusX</code>, <code>photoFocusY</code>, <code>photoScale</code>), binding both
+              <code>objectPosition</code> and <code>transformOrigin</code> so faces stay centered in
+              both tiny badges and big 16:9 TV cards.
             </p>
             <aside class="code-window" style="margin-top: auto;" aria-label="ParticipantAvatar focal framing snippet">
               <div class="code-window-bar">
@@ -447,13 +560,12 @@
             <span class="pillar-index">HIGHLIGHT 04 // src/utils/audio.ts</span>
             <h3>Procedural Web Audio API Game-Show Synthesizer</h3>
             <p>
-              To give the living-room TV broadcast authentic game-show feedback with zero external MP3/WAV assets
-              or network preloading delays, <code>audio.ts</code> synthesizes all sound effects (correct chimes,
-              wrong buzzers, countdown ticks, drumrolls, and podium fanfare) procedurally in real time. Layering a
-              fundamental <code>triangle</code> wave with an octave-doubled <code>sine</code> harmonic
-              (<code>freq * 2</code>) and shaping the envelope via <code>exponentialRampToValueAtTime</code>
-              produces a warm, click-free C5→C6 major 7th chime while passive <code>pointerdown</code> /
-              <code>keydown</code> listeners automatically unlock suspended browser <code>AudioContext</code> instances.
+              To give the TV screen real game-show audio without external MP3 files or loading delays,
+              <code>audio.ts</code> builds every sound effect in code (chimes, buzzers, countdown ticks,
+              drumrolls, and podium fanfare). Layering a base <code>triangle</code> wave with an octave
+              <code>sine</code> wave (<code>freq * 2</code>) and shaping the volume curve gives a clean
+              C5→C6 major 7th chime, while passive click/key listeners unlock sleeping browser
+              <code>AudioContext</code> instances automatically.
             </p>
             <aside class="code-window" style="margin-top: auto;" aria-label="Procedural Web Audio synthesizer snippet">
               <div class="code-window-bar">
@@ -482,12 +594,12 @@ notes.<span class="function">forEach</span>((freq, idx) =&gt; {
       </div>
     </section>
 
-    <section class="section" aria-labelledby="engineering-heading">
+    <section class="section" id="engineering-heading" data-jargon-view="on" aria-labelledby="engineering-title">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
             <span class="eyebrow">04 // Architectural Challenges &amp; Outcomes</span>
-            <h2 id="engineering-heading">Hard Problems Solved in the SaaS Migration</h2>
+            <h2 id="engineering-title">Hard Problems Solved in the SaaS Migration</h2>
           </div>
         </div>
 
@@ -495,17 +607,17 @@ notes.<span class="function">forEach</span>((freq, idx) =&gt; {
           <article class="nb-card scale-step">
             <div class="scale-step-num">01</div>
             <div>
-              <h3>Migrating from Single-Instance Disk Persistence to Multi-Tenant Public SaaS</h3>
+              <h3>Moving From One Local JSON File to Multi-Room Hosting</h3>
               <p style="margin-top: 0.45rem;">
-                <strong>The Problem:</strong> The initial housewarming party build persisted state to a single
-                <code>data/gameState.json</code> file and <code>/uploads</code> folder on the Node.js server.
-                Launching that architecture publicly would cause every concurrent party to overwrite the same game
-                state and expose personal guest photos across tenants.<br>
-                <strong>The Solution:</strong> Extracted the reducer into a pure isomorphic engine
-                (<code>src/domain/gameEngine.ts</code>), moved durable persistence to the organizer's browser via
-                <code>src/services/localStorageRepo.ts</code>, and refactored <code>server/stateStore.ts</code>
-                into a stateless, room-scoped (<code>room:BEE-XXXX</code>) in-memory relay with automatic
-                <code>state:push</code> re-hydration if the relay server restarts mid-party.
+                <strong>The Problem:</strong> The original party build wrote everything to a single
+                <code>data/gameState.json</code> file and an <code>/uploads</code> folder on the server.
+                Putting that online publicly meant different parties would overwrite each other's games
+                and see each other's guest photos.<br>
+                <strong>What I Changed:</strong> Pulled the reducer into a pure TypeScript module
+                (<code>src/domain/gameEngine.ts</code>), moved saved state to the host's browser via
+                <code>src/services/localStorageRepo.ts</code>, and turned <code>server/stateStore.ts</code>
+                into a stateless room-scoped relay (<code>room:BEE-XXXX</code>) that automatically
+                re-syncs via <code>state:push</code> if the server restarts mid-game.
               </p>
             </div>
           </article>
@@ -513,16 +625,16 @@ notes.<span class="function">forEach</span>((freq, idx) =&gt; {
           <article class="nb-card scale-step">
             <div class="scale-step-num">02</div>
             <div>
-              <h3>Fitting High-Resolution Guest Photos Inside Browser <code>localStorage</code> Quotas</h3>
+              <h3>Fitting Guest Photos Inside Browser <code>localStorage</code> Limits</h3>
               <p style="margin-top: 0.45rem;">
-                <strong>The Problem:</strong> Browser <code>localStorage</code> enforces a strict ~5MB origin limit.
-                Uploading raw smartphone photos (3–8MB each) for 20+ party contestants immediately throws a
-                <code>QuotaExceededError</code>.<br>
-                <strong>The Solution:</strong> Built an HTML5 Canvas image compression pipeline
-                (<code>src/utils/imageCompressor.ts</code>) that center-crops and downscales uploaded portraits
-                client-side into <code>256×256</code> JPEG data URLs (<code>quality: 0.82</code>), reducing each
-                photo from ~5MB to <strong>~15–25KB (&gt;99% reduction)</strong>. Even a 50-contestant roster with
-                custom photos and a 25-action undo stack consumes less than 1.5MB of <code>localStorage</code>.
+                <strong>The Problem:</strong> Browsers cap <code>localStorage</code> at ~5MB per site.
+                Dropping 20+ raw smartphone photos (3–8MB each) triggers a <code>QuotaExceededError</code>
+                right away.<br>
+                <strong>What I Changed:</strong> Added an HTML5 Canvas compressor
+                (<code>src/utils/imageCompressor.ts</code>) that crops and shrinks uploaded photos to
+                <code>256×256</code> JPEG data URLs (<code>quality: 0.82</code>), cutting each file from
+                ~5MB down to <strong>~15–25KB (&gt;99% smaller)</strong>. Even a 50-player roster with
+                photos and 25 undo steps stays under 1.5MB.
               </p>
             </div>
           </article>
@@ -530,15 +642,14 @@ notes.<span class="function">forEach</span>((freq, idx) =&gt; {
           <article class="nb-card scale-step">
             <div class="scale-step-num">03</div>
             <div>
-              <h3>Preventing Host Cognitive Overload During Live Stage Transitions</h3>
+              <h3>Keeping the Emcee Screen Simple During Live Rounds</h3>
               <p style="margin-top: 0.45rem;">
-                <strong>The Problem:</strong> During a fast-paced party, showing lobby presentation controls, word
-                teleprompter cards, and round-reset buttons simultaneously on a small phone screen made it easy for
-                the emcee to tap the wrong control.<br>
-                <strong>The Solution:</strong> Redesigned <code>HostView.tsx</code> around strict stage-contextual
-                component projection (<code>LobbyPresentationCard</code>, active turn teleprompter,
-                <code>HostLeaderboardCard</code>, and <code>HostPodiumCard</code>) and decluttered
-                <code>TvView.tsx</code> by removing persistent footers on Lobby, Ranks, and Podium views.
+                <strong>The Problem:</strong> During a fast party, showing lobby controls, word hints,
+                and reset buttons all at once on a phone made it way too easy to hit the wrong button.<br>
+                <strong>What I Changed:</strong> Split <code>HostView.tsx</code> by game stage
+                (<code>LobbyPresentationCard</code>, active teleprompter, <code>HostLeaderboardCard</code>,
+                and <code>HostPodiumCard</code>) and removed extra footers from <code>TvView.tsx</code>
+                on Lobby, Ranks, and Podium screens.
               </p>
             </div>
           </article>
@@ -551,10 +662,10 @@ notes.<span class="function">forEach</span>((freq, idx) =&gt; {
         <div class="cta-banner">
           <div>
             <span class="eyebrow" style="color: #111315;">Public Live Application</span>
-            <h2>Spin up a live spelling bee room in under two minutes</h2>
+            <h2>Start a live spelling bee room in under two minutes</h2>
             <p style="margin-top: 0.75rem;">
-              BeeNight is live and open to the public—import guests via CSV, pair your phone via QR code, and test
-              the multi-screen broadcast stage directly on Render.
+              BeeNight is live on Render. Add a few contestants, scan the QR code with your phone, and try
+              out the two-screen setup yourself.
             </p>
           </div>
           <div class="cta-actions">

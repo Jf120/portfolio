@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Engineering case study for JMF Survey — a multi-tenant Social Network Analysis (SNA) web platform built in PHP 8.1, MongoDB, and Vanilla JavaScript supporting ~4,000 concurrent users.">
+  <meta name="description" content="Case study for JMF Survey — a multi-tenant Social Network Analysis (SNA) web platform built in PHP 8.1, MongoDB, and Vanilla JavaScript supporting ~4,000 concurrent users.">
   <meta name="keywords" content="JMF Asesores, JMF Survey, Social Network Analysis, SNA, PHP 8.1, MongoDB, Case Study, Jorge Flores">
   <title>JMF Survey Case Study | jafc.portfolio() — Jorge Flores</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
   <script src="./js/theme.js"></script>
+  <script src="./js/jargon-toggle.js"></script>
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
@@ -31,23 +32,64 @@
             <a class="breadcrumb-link" href="./projects.html">← All Projects</a>
             <a class="breadcrumb-link" href="./projects.html?category=engineering">Engineering Builds</a>
           </div>
-          <span class="eyebrow">Case Study 01 // Enterprise SNA Platform</span>
+          <span class="eyebrow">Case Study 01 // Enterprise Survey Platform</span>
           <h1>JMF Survey</h1>
-          <p class="page-hero-lead">
-            A multi-tenant web platform built from scratch for <strong>JMF Asesores</strong> to run
-            organizational Social Network Analysis (SNA) engagements—enabling thousands of
-            employees to visually verify colleagues and generating weighted <em>N × N</em> directed
-            adjacency matrices for consulting teams.
+
+          <p class="page-hero-lead" data-jargon-view="off">
+            Ever wondered who people at a big company actually go to when they need help? I built a
+            survey website for <strong>JMF Asesores</strong> where employees pick their trusted coworkers
+            by face and name. It handled up to ~4,000 people at once and turned their picks into
+            relationship spreadsheets for consultants.
           </p>
+
+          <p class="page-hero-lead" data-jargon-view="on">
+            A multi-tenant web platform I built from scratch for <strong>JMF Asesores</strong> to run company
+            Social Network Analysis (SNA) surveys. Thousands of employees can search and verify coworkers by
+            headshot, rank their top picks, and generate weighted <em>N × N</em> relationship matrices for the
+            consulting team.
+          </p>
+
+          <jargon-toggle></jargon-toggle>
+
           <div class="hero-cta-group">
-            <a class="btn btn-primary" href="#jmf-mini-app">Try Embedded SNA Mini-App ↓</a>
+            <a class="btn btn-primary" href="#jmf-mini-app">Try Embedded Demo ↓</a>
             <a class="btn btn-secondary" href="https://jmfsurvey-demo.onrender.com/" target="_blank" rel="noopener noreferrer">Open Full Demo App ↗</a>
-            <a class="btn btn-surface" href="#architecture">System Architecture ↓</a>
-            <a class="btn btn-surface" href="#scale">Scale &amp; Resilience ↓</a>
+            <a class="btn btn-surface" href="#architecture" data-jargon-view="on">System Architecture ↓</a>
+            <a class="btn btn-surface" href="#scale" data-jargon-view="on">Scale &amp; Resilience ↓</a>
           </div>
         </div>
 
-        <aside class="nb-card profile-facts-card" aria-label="Case study specifications">
+        <aside class="nb-card profile-facts-card" data-jargon-view="off" aria-label="JMF Survey plain-English summary">
+          <div class="collection-preview-meta">
+            <span class="nb-tag nb-tag--amber">PLAIN_ENGLISH.SUMMARY</span>
+            <span class="eyebrow">Work Project</span>
+          </div>
+
+          <dl class="facts-list">
+            <div class="facts-row">
+              <dt>What it is</dt>
+              <dd>A workplace peer-picking survey app</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Who it's for</dt>
+              <dd>JMF Asesores &amp; 15+ client companies</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Biggest test</dt>
+              <dd>~4,000 people taking it at once</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Result</dt>
+              <dd>3x faster collection, 30% less report prep</dd>
+            </div>
+          </dl>
+
+          <p style="font-size: var(--text-sm);">
+            Since the real client site is private, you can play with an anonymized version right below.
+          </p>
+        </aside>
+
+        <aside class="nb-card profile-facts-card" data-jargon-view="on" aria-label="Case study specifications">
           <div class="collection-preview-meta">
             <span class="nb-tag nb-tag--amber">CASE_STUDY.SPEC</span>
             <span class="eyebrow">Private Client Codebase</span>
@@ -89,31 +131,98 @@
       </div>
     </section>
 
-    <section class="section" aria-label="Key production metrics">
+    <section class="section" data-jargon-view="off" aria-labelledby="jmf-plain-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">Plain English // The Story</span>
+            <h2 id="jmf-plain-heading">How We Mapped Who Actually Helps Whom at Work</h2>
+          </div>
+        </div>
+
+        <div class="case-grid-2">
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">01 // WHAT IT IS</span>
+            <h3>A Visual Directory Survey for Big Teams</h3>
+            <p>
+              Consultants at JMF Asesores help companies see how teams really communicate. Instead of
+              guessing from an org chart, employees open this survey and look up coworkers with photos,
+              job titles, and branches. Then they pick their top 5 go-to people for each question.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">02 // WHY I BUILT IT</span>
+            <h3>Normal Survey Tools Couldn't Handle Thousands of Names</h3>
+            <p>
+              Try picking 5 coworkers out of a plain dropdown of 3,000 names. Ten people might share the
+              same name, and field workers often don't even have company emails. Standard form tools
+              couldn't show headshots, stop people from picking themselves, or export the grid sheets our
+              consultants needed.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">03 // HOW IT WORKS</span>
+            <h3>Fast Search on Your Phone, One Save at the End</h3>
+            <p>
+              Sometimes 4,000 employees open the survey in the same company meeting. To keep the server
+              from crashing, your browser loads the directory once and lets you search right on your
+              device (even without typing Spanish accents). Your picks save on your phone as you go, so
+              bad cell signal won't wipe your progress.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">04 // WHAT CAME OUT OF IT</span>
+            <h3>Thousands of Responses Without Crashing</h3>
+            <p>
+              We launched this across logistics, farming, microfinance, and city government teams. It ran
+              smoothly for ~4,000 people at once. It also sped up survey collection by 300% and cut
+              spreadsheet prep time by 30% across 15+ clients.
+            </p>
+          </article>
+        </div>
+
+        <div class="nb-card jargon-cta-strip">
+          <div>
+            <strong>Want to see the backend architecture and scaling numbers?</strong>
+            <p style="font-size: var(--text-sm); margin-top: 0.2rem;">
+              Flip Jargon ON for the PHP 8.1 MVC setup, MongoDB tenant isolation, 500-row Excel ingestion, and S3 offloading.
+            </p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-set-jargon="on" data-scroll-top>
+            Turn Jargon: ON →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-jargon-view="on" aria-label="Key production metrics">
       <div class="container">
         <div class="kpi-grid">
           <article class="nb-card nb-card--amber kpi-card">
             <span class="eyebrow" style="color: #111315;">Concurrency</span>
             <span class="kpi-value">~4,000</span>
-            <p>Simultaneous respondents supported during enterprise and municipal rollouts.</p>
+            <p>Simultaneous respondents handled during company and municipal launches.</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Database Efficiency</span>
             <span class="kpi-value">~3 Trips</span>
-            <p>Per-respondent DB interactions: initial batch read plus a single completion write.</p>
+            <p>Per-user database work: initial batch load plus one final submission write.</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Roster Ingestion</span>
             <span class="kpi-value">500 Rows</span>
-            <p>Chunked Excel streaming paired with bulk upserts for zero-timeout onboarding.</p>
+            <p>Chunked Excel streaming with bulk upserts so onboarding huge rosters never times out.</p>
           </article>
 
           <article class="nb-card kpi-card">
             <span class="eyebrow">Analytics Output</span>
             <span class="kpi-value">5 Exports</span>
-            <p>Multi-sheet weighted <em>N × N</em> matrices, qualitative CSVs, and branch reports.</p>
+            <p>Multi-sheet weighted <em>N × N</em> matrices, open-ended CSVs, and branch reports.</p>
           </article>
         </div>
       </div>
@@ -123,11 +232,17 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
-            <span class="eyebrow">00 // Live Hosted Interactive Demo</span>
+            <span class="eyebrow">Live Hosted Interactive Demo</span>
             <h2 id="jmf-demo-heading">Mini-App: Peer Disambiguation &amp; Live <em>N × N</em> Matrix</h2>
           </div>
           <span class="demo-badge">Embedded Live App (Render)</span>
         </div>
+
+        <p data-jargon-view="off" style="margin-bottom: var(--space-4); max-width: 68ch;">
+          Because the real client codebase is private, I built this public demo with fake names. Try searching
+          for coworkers and clicking your top picks (or switch to <strong>Instant Local Fallback</strong> to
+          watch the relationship grid update live as you click).
+        </p>
 
         <div class="sandbox-shell" role="region" aria-label="Interactive JMF Survey sociometric selector and matrix exporter">
           <div class="sandbox-bar">
@@ -233,7 +348,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="challenge-heading">
+    <section class="section" data-jargon-view="on" aria-labelledby="challenge-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -247,10 +362,10 @@
             <span class="pillar-index">01 // ROSTER DISAMBIGUATION</span>
             <h3>Searching Thousands of Colleagues Visually</h3>
             <p>
-              In large corporate and municipal rosters, plain text dropdowns fail and duplicate names
-              are common. Respondents need fast searchable cards displaying employee headshots, job
-              titles, departments, regions, and branches (<em>sucursal</em>), while automatically
-              excluding themselves from nomination.
+              In large corporate and city rosters, plain text dropdowns break down fast and duplicate names
+              pop up constantly. People need searchable cards showing headshots, job titles, departments,
+              regions, and branches (<em>sucursal</em>), while automatically hiding themselves so they
+              can't nominate their own name.
             </p>
           </article>
 
@@ -258,9 +373,9 @@
             <span class="pillar-index">02 // WEIGHTED GRAPH EDGES</span>
             <h3>Order-Ranked Sociometric Ties</h3>
             <p>
-              SNA measures informal trust, communication, and collaboration—such as asking which 5
-              coworkers an employee relies on most. Selection order directly encodes tie strength
-              (1st = 5 down to 5th = 1), alongside optional open-ended qualitative responses.
+              SNA maps informal trust and day-to-day collaboration (like asking which 5 coworkers someone
+              relies on most). The order you pick people sets the weight (1st = 5 down to 5th = 1), paired
+              with optional open-ended text answers.
             </p>
           </article>
 
@@ -268,9 +383,9 @@
             <span class="pillar-index">03 // MATRIX TRANSFORMATION</span>
             <h3>Graph-Ready <em>N × N</em> Adjacency Matrices</h3>
             <p>
-              Analysts cannot work directly from flat form rows. The platform converts submitted peer
-              rankings into square <em>N × N</em> directed matrices per question (respondents as rows,
-              nominees as columns, weights 0–5 as cells) ready for immediate network analysis.
+              Consultants can't analyze raw form rows directly. The app turns submitted rankings into
+              square <em>N × N</em> directed matrices for each question (respondents as rows, nominees as
+              columns, weights 0–5 as cells) ready for network analysis software.
             </p>
           </article>
 
@@ -278,16 +393,16 @@
             <span class="pillar-index">04 // CONCURRENCY &amp; ACCESS</span>
             <h3>Enterprise Launch Spikes &amp; Field Teams</h3>
             <p>
-              Client rollouts across logistics, agribusiness, municipal government, and microfinance
-              create massive traffic spikes when thousands of employees—many without corporate email
-              addresses—complete the survey simultaneously during live sessions.
+              Client rollouts across logistics, agribusiness, municipal offices, and microfinance cause
+              big traffic spikes when thousands of employees (many without corporate email addresses) open
+              the survey together during live sessions.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="architecture" aria-labelledby="architecture-heading">
+    <section class="section" id="architecture" data-jargon-view="on" aria-labelledby="architecture-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -302,7 +417,7 @@
             <div class="arch-node">
               <span class="eyebrow">Client Tier</span>
               <h3>Respondent &amp; Admin Browsers</h3>
-              <p>Access via National ID, login token, or credentials. Caches roster locally for instant 0-latency search.</p>
+              <p>Sign in via National ID, login link token, or password. Caches the roster locally for instant search.</p>
             </div>
 
             <div class="arch-arrow" aria-hidden="true">→</div>
@@ -310,7 +425,7 @@
             <div class="arch-node arch-node--accent">
               <span class="eyebrow" style="color: #111315;">Application Tier</span>
               <h3>Custom PHP 8.1 MVC</h3>
-              <p>Separates onboarding, respondent JSON APIs, and admin controls in a containerized Apache runtime.</p>
+              <p>Separates onboarding, respondent JSON APIs, and admin tools in a containerized Apache setup.</p>
             </div>
 
             <div class="arch-arrow" aria-hidden="true">→</div>
@@ -318,7 +433,7 @@
             <div class="arch-node">
               <span class="eyebrow">Persistence &amp; Media</span>
               <h3>MongoDB + Cloud Object Storage</h3>
-              <p>Tenant-isolated document collections paired with compressed 300×320 JPEG headshots on AWS S3.</p>
+              <p>Per-client document collections paired with compressed 300×320 JPEG headshots on AWS S3.</p>
             </div>
 
             <div class="arch-arrow" aria-hidden="true">→</div>
@@ -326,7 +441,7 @@
             <div class="arch-node arch-node--sky">
               <span class="eyebrow" style="color: #111315;">Analytics Tier</span>
               <h3>SNA Matrix &amp; Branch Exports</h3>
-              <p>Batch-populated <em>N × N</em> spreadsheets, qualitative CSVs, and branch completion summaries.</p>
+              <p>Batch-built <em>N × N</em> spreadsheets, open-ended CSVs, and branch completion reports.</p>
             </div>
           </div>
         </div>
@@ -335,34 +450,34 @@
           <article class="nb-card pillar-card">
             <h3>Custom MVC Without Framework Bloat</h3>
             <p>
-              Designed dedicated routing, controller, and data-model layers in pure PHP 8.1—avoiding
-              heavy ORM and dependency-injection overhead per request so lean server containers stay
-              responsive under peak load.
+              I wrote a lean routing, controller, and model layer in plain PHP 8.1 instead of pulling in
+              a heavy ORM and dependency-injection stack per request, keeping small containers fast during
+              traffic spikes.
             </p>
           </article>
 
           <article class="nb-card pillar-card">
             <h3>Multi-Tenant Document Isolation</h3>
             <p>
-              Each client organization is dynamically isolated into dedicated tenant collections
-              storing employee profiles with arbitrary custom attributes (department, region,
-              location, branch), expiration-bound questions, and weighted survey responses.
+              Each client company lives in its own isolated MongoDB collections holding employee profiles
+              with custom fields (department, region, location, branch), timed questions, and weighted
+              responses.
             </p>
           </article>
 
           <article class="nb-card pillar-card">
             <h3>Automated Media &amp; Prep Pipeline</h3>
             <p>
-              Built a Python (<code>openpyxl</code>) extractor to pull embedded photos out of client
-              spreadsheets, combined with PHP GD resizing (300×320 JPEG at 80% quality) and cloud
-              object storage hosting with graceful image fallbacks.
+              Built a Python (<code>openpyxl</code>) script to pull embedded photos out of client Excel
+              files, paired with PHP GD resizing (300×320 JPEG at 80% quality) and AWS S3 hosting with
+              clean image fallbacks.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="scale" aria-labelledby="scale-heading">
+    <section class="section" id="scale" data-jargon-view="on" aria-labelledby="scale-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
@@ -377,12 +492,11 @@
             <div class="timeline-content">
               <h3>Client-Side Offloading &amp; Single Atomic Submission</h3>
               <p>
-                Upon entering the survey, the browser fetches the complete tenant employee roster and
-                all survey questions in a single concurrent batch, caching them in
-                <code>localStorage</code> and <code>sessionStorage</code>. Searching across thousands
-                of colleagues uses 300ms debouncing, Unicode accent normalization, multi-word matching,
-                and 6-card pagination completely in the browser—requiring zero database queries while
-                browsing and persisting answers in one atomic submission request.
+                When someone enters the survey, their browser fetches the company roster and questions in
+                one batch and caches them in <code>localStorage</code> and <code>sessionStorage</code>.
+                Searching thousands of coworkers uses 300ms debouncing, accent-insensitive matching,
+                multi-word search, and 6-card pagination right in the browser (zero DB queries while
+                browsing), then writes all answers in a single submit request.
               </p>
             </div>
           </article>
@@ -392,9 +506,9 @@
             <div class="timeline-content">
               <h3>Image Bandwidth Offloading to Cloud Storage</h3>
               <p>
-                Employee headshots are pre-compressed at ingestion and served directly from AWS S3
-                rather than streaming binary assets through application workers. This kept Apache and
-                PHP processes focused strictly on lightweight JSON payloads and authentication.
+                Headshots are compressed during import and served straight from AWS S3 instead of going
+                through PHP workers. That kept Apache and PHP free to handle small JSON payloads and login
+                checks.
               </p>
             </div>
           </article>
@@ -404,9 +518,8 @@
             <div class="timeline-content">
               <h3>Container Layer Caching &amp; Runtime Upgrades</h3>
               <p>
-                Refactored the Docker build pipeline to optimize dependency caching ahead of source
-                layers and upgraded the MongoDB driver stack for lower memory consumption and faster
-                container deployments.
+                Reordered the Docker build steps so dependencies cache before app code, and upgraded the
+                MongoDB driver layer for lower memory usage and faster deploys.
               </p>
             </div>
           </article>
@@ -416,11 +529,10 @@
             <div class="timeline-content">
               <h3>500-Row Chunked Ingestion &amp; Batch Matrix Generation</h3>
               <p>
-                Large employee spreadsheets stream in 500-row chunks via a custom read filter paired
-                with database bulk upserts so onboarding thousands of users never times out. For
-                <em>N × N</em> exports containing millions of cells, matrix generation was refactored
-                to assemble native PHP arrays and write entire sheets via batch
-                <code>fromArray()</code> operations rather than slow cell-by-cell formatting loops.
+                Large employee spreadsheets stream in 500-row chunks with bulk database upserts so
+                onboarding thousands of records never times out. For <em>N × N</em> exports with millions
+                of cells, I switched to building native PHP arrays and writing whole sheets via
+                <code>fromArray()</code> instead of slow cell-by-cell formatting loops.
               </p>
             </div>
           </article>
@@ -430,9 +542,8 @@
             <div class="timeline-content">
               <h3>Frictionless Authentication for Field Workforces</h3>
               <p>
-                Replaced costly SMS delivery bottlenecks with two scalable onboarding modes tailored to
-                distributed operations: instant National ID verification for frontline staff and unique
-                token-based login links distributed directly by client HR teams.
+                Replaced slow, costly SMS codes with two faster sign-in paths for field staff: instant
+                National ID verification and unique token login links handed out by client HR teams.
               </p>
             </div>
           </article>
@@ -440,12 +551,12 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="capabilities-heading">
+    <section class="section" id="capabilities-heading" data-jargon-view="on" aria-labelledby="capabilities-title">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
             <span class="eyebrow">04 // Product Surface</span>
-            <h2 id="capabilities-heading">Respondent &amp; Admin Capabilities</h2>
+            <h2 id="capabilities-title">Respondent &amp; Admin Capabilities</h2>
           </div>
         </div>
 
@@ -454,10 +565,10 @@
             <span class="nb-tag nb-tag--amber" style="width: fit-content;">Respondent Experience</span>
             <h3>Guided Sociometric Survey Flow</h3>
             <ul class="timeline-bullets">
-              <li><strong>Branded Multi-Client Onboarding:</strong> Client-tailored welcome views for enterprise logistics, agribusiness, municipal, and microfinance rollouts that clear stale browser caches cleanly before starting.</li>
-              <li><strong>Interactive Peer Selection:</strong> Paginated 6-card colleague grid displaying photos, roles, departments, regions, and branches; enforces 5 ranked selections (5 → 1 weights) and prevents self-nomination across both client and server.</li>
-              <li><strong>Open-Ended Qualitative Mode:</strong> Dynamically swaps the card selector for a validated text response view when a question captures qualitative commentary.</li>
-              <li><strong>Completion &amp; Schedule Governance:</strong> Enforces survey expiration windows, blocks duplicate submissions, and cleans up session state on completion.</li>
+              <li><strong>Branded Multi-Client Onboarding:</strong> Client-specific welcome screens for logistics, agribusiness, municipal, and microfinance teams that clear old browser cache cleanly before starting.</li>
+              <li><strong>Interactive Peer Selection:</strong> 6-card grid showing photos, roles, departments, regions, and branches. Enforces 5 ranked picks (weights 5 → 1) and blocks self-nomination on both client and server.</li>
+              <li><strong>Open-Ended Qualitative Mode:</strong> Swaps the card picker for a validated text box whenever a question asks for written feedback.</li>
+              <li><strong>Completion &amp; Schedule Rules:</strong> Enforces survey closing dates, blocks duplicate submissions, and clears session state once submitted.</li>
             </ul>
           </article>
 
@@ -465,29 +576,29 @@
             <span class="nb-tag nb-tag--sky" style="width: fit-content;">Admin &amp; Exports</span>
             <h3>Operations Dashboard &amp; 5 Report Formats</h3>
             <p>
-              Includes live Completed vs. Pending tracking, bilingual (English/Spanish) spreadsheet
-              column mapping, dynamic question management (up to 10 prompts), and 5 export pipelines:
+              Includes live Completed vs. Pending counts, bilingual (English/Spanish) Excel header mapping,
+              dynamic questions (up to 10 prompts), and 5 export formats:
             </p>
             <ul class="export-list">
               <li>
                 <strong>1. Weighted SNA Adjacency Matrices (.xlsx)</strong>
-                <span>Multi-sheet workbook containing one <em>N × N</em> directed score matrix per sociometric question.</span>
+                <span>Multi-sheet workbook with one <em>N × N</em> directed score matrix per question.</span>
               </li>
               <li>
                 <strong>2. Open-Ended Responses (.csv)</strong>
-                <span>Question-specific qualitative exports paired with respondent identifiers.</span>
+                <span>Per-question text responses matched with respondent IDs.</span>
               </li>
               <li>
                 <strong>3. Branch Completion Status (.xlsx)</strong>
-                <span>Two-sheet status report combining detailed lists and aggregated completion by branch (<em>sucursal</em>).</span>
+                <span>Two-sheet status report with person-by-person lists and totals by branch (<em>sucursal</em>).</span>
               </li>
               <li>
                 <strong>4. HR Onboarding Link Sheet (.csv)</strong>
-                <span>Ready-to-distribute CSV exports providing unique onboarding links for client HR teams.</span>
+                <span>Ready-to-send CSV of unique login links for client HR teams.</span>
               </li>
               <li>
                 <strong>5. Full Roster Dump (.xlsx)</strong>
-                <span>Dynamic-header workbook exporting all stored profile records and custom client attributes.</span>
+                <span>Dynamic-header workbook exporting all employee records and custom fields.</span>
               </li>
             </ul>
           </article>
@@ -495,12 +606,12 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="timeline-heading">
+    <section class="section" id="timeline-heading" data-jargon-view="on" aria-labelledby="timeline-title">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
             <span class="eyebrow">05 // Delivery History</span>
-            <h2 id="timeline-heading">Project Phases &amp; Milestones</h2>
+            <h2 id="timeline-title">Project Phases &amp; Milestones</h2>
           </div>
         </div>
 
@@ -517,22 +628,22 @@
               <tr>
                 <td><strong>1. Core Platform &amp; Genesis</strong></td>
                 <td><code>Aug – Sep 2024</code></td>
-                <td>Built custom PHP MVC architecture, MongoDB multi-tenant isolation, token links, chunked roster uploads, browser search &amp; pagination, and initial <em>N × N</em> matrix exports.</td>
+                <td>Built custom PHP MVC backend, MongoDB multi-tenant isolation, token links, chunked roster uploads, browser search &amp; pagination, and initial <em>N × N</em> matrix exports.</td>
               </tr>
               <tr>
                 <td><strong>2. Dynamic Multi-Client Support</strong></td>
                 <td><code>Mar 2025</code></td>
-                <td>Added bilingual Excel header mapping, flexible custom profile attributes, branded client welcome flows, Python embedded-image extraction, and self-exclusion safeguards.</td>
+                <td>Added bilingual Excel header mapping, flexible custom profile fields, branded welcome flows, Python embedded-image extraction, and self-exclusion checks.</td>
               </tr>
               <tr>
                 <td><strong>3. Containerization &amp; Municipal Launch</strong></td>
                 <td><code>Jul 2025</code></td>
-                <td>Shipped municipal deployment, upgraded database driver layer, and optimized Docker layer caching for reliable production builds.</td>
+                <td>Shipped municipal deployment, upgraded database driver layer, and tuned Docker layer caching for faster production builds.</td>
               </tr>
               <tr>
                 <td><strong>4. Enterprise Scale Rollout</strong></td>
                 <td><code>Feb – Mar 2026</code></td>
-                <td>Replaced SMS links with National ID authentication, added open-ended questions, branch (<em>sucursal</em>) search &amp; reporting, bulk lifecycle controls, and batch <code>fromArray()</code> matrix optimization for ~4,000 concurrent users.</td>
+                <td>Replaced SMS links with National ID sign-in, added open-ended questions, branch (<em>sucursal</em>) search &amp; reporting, bulk lifecycle controls, and batch <code>fromArray()</code> matrix exports for ~4,000 concurrent users.</td>
               </tr>
             </tbody>
           </table>
@@ -543,9 +654,9 @@
             <span class="pillar-index">RESILIENCE // CELLULAR DROPS</span>
             <h3>Draft Persistence Before Atomic Commit</h3>
             <p>
-              Field workers on spotty mobile data cannot lose twenty minutes of colleague selections
-              if a connection flickers. Incremental picks cache safely in <code>localStorage</code>
-              by tenant and respondent identity until the final atomic submission confirms receipt.
+              Field workers on shaky mobile data shouldn't lose twenty minutes of selections if their
+              connection drops. Picks save incrementally in <code>localStorage</code> scoped by tenant
+              and user until the final submit confirms on the server.
             </p>
           </article>
 
@@ -553,9 +664,8 @@
             <span class="pillar-index">INTEGRITY // SERVER GUARDS</span>
             <h3>Tenant Isolation &amp; Duplicate Locks</h3>
             <p>
-              Server endpoints validate expiration windows, tenant collection scope, self-exclusion
-              constraints, and completion flags directly before persistence—preventing ballot
-              stuffing or race-condition double submissions on rapid submit clicks.
+              Server endpoints check expiration dates, tenant scope, self-exclusion rules, and completion
+              flags right before writing, preventing duplicate writes or race conditions on double clicks.
             </p>
           </article>
 
@@ -563,9 +673,8 @@
             <span class="pillar-index">BOTTLENECK // BANDWIDTH</span>
             <h3>Zero Binary Traffic on PHP Workers</h3>
             <p>
-              Pre-compressing headshots to lightweight 300×320 JPEGs and routing browser fetches
-              straight to AWS S3 kept container PHP-FPM/Apache threads exclusively focused on compact
-              JSON payloads during ~4,000-user launches.
+              Pre-shrinking headshots to 300×320 JPEGs and serving them straight from AWS S3 kept PHP
+              and Apache threads focused strictly on small JSON payloads during ~4,000-user launches.
             </p>
           </article>
         </div>
@@ -577,10 +686,10 @@
         <div class="cta-banner">
           <div>
             <span class="eyebrow" style="color: #111315;">Explore More</span>
-            <h2>Explore the TypeScript BeeNight SaaS or active Drupal internship</h2>
+            <h2>Check out the BeeNight spelling bee or my MLPP internship</h2>
             <p style="margin-top: 0.75rem;">
-              Explore the public BeeNight TypeScript SaaS, try the live mini-apps inside MLPP Glossary, Family
-              Captions, and Timeline, or open my full resume.
+              Try the live BeeNight game app, test the MLPP, Family Captions, and Timeline mini-apps, or
+              view my full resume.
             </p>
           </div>
           <div class="cta-actions">
