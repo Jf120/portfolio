@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Case Study: Mayan Language Preservation Project (mayanlanguages.wiki) — Fall 2026 Web Development Internship featuring a public Interactive Anatomical Model, Multilingual Translation &amp; Media Coverage Analytics across 13+ languages, Data Integrity Audit Tool with hook_entity_presave + VBO sanitization, and Frontend Simplification.">
-  <meta name="keywords" content="MLPP, Mayan Language Preservation Project, mayanlanguages.wiki, Drupal, Views, Views Bulk Operations, Entity Reference, Asset Injector, hook_entity_presave, PHP, Twig, CSS Grid, Jorge Flores">
-  <title>MLPP Glossary &amp; Anatomical Model Case Study | jafc.portfolio() — Jorge Flores</title>
+  <meta name="description" content="Case Study: Mayan Language Preservation Project (mayanlanguages.wiki) - Fall 2026 Web Development Internship covering Drupal 10 + Solo Theme architecture, a public Interactive Anatomical Model (32 body parts, 50 SVG hotspots), SQL-backed Views analytics across 13 languages and 11,725 records, hook_entity_presave + VBO auditing, and tokenized relational CSS.">
+  <meta name="keywords" content="MLPP, Mayan Language Preservation Project, mayanlanguages.wiki, Drupal 10, Solo Theme, Views, Views Bulk Operations, Entity Reference, Asset Injector, hook_entity_presave, PHP, Twig, SVG, CSS :has(), Jorge Flores">
+  <title>MLPP Case Study | mayanlanguages.wiki | jafc.portfolio() - Jorge Flores</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./css/pages.css">
   <script defer src="./js/utils.js"></script>
   <script defer src="./js/components.js"></script>
+  <script defer src="./js/mini-apps.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -35,33 +36,46 @@
           <h1>Mayan Language Preservation Project</h1>
 
           <p class="page-hero-lead" data-jargon-view="off">
-            The Mayan Language Preservation Project runs an open-access digital dictionary at
+            The Mayan Language Preservation Project runs a free online dictionary at
             <a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki</a>
-            supporting 13+ languages—including Kʼicheʼ, Qʼeqchiʼ, Mam, Kaqchikel, Qʼanjobʼal, Chuj, Akateko,
-            Ixil, Achi, Poqomam, Poqomchiʼ, Spanish, and English. During my Fall 2026 internship, I unlocked
-            an interactive body-part diagram for the public, built a live dashboard tracking 2,000+ words across
-            every language, and created an audit tool that automatically cleans out invisible formatting bugs.
+            (built alongside Mayan language pros and MasterWord). It holds 11,725 active translations
+            across 13 languages, all anchored to a 2,353-word English list. During my Fall 2026 internship,
+            I opened up their interactive body-part diagram to the public (32 body parts, 50 clickable
+            spots). I also built live progress dashboards, caught sneaky blank-text bugs with an auto-clean
+            audit tool, and pulled 12+ messy pages under one clean design without breaking anything editors
+            rely on.
           </p>
 
           <p class="page-hero-lead" data-jargon-view="on">
             During my Fall 2026 internship with the <strong>Mayan Language Preservation Project</strong>
             (<a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki</a>),
-            I re-architected the public interactive anatomical model (<code>/anatomical-model</code>) using
-            relational <code>field_word</code> Entity References and a 16-field localized Views Attachment UI,
-            engineered an aggregated translation and media coverage dashboard (<code>/word-statistics</code>)
-            across 2,000+ glossary entries and 13+ languages, and built a companion audit tool
-            (<code>/word-statistics/audit</code>) backed by <code>hook_entity_presave</code> sanitization and
-            Views Bulk Operations (VBO).
+            I engineered inside a live <strong>Drupal 10 + Solo Theme</strong> environment without forking
+            core Twig templates. I re-architected the public interactive anatomical model
+            (<code>/anatomical-model</code>) with 32 body parts, 50 native SVG <code>&lt;ellipse&gt;</code>
+            hotspots, <code>field_word</code> Entity References, and a 16-field Views Attachment UI. I also
+            shipped SQL-backed coverage analytics (<code>/word-statistics</code>) and a companion audit tool
+            (<code>/word-statistics/audit</code>) across 11,725 records and a 2,353-word English baseline
+            using <code>hook_entity_presave</code> and Views Bulk Operations (VBO), then unified 12+ Views
+            and pages under <code>variables.css</code> and relational CSS.
           </p>
 
           <jargon-toggle></jargon-toggle>
 
           <div class="hero-cta-group">
-            <a class="btn btn-primary" href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">
-              Visit mayanlanguages.wiki ↗
+            <a class="btn btn-primary" href="#mlpp-mini-app">
+              Try Interactive Preview ↓
             </a>
             <a class="btn btn-secondary" href="https://mayanlanguages.wiki/anatomical-model" target="_blank" rel="noopener noreferrer">
-              Live Anatomical Model ↗
+              Open Full 9-Language Model ↗
+            </a>
+            <a class="btn btn-surface" href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">
+              Visit mayanlanguages.wiki ↗
+            </a>
+            <a class="btn btn-surface" href="#code-highlights" data-jargon-view="on">
+              Inspect Code Deep Dives ↓
+            </a>
+            <a class="btn btn-surface" href="#architecture" data-jargon-view="on">
+              System Architecture ↓
             </a>
           </div>
         </div>
@@ -75,7 +89,11 @@
           <dl class="facts-list">
             <div class="facts-row">
               <dt>What it is</dt>
-              <dd>Open-access glossary for 13+ Mayan languages</dd>
+              <dd>Open-access dictionary for 13 languages</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Corpus size</dt>
+              <dd>11,725 translations · 2,353 base words</dd>
             </div>
             <div class="facts-row">
               <dt>Live website</dt>
@@ -90,13 +108,17 @@
               <dd>Dir. Winston Scott · Sup. Wyatt Bruchhauser</dd>
             </div>
             <div class="facts-row">
+              <dt>Partners</dt>
+              <dd>Mayan language pros &amp; MasterWord</dd>
+            </div>
+            <div class="facts-row">
               <dt>What I shipped</dt>
-              <dd>Public Body-Part Diagram · 2,000+ Word Stats · Audit &amp; Auto-Clean Tool</dd>
+              <dd>Public Body Diagram · Live Stats · Auto-Clean Audit · Unified Theme</dd>
             </div>
           </dl>
 
           <p style="font-size: var(--text-sm);">
-            Explore the live multilingual dictionary and interactive learning tools at
+            Curious how it looks live? Check out the dictionary and body-part tool at
             <a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer"><strong>mayanlanguages.wiki</strong></a>.
           </p>
         </aside>
@@ -114,7 +136,7 @@
             </div>
             <div class="facts-row">
               <dt>Organization</dt>
-              <dd>Mayan Language Preservation Project</dd>
+              <dd>MLPP · Mayan language pros &amp; MasterWord</dd>
             </div>
             <div class="facts-row">
               <dt>Live Site</dt>
@@ -125,94 +147,121 @@
               <dd>Dir. Winston Scott · Sup. Wyatt Bruchhauser</dd>
             </div>
             <div class="facts-row">
-              <dt>Scale &amp; Routes</dt>
-              <dd>13+ Languages · 2,000+ Words · /anatomical-model · /word-statistics</dd>
+              <dt>Corpus Scale</dt>
+              <dd>13 Languages · 11,725 Records · 2,353 Base Words</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Key Routes</dt>
+              <dd>/anatomical-model · /word-statistics · /word-statistics/audit</dd>
             </div>
           </dl>
 
           <div>
             <span class="eyebrow" style="display: block; margin-bottom: 0.5rem;">Core Stack</span>
             <ul class="tag-list">
-              <li class="nb-tag nb-tag--amber">Drupal (Views, VBO, Entity Ref)</li>
-              <li class="nb-tag">PHP &amp; Twig</li>
-              <li class="nb-tag">JavaScript (ES6+)</li>
-              <li class="nb-tag">CSS Grid &amp; SVG Hotspots</li>
-              <li class="nb-tag">HTML5 Audio</li>
-              <li class="nb-tag">Asset Injector</li>
+              <li class="nb-tag nb-tag--amber">Drupal 10 (Views, VBO, Entity Ref)</li>
+              <li class="nb-tag">PHP (hook_entity_presave)</li>
+              <li class="nb-tag">Vanilla JS (ES6+)</li>
+              <li class="nb-tag">Native SVG &amp; HTML5 Audio</li>
+              <li class="nb-tag">CSS3 (:has(), Grid, Tokens)</li>
+              <li class="nb-tag">Solo Theme &amp; Asset Injector</li>
             </ul>
           </div>
         </aside>
       </div>
     </section>
 
+    <!-- ===================================================================
+         PLAIN-ENGLISH VIEW (Jargon: OFF -> Jorge Casual Register)
+         =================================================================== -->
     <section class="section" data-jargon-view="off" aria-labelledby="mlpp-plain-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
             <span class="eyebrow">Plain English // The Story</span>
-            <h2 id="mlpp-plain-heading">Modernizing Public Learning &amp; Dictionary Tracking Across 13+ Languages</h2>
+            <h2 id="mlpp-plain-heading">Modernizing a 13-Language Mayan Dictionary (Without Breaking How Editors Work)</h2>
           </div>
           <a class="btn btn-sm btn-secondary" href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">
             Open mayanlanguages.wiki ↗
           </a>
         </div>
 
+        <p style="margin-bottom: var(--space-5); max-width: 72ch;">
+          The site serves two very different groups at the same time. Public learners, teachers, and
+          Indigenous communities just want to tap a word, hear native audio, and compare languages on their
+          phones with zero login walls. Meanwhile, volunteer linguists and coordinators need honest progress
+          numbers and dependable editing tools across thousands of entries. So how do you modernize both sides
+          without wrecking the live site?
+        </p>
+
         <div class="case-grid-2">
           <article class="nb-card pillar-card">
-            <span class="pillar-index">01 // PUBLIC ANATOMICAL MODEL (/anatomical-model)</span>
-            <h3>Unlocking an Interactive Body-Part Diagram for Everyone</h3>
+            <span class="pillar-index">01 // PUBLIC BODY DIAGRAM (/anatomical-model)</span>
+            <h3>Unlocking 32 Body Parts &amp; 50 Clickable Spots for Everyone</h3>
             <p>
-              The site had an interactive human body diagram for learning 29+ body parts across 13+ languages,
-              but it only worked for logged-in staff and risked duplicating word entries. I rebuilt it so any
-              public visitor on <a href="https://mayanlanguages.wiki/anatomical-model" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki/anatomical-model</a>
-              can click numbered hotspots across <em>Face</em>, <em>Upper Body</em>, <em>Lower Body</em>, and
-              <em>Back</em>, compare two languages side by side with native audio players, and see every button
-              and tab automatically translate into their chosen site language.
+              The old body-part tool only worked for logged-in staff, and it stored words separately from the
+              main dictionary (which meant definitions could easily go out of sync). I linked every body part
+              straight to the main glossary entry instead. Now anyone visiting
+              <a href="https://mayanlanguages.wiki/anatomical-model" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki/anatomical-model</a>
+              can click 50 spots across <em>Face</em>, <em>Upper Body</em>, <em>Lower Body</em>, and <em>Back</em>,
+              compare two languages side by side with native audio, and see every label flip to their chosen
+              site language automatically.
             </p>
           </article>
 
           <article class="nb-card pillar-card">
-            <span class="pillar-index">02 // TRANSLATION &amp; MEDIA DASHBOARD (/word-statistics)</span>
-            <h3>Real-Time Progress Across 2,000+ Words &amp; 13+ Languages</h3>
+            <span class="pillar-index">02 // LIVE PROGRESS TRACKER (/word-statistics)</span>
+            <h3>Replacing Spreadsheets Across 11,725 Translations</h3>
             <p>
-              Project coordinators needed an easy way to see which Mayan dictionaries needed audio recordings
-              or definitions next. I built a live statistics page that groups over 2,000 glossary words across
-              13+ languages (Kʼicheʼ, Qʼeqchiʼ, Mam, Kaqchikel, Qʼanjobʼal, Chuj, Akateko, Ixil, Achi,
-              Poqomam, Poqomchiʼ, Spanish, and English) and calculates exact completion percentages against the
-              English baseline.
+              Coordinators used to track dictionary gaps by hand. I built a live stats table covering all 13
+              languages (English, Español, Kʼicheʼ, Qʼeqchiʼ, Mam, Kaqchikel, Qʼanjobʼal, Akateko, Chuj, Achi,
+              Ixil, Poqomam, and Poqomchiʼ) and measured each one against the 2,353-word English list. It shows
+              exact counts for words, audio, images, definitions, and example sentences in real time.
             </p>
           </article>
 
           <article class="nb-card pillar-card">
-            <span class="pillar-index">03 // DATA QUALITY AUDIT &amp; AUTO-CLEAN (/word-statistics/audit)</span>
-            <h3>Catching Invisible Tags and Inherited English Audio</h3>
+            <span class="pillar-index">03 // CATCHING SNEAKY DATA BUGS (/word-statistics/audit)</span>
+            <h3>Why Empty Boxes Looked Like Real Definitions</h3>
             <p>
-              While checking the new stats dashboard, I noticed several languages showed inflated definition
-              and audio counts. The text editor was saving invisible blank tags (<code>&lt;p&gt;&lt;/p&gt;</code>
-              and <code>&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code>) that the database counted as real definitions, and
-              new translations were inheriting English <code>.mp3</code> files. I built a filterable audit tool
-              with one-click edit links, ran bulk cleanups, and added an automatic save check so empty tags are
-              wiped clean before they ever touch the database.
+              Checking the new stats turned up a weird surprise: some languages showed way too many definitions
+              and audio files. When editors cleared a text box, the editor left invisible blank tags
+              (<code>&lt;p&gt;&lt;/p&gt;</code> and <code>&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code>) that fooled the
+              database into counting empty boxes as filled! New translations were also copying English
+              <code>.mp3</code> audio by accident. So I built a filterable audit table with one-click edit links,
+              ran bulk cleanups, and added an automatic check that wipes blank leftovers before a word ever saves.
             </p>
           </article>
 
           <article class="nb-card pillar-card">
-            <span class="pillar-index">04 // FRONTEND SIMPLIFICATION &amp; CUSTOM TOOLING</span>
-            <h3>Cleaner Pages and Faster Workflows for Linguists</h3>
+            <span class="pillar-index">04 // ONE UNIFIED DESIGN (12+ PAGES)</span>
+            <h3>Working With the Team's Tools, Not Against Them</h3>
             <p>
-              Beyond the anatomical model and statistics tools, I simplified bloated legacy HTML and inline
-              styles across <a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer"><strong>mayanlanguages.wiki</strong></a>
-              using clean CSS variables and built custom Drupal modules and bulk admin views that save linguists
-              hours of repetitive data entry.
+              We didn't rip out the site's core theme templates (a volunteer language team shouldn't have to
+              babysit fragile custom code). Instead, I pulled official MLPP colors into one shared stylesheet
+              across 12+ sections of the site. Empty fields hide themselves automatically so half-finished words
+              still look clean, and the "All Terms" card stays pinned at the top no matter how it sorts
+              alphabetically in 13 languages.
             </p>
           </article>
         </div>
 
+        <div class="nb-card nb-card--amber" style="margin-top: var(--space-5);">
+          <span class="eyebrow" style="color: #111315;">Main Takeaway</span>
+          <h3 style="margin-top: 0.35rem;">Simple Fixes Built Into Existing Tools Last Longest</h3>
+          <p style="margin-top: 0.45rem;">
+            You don't always need a giant site rewrite to make things fast and trustworthy. Sometimes the
+            smartest move is cleaning up the data underneath, fixing the rough spots in place, and leaving the
+            team with pages they can keep updating on their own.
+          </p>
+        </div>
+
         <div class="nb-card jargon-cta-strip">
           <div>
-            <strong>Want the Drupal Views, Entity Reference &amp; PHP architecture?</strong>
+            <strong>Want to see the Drupal 10 architecture, corpus table, and code snippets?</strong>
             <p style="font-size: var(--text-sm); margin-top: 0.2rem;">
-              Flip Jargon ON for the full Situation/Action/Result matrix and deep-dive breakdown of all four engineering initiatives.
+              Flip Jargon ON for the Views hydration pipeline, relational CSS tricks, full 13-language corpus
+              breakdown, and engineering tradeoffs.
             </p>
           </div>
           <button type="button" class="btn btn-sm btn-primary" data-set-jargon="on" data-scroll-top>
@@ -222,45 +271,585 @@
       </div>
     </section>
 
-    <section class="section" id="sar-heading" data-jargon-view="on" aria-labelledby="sar-title">
+    <!-- ===================================================================
+         TECHNICAL VIEW (Jargon: ON -> Jorge Professional Register)
+         =================================================================== -->
+    <section class="section" data-jargon-view="on" aria-label="Key production metrics">
+      <div class="container">
+        <div class="kpi-grid">
+          <article class="nb-card nb-card--amber kpi-card">
+            <span class="eyebrow" style="color: #111315;">Corpus Scale</span>
+            <span class="kpi-value">11,725</span>
+            <p>Active translation records across 13 languages, benchmarked against a 2,353-word English baseline.</p>
+          </article>
+
+          <article class="nb-card kpi-card">
+            <span class="eyebrow">Anatomical Stage</span>
+            <span class="kpi-value">32 / 50</span>
+            <p>32 unique body parts and 50 native SVG <code>&lt;ellipse&gt;</code> hotspots across 4 proportional <code>viewBox</code> canvases.</p>
+          </article>
+
+          <article class="nb-card kpi-card">
+            <span class="eyebrow">Runtime API Calls</span>
+            <span class="kpi-value">0</span>
+            <p>Server-rendered Views DOM hydrates once into an O(1) JS dictionary with full anonymous access and cache tags.</p>
+          </article>
+
+          <article class="nb-card kpi-card">
+            <span class="eyebrow">Design System Scope</span>
+            <span class="kpi-value">12+ Views</span>
+            <p>Tokenized <code>variables.css</code> and relational CSS (<code>:has()</code>, <code>:not()</code>, <code>:empty</code>) with 0 forked Twig templates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="mlpp-mini-app" aria-labelledby="mlpp-demo-heading">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
-            <span class="eyebrow">01 // Impact Highlights (SAR)</span>
-            <h2 id="sar-title">Verified Situation · Action · Result</h2>
+            <span class="eyebrow">Live Hosted Interactive Demo</span>
+            <h2 id="mlpp-demo-heading">Interactive Anatomical Model Preview</h2>
           </div>
-          <span class="nb-tag nb-tag--sky">Fall 2026 Engineering Outcomes</span>
+          <span class="demo-badge">Embedded Live App (Render)</span>
         </div>
 
+        <p style="margin-bottom: var(--space-4); max-width: 72ch;">
+          This embedded sandbox is a decoupled <strong>English &amp; Español teaser</strong> (29 body
+          landmarks with live glossary audio) built so you can test the interactive stage right here. The
+          full <strong>9-language production version</strong> (including Kʼicheʼ, Qʼeqchiʼ, Kaqchikel, Mam,
+          Qʼanjobʼal, Akateko, and Chuj) is live at
+          <a href="https://mayanlanguages.wiki/anatomical-model" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki/anatomical-model</a>.
+        </p>
+
+        <div class="sandbox-shell" role="region" aria-label="Interactive Mayan Language Anatomical Model English and Spanish preview">
+          <div class="sandbox-bar">
+            <div class="sandbox-bar-title">
+              <div class="window-dots" aria-hidden="true">
+                <span class="window-dot window-dot--orange"></span>
+                <span class="window-dot window-dot--amber"></span>
+                <span class="window-dot window-dot--sky"></span>
+              </div>
+              <span id="mlpp-sandbox-bar-label" style="min-width: 0; overflow-wrap: anywhere;">mlpp-anatomical-model-demo.onrender.com</span>
+            </div>
+            <span id="mlpp-embed-status">PREVIEW // ANATOMICAL MODEL</span>
+          </div>
+
+          <div class="sandbox-body">
+            <div class="sandbox-toolbar">
+              <div class="sandbox-field-group">
+                <span class="sandbox-label">English &amp; Español Teaser · 29 Landmarks + Live Audio</span>
+              </div>
+
+              <div class="sandbox-field-group">
+                <button type="button" class="btn btn-sm btn-surface" id="mlpp-reload-iframe-btn">
+                  Reload Preview ↻
+                </button>
+                <a
+                  class="btn btn-sm btn-primary"
+                  href="https://mayanlanguages.wiki/anatomical-model"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Full 9-Language Model ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="sandbox-iframe-wrap" id="mlpp-iframe-container">
+              <iframe
+                id="mlpp-embed-iframe"
+                class="sandbox-iframe"
+                style="min-height: 480px;"
+                src="https://mlpp-anatomical-model-demo.onrender.com/?embed=1&amp;theme=light"
+                title="Mayan Language Anatomical Model — English and Spanish Interactive Preview"
+                allow="autoplay"
+              ></iframe>
+            </div>
+            <script>
+              (function () {
+                var frame = document.getElementById('mlpp-embed-iframe');
+                var theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+                if (frame && theme !== 'light') {
+                  frame.src = 'https://mlpp-anatomical-model-demo.onrender.com/?embed=1&theme=' + theme;
+                }
+              })();
+            </script>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" data-jargon-view="on" aria-labelledby="architecture-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">01 // Architecture &amp; Engineering Constraints</span>
+            <h2 id="architecture-heading">Layered Drupal 10 Architecture Without Twig Forks</h2>
+          </div>
+          <span class="nb-tag nb-tag--sky">Drupal 10 + Solo Theme</span>
+        </div>
+
+        <p style="margin-bottom: var(--space-5); max-width: 75ch;">
+          A central constraint on this project was working inside a live <strong>Drupal 10 + Solo Theme</strong>
+          site. Forking PHP/Twig templates or bolting on a decoupled SPA wouldn't have helped here, because it
+          would've broken Drupal's multilingual routing, tag-based cache invalidation, and editorial preview tools
+          while leaving long-term maintenance debt for a volunteer linguistic team. Instead, I let Drupal handle
+          relational data and caching on the server while delivering fast client-side interactivity and scoped
+          CSS in the browser.
+        </p>
+
+        <div class="arch-diagram-frame" role="region" aria-label="MLPP layered Drupal 10 and hydration flow">
+          <div class="arch-flow">
+            <div class="arch-node">
+              <span class="eyebrow">Layer 1 // Data &amp; Sanitization</span>
+              <h3>Drupal 10 Entities</h3>
+              <p>
+                Canonical <code>Word</code> nodes (13 languages, 11,725 records), <code>Anatomical Model Body Parts</code>
+                linked via <code>field_word</code>, 16-field UI Config Node, plus <code>hook_entity_presave</code>
+                (HTML -&gt; <code>NULL</code>) and VBO actions.
+              </p>
+            </div>
+
+            <div class="arch-arrow" aria-hidden="true">→</div>
+
+            <div class="arch-node arch-node--accent">
+              <span class="eyebrow" style="color: #111315;">Layer 2 // Server Views</span>
+              <h3>Drupal Views Engine</h3>
+              <p>
+                <code>anatomical_model</code> (<code>page_1</code> + Views Attachment), <code>word_statistics</code>
+                (<code>page_1</code> SQL Agg + <code>page_2</code> Audit), <code>translation_page</code>,
+                <code>all_categories</code>, and <code>search_page</code>.
+              </p>
+            </div>
+
+            <div class="arch-arrow" aria-hidden="true">→</div>
+
+            <div class="arch-node">
+              <span class="eyebrow">Layer 3 // Scoped Styles</span>
+              <h3>Asset Injector CSS</h3>
+              <p>
+                <code>variables.css</code> maps official MLPP tokens (<code>#2a3392</code>, <code>#168f41</code>,
+                <code>#f99f1c</code>, <code>#f0eedc</code>) to aliases (<code>--n</code>, <code>--g</code>,
+                <code>--o</code>, <code>--c</code>, <code>--t</code>) across strict View-scoped stylesheets.
+              </p>
+            </div>
+
+            <div class="arch-arrow" aria-hidden="true">→</div>
+
+            <div class="arch-node arch-node--sky">
+              <span class="eyebrow" style="color: #111315;">Layer 4 // Browser</span>
+              <h3>Client Hydration</h3>
+              <p>
+                <code>Anatomical/new_model.js</code> parses hidden <code>.views-row</code> DOM into an O(1)
+                dictionary driving the 50-hotspot SVG stage and HTML5 <code>&lt;audio&gt;</code> comparator.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-grid-2">
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">PILLAR 01 // RELATIONAL DATA</span>
+            <h3>Zero-Duplication Modeling via <code>field_word</code></h3>
+            <p>
+              Previously, anatomical vocabulary lived in disconnected fields on its own content type, risking
+              drift from the main glossary across 29+ legacy landmarks and 13 languages. By pointing
+              <code>Anatomical Model Body Parts</code> to canonical <code>Word</code> entities through an Entity
+              Reference (<code>field_word</code>) with a required Views relationship and language filters, every
+              body part pulls headwords, definitions, examples, images, and audio straight from the canonical glossary.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">PILLAR 02 // DOM HYDRATION</span>
+            <h3>Server-Rendered Views vs. Authenticated JSON:API</h3>
+            <p>
+              The legacy script (<code>Anatomical/old_model.js</code>) hardcoded <code>NID = 11494</code>, fired
+              authenticated client-side <code>fetch()</code> calls to <code>/jsonapi/node/...</code>, walked
+              JSON:API <code>included</code> graphs manually, and duplicated DOM targets per language. I replaced
+              it with a single cache-tagged View (<code>anatomical_model</code>) whose rows stay hidden visually on
+              the live page (while remaining visible inside <code>.views-preview-wrapper</code> for editors) and
+              hydrate once on <code>DOMContentLoaded</code>. All 16 UI strings localize via a Views Attachment
+              filtered by <code>Interface text language selected for page</code>.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">PILLAR 03 // DESIGN SYSTEM</span>
+            <h3>Tokenized, Scoped CSS Across 12+ Site Modules</h3>
+            <p>
+              To unify 12+ distinct Views and pages (<code>Mainpage_v2/</code>, <code>About/</code>,
+              <code>Languages/</code>, <code>NavBar/</code>, <code>Footer/</code>, <code>Categories/</code>,
+              <code>Search/</code>, <code>Word/</code>, <code>Resources/</code>, <code>eBooks/</code>,
+              <code>Contact/</code>, <code>Extras/</code>) without breaking inline rules,
+              <code>variables.css</code> pairs official style-guide tokens (<code>--mlpp-blue</code>,
+              <code>--mlpp-green</code>, <code>--mlpp-yellow</code>, <code>--mlpp-cream</code>) with short
+              redesign aliases and backward-compatible legacy aliases. Each stylesheet scopes strictly to its
+              target View display ID (like <code>.view-word-statistics.view-display-id-page_1</code> vs.
+              <code>page_2</code>), keeping Solo theme side effects at zero.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">PILLAR 04 // DATA HYGIENE</span>
+            <h3>SQL-Backed Observability &amp; Entity Sanitization</h3>
+            <p>
+              Manual spreadsheet checks couldn't keep up with 11,725 records. Pairing an aggregated SQL summary
+              View (<code>/word-statistics</code>) with an unaggregated diagnostic View
+              (<code>/word-statistics/audit</code>), backed by <code>hook_entity_presave</code> input sanitization
+              and custom Views Bulk Operations (VBO) actions, ensures reported numbers reflect real linguistic
+              progress rather than leftover editor markup.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="code-highlights" data-jargon-view="on" aria-labelledby="code-highlights-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">02 // Code Highlights &amp; Technical Deep Dives</span>
+            <h2 id="code-highlights-heading">Client Hydration, SVG ViewBoxes &amp; Relational CSS</h2>
+          </div>
+          <span class="nb-tag nb-tag--amber">Zero Template Forks</span>
+        </div>
+
+        <div class="case-grid-2">
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">HIGHLIGHT 01 // Anatomical/new_model.js</span>
+            <h3>DOM Hydration Dictionary &amp; Defensive Media Merge</h3>
+            <p>
+              Hydrating pre-rendered Views rows trades a small bump in gzipped, render-cached HTML for zero
+              runtime API round-trips, full anonymous public access, instant O(1) language switching, and
+              automatic Drupal cache-tag invalidation whenever a linguist updates a word. The parser normalizes
+              canonical glossary links and merges optional audio/image fields across rows without overwriting
+              populated values.
+            </p>
+            <aside class="code-window" style="margin-top: auto;" aria-label="Anatomical model DOM hydration snippet">
+              <div class="code-window-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span class="window-dot window-dot--orange"></span>
+                  <span class="window-dot window-dot--amber"></span>
+                  <span class="window-dot window-dot--sky"></span>
+                </div>
+                <span>Anatomical/new_model.js (lines 206-299, excerpt)</span>
+              </div>
+              <pre class="code-block"><code>rows.<span class="function">forEach</span>((row) =&gt; {
+  <span class="keyword">const</span> key = row
+    .<span class="function">querySelector</span>(<span class="string">".views-field-field-body-part-key .field-content"</span>)
+    ?.textContent.<span class="function">trim</span>();
+  <span class="keyword">const</span> titleLink = row.<span class="function">querySelector</span>(<span class="string">".views-field-title a"</span>);
+  <span class="keyword">const</span> langCode = titleLink?.<span class="function">getAttribute</span>(<span class="string">"hreflang"</span>) || <span class="string">""</span>;
+  <span class="keyword">if</span> (!key || !langCode) <span class="keyword">return</span>;
+
+  <span class="keyword">const</span> rawHref = titleLink?.<span class="function">getAttribute</span>(<span class="string">"href"</span>) || <span class="string">""</span>;
+  <span class="keyword">const</span> rawNid =
+    row.<span class="function">querySelector</span>(<span class="string">".views-field-nid .field-content"</span>)?.textContent.<span class="function">trim</span>() || <span class="string">""</span>;
+  <span class="keyword">const</span> nid = <span class="string">/^\d+$/</span>.<span class="function">test</span>(rawNid)
+    ? rawNid
+    : rawHref.<span class="function">match</span>(<span class="string">/\/node\/(\d+)/</span>)?.[<span class="number">1</span>] || <span class="string">""</span>;
+  <span class="keyword">const</span> glossaryUrl = nid
+    ? <span class="string">`/translation/${encodeURIComponent(nid)}/${encodeURIComponent(langCode)}?translang=All`</span>
+    : rawHref || <span class="string">"#"</span>;
+
+  <span class="keyword">const</span> existing = parts[key].translations[langCode];
+  <span class="keyword">if</span> (!existing) {
+    parts[key].translations[langCode] = {
+      nid,
+      word: wordText,
+      url: glossaryUrl,
+      definition:
+        row.<span class="function">querySelector</span>(<span class="string">".views-field-field-definition .field-content"</span>)?.textContent.<span class="function">trim</span>() || <span class="string">""</span>,
+      example:
+        row.<span class="function">querySelector</span>(<span class="string">".views-field-field-example .field-content"</span>)?.textContent.<span class="function">trim</span>() || <span class="string">""</span>,
+      audioSrc,
+      imgSrc,
+      imgAlt,
+    };
+  } <span class="keyword">else</span> {
+    <span class="keyword">if</span> (!existing.audioSrc &amp;&amp; audioSrc) existing.audioSrc = audioSrc;
+    <span class="keyword">if</span> (!existing.imgSrc &amp;&amp; imgSrc) {
+      existing.imgSrc = imgSrc;
+      existing.imgAlt = imgAlt;
+    }
+  }
+});</code></pre>
+            </aside>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">HIGHLIGHT 02 // Anatomical/new_model.js</span>
+            <h3>Native SVG <code>viewBox</code> Hotspots &amp; Media Deduplication</h3>
+            <p>
+              Instead of fragile percentage-offset overlays, all 50 hotspots sit as native SVG
+              <code>&lt;ellipse&gt;</code> elements inside proportional <code>viewBox</code> canvases
+              (<code>712x576</code> Face, <code>742x699</code> Upper Body, <code>716x1820</code> Lower Body,
+              <code>1200x1600</code> Back) using <code>vector-effect: non-scaling-stroke</code> across 32
+              unique body parts (accounting for left/right bilateral pairs). When both compared languages share an
+              illustration, <code>renderComparison()</code> lifts it into one centered <code>&lt;figure&gt;</code>
+              above the cards instead of showing duplicate images.
+            </p>
+            <aside class="code-window" style="margin-top: auto;" aria-label="Shared illustration deduplication snippet">
+              <div class="code-window-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span class="window-dot window-dot--orange"></span>
+                  <span class="window-dot window-dot--amber"></span>
+                  <span class="window-dot window-dot--sky"></span>
+                </div>
+                <span>Anatomical/new_model.js (lines 485-516)</span>
+              </div>
+              <pre class="code-block"><code><span class="keyword">const</span> enEntry = part.translations.en;
+<span class="keyword">const</span> entryA = part.translations[langA];
+<span class="keyword">const</span> entryB = part.translations[langB];
+
+<span class="keyword">const</span> srcA = entryA?.imgSrc || enEntry?.imgSrc || <span class="string">""</span>;
+<span class="keyword">const</span> altA = entryA?.imgSrc ? entryA.imgAlt : enEntry?.imgAlt || part.englishName;
+<span class="keyword">const</span> srcB = entryB?.imgSrc || enEntry?.imgSrc || <span class="string">""</span>;
+<span class="keyword">const</span> altB = entryB?.imgSrc ? entryB.imgAlt : enEntry?.imgAlt || part.englishName;
+
+<span class="keyword">if</span> (srcA &amp;&amp; srcB &amp;&amp; srcA !== srcB) {
+  <span class="function">setMediaBox</span>(partMediaEl, partImgEl, <span class="string">""</span>, <span class="string">""</span>);
+  partCaptionEl.textContent = <span class="string">""</span>;
+  <span class="function">setMediaBox</span>(cardAMedia, cardAImg, srcA, altA);
+  <span class="function">setMediaBox</span>(cardBMedia, cardBImg, srcB, altB);
+} <span class="keyword">else if</span> (srcA || srcB) {
+  <span class="keyword">const</span> sharedSrc = srcA || srcB;
+  <span class="keyword">const</span> sharedAlt = srcA ? altA : altB;
+  <span class="function">setMediaBox</span>(cardAMedia, cardAImg, <span class="string">""</span>, <span class="string">""</span>);
+  <span class="function">setMediaBox</span>(cardBMedia, cardBImg, <span class="string">""</span>, <span class="string">""</span>);
+  <span class="function">setMediaBox</span>(partMediaEl, partImgEl, sharedSrc, sharedAlt);
+  partCaptionEl.textContent = part.englishName;
+}</code></pre>
+            </aside>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">HIGHLIGHT 03 // Categories &amp; Word CSS</span>
+            <h3>Language-Agnostic Relational CSS Without Twig Edits</h3>
+            <p>
+              Across 13 languages, alphabetical order and field completeness shift constantly. <code>"All Terms"</code>
+              sorts near the top in English, while <code>"Todos los términos"</code> sinks near the bottom in
+              Spanish, and partial entries leave empty Drupal field wrappers behind. Using relational CSS
+              (<code>:has()</code>, <code>:not()</code>, <code>:empty</code>) hoists the All-Terms card to
+              <code>order: -1</code>, suppresses empty wrappers, and upgrades headword cards to a 2-column split
+              only when an illustration exists.
+            </p>
+            <aside class="code-window" style="margin-top: auto;" aria-label="Relational CSS category hoist and conditional grid snippet">
+              <div class="code-window-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span class="window-dot window-dot--orange"></span>
+                  <span class="window-dot window-dot--amber"></span>
+                  <span class="window-dot window-dot--sky"></span>
+                </div>
+                <span>Categories/styles_v2.css &amp; Word/word.css</span>
+              </div>
+              <pre class="code-block"><code><span class="comment">/* Categories/styles_v2.css (lines 367-377) */</span>
+<span class="comment">/* Hoists the All-Terms row to grid top regardless of localized sort order */</span>
+.<span class="function">view-all-categories</span> .<span class="function">views-row</span>:<span class="keyword">has</span>(.<span class="function">views-field-nothing-1</span> a:<span class="keyword">not</span>(:<span class="keyword">empty</span>)) {
+  order: <span class="number">-1</span>;
+  grid-column: <span class="number">1</span> / <span class="number">-1</span> !important;
+  background: <span class="function">linear-gradient</span>(<span class="number">135deg</span>, var(--n) <span class="number">0%</span>, var(--nd) <span class="number">100%</span>) !important;
+  border-radius: <span class="number">24px</span> !important;
+  padding: <span class="number">28px 34px</span> !important;
+}
+
+<span class="comment">/* Word/word.css (lines 37-46 &amp; 84-87) */</span>
+.<span class="function">view-translation-page</span> .<span class="function">views-field-field-audio</span>:<span class="keyword">not</span>(:<span class="keyword">has</span>(audio)),
+.<span class="function">view-translation-page</span> .<span class="function">views-field-field-definition</span>:<span class="keyword">not</span>(:<span class="keyword">has</span>(.<span class="function">field-content</span>:<span class="keyword">not</span>(:<span class="keyword">empty</span>))) {
+  display: none !important;
+}
+.<span class="function">view-translation-page</span> .<span class="function">view-source-language</span> .<span class="function">views-row</span>:<span class="keyword">has</span>(.<span class="function">views-field-field-word-image</span> .<span class="function">field-content</span>:<span class="keyword">not</span>(:<span class="keyword">empty</span>)) {
+  grid-template-columns: <span class="function">minmax</span>(<span class="number">0</span>, <span class="number">1.45fr</span>) <span class="function">minmax</span>(<span class="number">240px</span>, <span class="number">340px</span>);
+}</code></pre>
+            </aside>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">HIGHLIGHT 04 // Extras/statistics_table.css</span>
+            <h3>Dense Numeric Tables &amp; Drupal Comma-Space Fix</h3>
+            <p>
+              To keep the 13-language coverage matrix scannable on mobile and desktop viewports,
+              <code>statistics_table.css</code> locks the language column with <code>position: sticky; left: 0;</code>
+              and aligns digits cleanly with <code>tabular-nums</code>. Drupal's default number formatter also
+              outputs a subtle space after thousands commas (<code>"2, 353"</code>), which
+              <code>word-spacing: -0.22em</code> closes visually without editing PHP formatters.
+            </p>
+            <aside class="code-window" style="margin-top: auto;" aria-label="Statistics table sticky column and comma-space fix snippet">
+              <div class="code-window-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span class="window-dot window-dot--orange"></span>
+                  <span class="window-dot window-dot--amber"></span>
+                  <span class="window-dot window-dot--sky"></span>
+                </div>
+                <span>Extras/statistics_table.css (lines 155-167 &amp; 221-235)</span>
+              </div>
+              <pre class="code-block"><code>.<span class="function">view-word-statistics</span>.<span class="function">view-display-id-page_1</span> table.<span class="function">views-table</span> tbody td {
+  padding: <span class="number">16px 22px</span> !important;
+  text-align: right !important;
+  white-space: nowrap;
+  <span class="comment">/* Drupal outputs "2, 353" - visually close the gap after the comma */</span>
+  word-spacing: <span class="number">-0.22em</span>;
+  border-bottom: <span class="number">1px</span> solid <span class="function">var</span>(--ws-line) !important;
+}
+
+.<span class="function">view-word-statistics</span>.<span class="function">view-display-id-page_1</span> table.<span class="function">views-table</span> th.<span class="function">views-field-langcode</span>,
+.<span class="function">view-word-statistics</span>.<span class="function">view-display-id-page_1</span> table.<span class="function">views-table</span> td.<span class="function">views-field-langcode</span> {
+  position: sticky;
+  left: <span class="number">0</span>;
+  z-index: <span class="number">2</span>;
+  min-width: <span class="number">180px</span>;
+}</code></pre>
+            </aside>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scale" data-jargon-view="on" aria-labelledby="scale-title">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">03 // Corpus Coverage &amp; Analytics</span>
+            <h2 id="scale-title">11,725 Translation Records Across 13 Languages</h2>
+          </div>
+          <span class="nb-tag nb-tag--sky">/word-statistics &amp; /audit</span>
+        </div>
+
+        <p style="margin-bottom: var(--space-5); max-width: 75ch;">
+          Why pair two Views on the same data? Because coordinators needed both a macro scorecard and a fast way
+          to fix individual gaps. The main dashboard (<code>/word-statistics</code>) groups entity rows by
+          <code>langcode</code> using <code>COUNT(DISTINCT nid)</code> plus non-null counts for audio, images,
+          definitions, and example sentences against the live 2,353-word English baseline. Its companion audit
+          table (<code>/word-statistics/audit</code>) leaves all 11,725 records unaggregated with exposed language
+          dropdowns, grouped <code>Has / Missing</code> status filters, pagination, and one-click edit links.
+        </p>
+
         <div class="case-table-wrap">
-          <table class="case-table">
+          <table class="case-table" aria-label="MLPP corpus coverage snapshot across 13 languages">
             <thead>
               <tr>
-                <th>Situation</th>
-                <th>Action</th>
-                <th>Result</th>
+                <th scope="col">Language</th>
+                <th scope="col" style="text-align: right;">Total Words</th>
+                <th scope="col" style="text-align: right;">Words w/ Audio</th>
+                <th scope="col" style="text-align: right;">Words w/ Image</th>
+                <th scope="col" style="text-align: right;">Words w/ Definition</th>
+                <th scope="col" style="text-align: right;">Words w/ Example Sentence</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody style="font-variant-numeric: tabular-nums;">
               <tr>
-                <td>Legacy anatomical learning prototype relied on an employee-authenticated internal API and disconnected body-part nodes, blocking public visitors and risking duplicated definitions/audio across 29+ landmarks and 13+ languages.</td>
-                <td>Linked <code>Anatomical Model Body Parts</code> to canonical <code>Word</code> nodes via an Entity Reference pointer (<code>field_word</code>), resolved multilingual JOIN duplication in Drupal Views, engineered a responsive CSS Grid + percentage-anchored SVG hotspot comparator, and attached a 16-field translatable UI configuration node via a Views Attachment.</td>
-                <td><strong>Unlocked public access to <code>/anatomical-model</code> with tag-based Drupal caching, zero data duplication, and 100% localized UI controls.</strong></td>
+                <td><strong>English</strong> <em>(Baseline)</em></td>
+                <td style="text-align: right;">2,353</td>
+                <td style="text-align: right;">2,084</td>
+                <td style="text-align: right;">518</td>
+                <td style="text-align: right;">2,352</td>
+                <td style="text-align: right;">2,351</td>
               </tr>
               <tr>
-                <td>Project coordinators lacked real-time visibility into translation progress and multimedia completeness across 13+ languages against the 2,000+ word English baseline.</td>
-                <td>Built an aggregated Drupal Views reporting dashboard (<code>/word-statistics</code>, <code>Use aggregation: Yes</code>) grouping by <code>langcode</code> with <code>COUNT(DISTINCT nid)</code> for words plus non-null counts for audio, images, definitions, and example sentences.</td>
-                <td><strong>Replaced manual spreadsheet tracking with live completion percentages benchmarked dynamically against the English corpus.</strong></td>
+                <td><strong>Español</strong></td>
+                <td style="text-align: right;">2,350</td>
+                <td style="text-align: right;">2,067</td>
+                <td style="text-align: right;">517</td>
+                <td style="text-align: right;">2,024</td>
+                <td style="text-align: right;">2,016</td>
               </tr>
               <tr>
-                <td>Cross-checking <code>/word-statistics</code> exposed false-positive inflation caused by invisible CKEditor tags (<code>&lt;p&gt;&lt;/p&gt;</code>, <code>&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code>) counted by SQL <code>COUNT()</code> and newly created translations inheriting source English <code>.mp3</code> files.</td>
-                <td>Engineered an unaggregated companion audit view (<code>/word-statistics/audit</code>) with exposed language and grouped <code>Has / Missing</code> filters, implemented <code>hook_entity_presave</code> sanitization to strip blank markup to <code>NULL</code> on save, and executed Views Bulk Operations (VBO) cleanups.</td>
-                <td><strong>Eliminated ghost HTML and inherited audio false positives, restoring trustworthy dictionary metrics and one-click editorial triage.</strong></td>
+                <td><strong>Qʼeqchiʼ</strong></td>
+                <td style="text-align: right;">2,349</td>
+                <td style="text-align: right;">1,951</td>
+                <td style="text-align: right;">517</td>
+                <td style="text-align: right;">1,026</td>
+                <td style="text-align: right;">943</td>
               </tr>
               <tr>
-                <td>Fragile inline styles, bloated CMS HTML wrappers, and repetitive administrative tasks slowed down frontend maintenance and linguistic contributors.</td>
-                <td>Refactored legacy overrides via Drupal Asset Injector into maintainable CSS custom properties and developed custom Drupal modules and bulk administrative views.</td>
-                <td><strong>Streamlined site maintainability and reduced manual data-entry overhead for distributed linguistic teams.</strong></td>
+                <td><strong>Kʼicheʼ</strong></td>
+                <td style="text-align: right;">1,848</td>
+                <td style="text-align: right;">1,514</td>
+                <td style="text-align: right;">397</td>
+                <td style="text-align: right;">1,601</td>
+                <td style="text-align: right;">1,540</td>
+              </tr>
+              <tr>
+                <td><strong>Mam</strong></td>
+                <td style="text-align: right;">985</td>
+                <td style="text-align: right;">399</td>
+                <td style="text-align: right;">276</td>
+                <td style="text-align: right;">695</td>
+                <td style="text-align: right;">618</td>
+              </tr>
+              <tr>
+                <td><strong>Kaqchikel</strong></td>
+                <td style="text-align: right;">571</td>
+                <td style="text-align: right;">360</td>
+                <td style="text-align: right;">290</td>
+                <td style="text-align: right;">316</td>
+                <td style="text-align: right;">291</td>
+              </tr>
+              <tr>
+                <td><strong>Qʼanjobʼal</strong></td>
+                <td style="text-align: right;">485</td>
+                <td style="text-align: right;">180</td>
+                <td style="text-align: right;">204</td>
+                <td style="text-align: right;">277</td>
+                <td style="text-align: right;">229</td>
+              </tr>
+              <tr>
+                <td><strong>Akateko</strong></td>
+                <td style="text-align: right;">310</td>
+                <td style="text-align: right;">7</td>
+                <td style="text-align: right;">184</td>
+                <td style="text-align: right;">2</td>
+                <td style="text-align: right;">2</td>
+              </tr>
+              <tr>
+                <td><strong>Chuj</strong></td>
+                <td style="text-align: right;">258</td>
+                <td style="text-align: right;">123</td>
+                <td style="text-align: right;">94</td>
+                <td style="text-align: right;">6</td>
+                <td style="text-align: right;">6</td>
+              </tr>
+              <tr>
+                <td><strong>Achi</strong></td>
+                <td style="text-align: right;">63</td>
+                <td style="text-align: right;">0</td>
+                <td style="text-align: right;">23</td>
+                <td style="text-align: right;">3</td>
+                <td style="text-align: right;">3</td>
+              </tr>
+              <tr>
+                <td><strong>Ixil</strong></td>
+                <td style="text-align: right;">59</td>
+                <td style="text-align: right;">1</td>
+                <td style="text-align: right;">31</td>
+                <td style="text-align: right;">26</td>
+                <td style="text-align: right;">25</td>
+              </tr>
+              <tr>
+                <td><strong>Poqomam</strong></td>
+                <td style="text-align: right;">59</td>
+                <td style="text-align: right;">0</td>
+                <td style="text-align: right;">22</td>
+                <td style="text-align: right;">3</td>
+                <td style="text-align: right;">3</td>
+              </tr>
+              <tr>
+                <td><strong>Poqomchiʼ</strong></td>
+                <td style="text-align: right;">35</td>
+                <td style="text-align: right;">0</td>
+                <td style="text-align: right;">5</td>
+                <td style="text-align: right;">3</td>
+                <td style="text-align: right;">3</td>
+              </tr>
+              <tr style="background-color: var(--bg-muted); font-weight: 800;">
+                <td><strong>Total Corpus</strong></td>
+                <td style="text-align: right;"><strong>11,725</strong></td>
+                <td style="text-align: right;"><strong>8,686</strong></td>
+                <td style="text-align: right;"><strong>3,078</strong></td>
+                <td style="text-align: right;"><strong>8,334</strong></td>
+                <td style="text-align: right;"><strong>8,030</strong></td>
               </tr>
             </tbody>
           </table>
@@ -268,67 +857,163 @@
       </div>
     </section>
 
-    <section class="section" id="scope-heading" data-jargon-view="on" aria-labelledby="scope-title">
+    <section class="section" id="challenges-heading" data-jargon-view="on" aria-labelledby="challenges-title">
       <div class="container">
         <div class="section-header">
           <div class="section-header-copy">
-            <span class="eyebrow">02 // Key Engineering Initiatives</span>
-            <h2 id="scope-title">Four Core Drupal &amp; Frontend Architecture Builds</h2>
+            <span class="eyebrow">04 // Challenges &amp; Solutions</span>
+            <h2 id="challenges-title">Five Production Problems Solved in Place</h2>
           </div>
-          <span class="nb-tag nb-tag--amber">13+ Languages · 2,000+ Words</span>
+        </div>
+
+        <div class="scale-list">
+          <article class="nb-card scale-step">
+            <div class="scale-step-num">01</div>
+            <div>
+              <h3>Gated Internal JSON:API &amp; Content Duplication in the Anatomical Model</h3>
+              <p style="margin-top: 0.45rem;">
+                <strong>The Problem:</strong> The legacy tool (<code>Anatomical/old_model.js</code>) queried an
+                authenticated internal <code>/jsonapi</code> endpoint that anonymous visitors couldn't reach, and
+                stored body-part text separately from the main glossary across 29+ landmarks and 13+ languages.<br>
+                <strong>What I Changed:</strong> Connected <code>Anatomical Model Body Parts</code> nodes to
+                canonical <code>Word</code> entities via <code>field_word</code> and moved data delivery to a
+                public, server-rendered Drupal View (<code>anatomical_model</code>) hydrated into an in-memory
+                JS dictionary (<code>Anatomical/new_model.js</code>).
+              </p>
+            </div>
+          </article>
+
+          <article class="nb-card scale-step">
+            <div class="scale-step-num">02</div>
+            <div>
+              <h3>Drupal Views XSS Filtering vs. 100% Translatable Interactive Chrome</h3>
+              <p style="margin-top: 0.45rem;">
+                <strong>The Problem:</strong> Drupal Views strips interactive SVG and form elements out of View
+                headers and footers via XSS filtering. Still, hardcoding English UI labels inside JavaScript
+                would've broken the 13-language experience.<br>
+                <strong>What I Changed:</strong> Injected the interactive SVG stage and comparison shell cleanly
+                via JavaScript while pulling all 16 UI strings (tabs, buttons, prompts, and empty-state fallbacks)
+                from a translatable config node attached via a Views Attachment filtered by
+                <code>Interface text language selected for page</code>, requiring zero Twig template edits.
+              </p>
+            </div>
+          </article>
+
+          <article class="nb-card scale-step">
+            <div class="scale-step-num">03</div>
+            <div>
+              <h3>False-Positive Analytics from Blank CKEditor Markup &amp; Inherited English Audio</h3>
+              <p style="margin-top: 0.45rem;">
+                <strong>The Problem:</strong> Cross-checking <code>/word-statistics</code> revealed inflated
+                definition and audio counts in several Mayan languages. CKEditor was saving invisible empty tags
+                (<code>&lt;p&gt;&lt;/p&gt;</code>, <code>&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code>) that SQL
+                <code>COUNT()</code> evaluated as non-null, and new translations inherited source English
+                <code>.mp3</code> references automatically.<br>
+                <strong>What I Changed:</strong> Built the <code>/word-statistics/audit</code> view with
+                <code>Has / Missing</code> filters and one-click edit links, added <code>hook_entity_presave</code>
+                input sanitization to normalize blank markup to <code>NULL</code> on every save, and ran custom
+                Views Bulk Operations (VBO) actions to clean legacy records at scale.
+              </p>
+            </div>
+          </article>
+
+          <article class="nb-card scale-step">
+            <div class="scale-step-num">04</div>
+            <div>
+              <h3>Drupal Solo Theme Specificity Collisions &amp; Phantom Clearfix Elements</h3>
+              <p style="margin-top: 0.45rem;">
+                <strong>The Problem:</strong> Solo injects inline <code>--r-*</code> color tokens on region
+                wrappers, applies <code>.solo-clear::before/after</code> clearfix pseudo-elements that insert
+                phantom tracks into CSS Grid and Flex layouts, and sets global <code>svg {}</code> stroke rules
+                that distort embedded icons.<br>
+                <strong>What I Changed:</strong> Scoped every Asset Injector stylesheet strictly to View display
+                IDs or container selectors, neutralized <code>.solo-clear::before/after</code> inside Grid and Flex
+                wrappers, guarded typography with <code>:is(.page-wrapper, body)</code>, and overrode Solo's
+                inline region tokens explicitly where needed (such as <code>#footer-menu</code>).
+              </p>
+            </div>
+          </article>
+
+          <article class="nb-card scale-step">
+            <div class="scale-step-num">05</div>
+            <div>
+              <h3>Responsive Hotspot Alignment &amp; Multi-Viewport Accessibility</h3>
+              <p style="margin-top: 0.45rem;">
+                <strong>The Problem:</strong> Interactive anatomical landmarks had to stay pixel-accurate across
+                phones and desktops while working cleanly for keyboard users, screen readers, and motion-sensitive
+                visitors.<br>
+                <strong>What I Changed:</strong> Replaced absolute pixel overlays with native SVG
+                <code>&lt;ellipse&gt;</code> hotspots inside proportional <code>viewBox</code> canvases
+                (<code>vector-effect: non-scaling-stroke</code>), then added <code>role="button"</code>,
+                <code>tabindex="0"</code>, <code>aria-pressed</code>, <code>aria-live="polite"</code> stage
+                hints, Enter/Space key handlers, and <code>prefers-reduced-motion</code> queries across
+                interactive modules.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="outcome-heading" data-jargon-view="on" aria-labelledby="outcome-title">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">05 // Outcomes &amp; Impact</span>
+            <h2 id="outcome-title">What Shipped &amp; What I Learned</h2>
+          </div>
+          <span class="nb-tag nb-tag--amber">Fall 2026 Outcomes</span>
         </div>
 
         <div class="case-grid-2">
           <article class="nb-card pillar-card">
-            <span class="pillar-index">01 // /anatomical-model · PUBLIC COMPARATOR</span>
-            <h3>Public Interactive Anatomical Model &amp; Side-by-Side Language Comparator</h3>
+            <span class="pillar-index">OUTCOME 01 // PUBLIC ACCESS</span>
+            <h3>Unlocked the Anatomical Model for Everyone</h3>
             <p>
-              <strong>The Challenge:</strong> The legacy tool queried an authenticated internal API restricted to logged-in staff and kept body-part nodes separate from canonical <code>Word</code> nodes, risking duplicated definitions, example sentences, and audio across 29+ landmarks and 13+ languages.
+              Public learners, educators, and community members can now explore <code>/anatomical-model</code>
+              with zero login gates while keeping Drupal's tag-based render caching and sub-second page loads
+              intact.
             </p>
-            <ul class="timeline-bullets" style="margin-top: 0.65rem;">
-              <li><strong>Zero-Duplication Relational Modeling:</strong> Linked <code>Anatomical Model Body Parts</code> to canonical <code>Word</code> entities via a single Entity Reference pointer (<code>field_word</code>).</li>
-              <li><strong>Server-Rendered Data Hydration:</strong> Built the <code>anatomical_model</code> Drupal View with required entity relationships and language filters to eliminate multilingual JOIN row duplication and emit cache-tagged DOM payloads.</li>
-              <li><strong>Responsive CSS Grid &amp; SVG Hotspots:</strong> Engineered section filters (<em>Face</em>, <em>Upper Body</em>, <em>Lower Body</em>, <em>Back</em>), percentage-anchored circular SVG hotspots, and dual-language comparison cards with native HTML5 <code>&lt;audio&gt;</code> players and image fallbacks.</li>
-              <li><strong>100% Translatable UI Controls:</strong> Attached a 16-field translatable UI configuration node via a Views Attachment (<code>Interface text language selected for page</code>) so every tab, button, and empty-state label localizes automatically without Twig hacks or XSS filter warnings.</li>
-            </ul>
           </article>
 
           <article class="nb-card pillar-card">
-            <span class="pillar-index">02 // /word-statistics · COVERAGE ANALYTICS</span>
-            <h3>Multilingual Translation &amp; Media Coverage Dashboard</h3>
+            <span class="pillar-index">OUTCOME 02 // SINGLE SOURCE OF TRUTH</span>
+            <h3>Unified 32 Body Parts &amp; 50 Hotspots Across 13 Languages</h3>
             <p>
-              <strong>The Challenge:</strong> Coordinators lacked real-time visibility into translation progress and multimedia completeness across 13+ languages (Kʼicheʼ, Qʼeqchiʼ, Mam, Kaqchikel, Qʼanjobʼal, Chuj, Akateko, Ixil, Achi, Poqomam, Poqomchiʼ, Spanish, and English), making it hard to prioritize recording and translation sprints across a 2,000+ word baseline.
+              Replaced disconnected anatomical text fields (covering all 29+ legacy landmarks) with direct
+              <code>field_word</code> references to canonical <code>Word</code> entries, eliminating drift across
+              all 13 languages.
             </p>
-            <ul class="timeline-bullets" style="margin-top: 0.65rem;">
-              <li><strong>SQL-Backed Views Aggregation:</strong> Built an aggregated Drupal Views reporting dashboard (<code>Use aggregation: Yes</code>) grouping glossary entities by <code>langcode</code>.</li>
-              <li><strong>Distinct Entity &amp; Media Metrics:</strong> Computed unique translated words via <code>COUNT(DISTINCT nid)</code> alongside non-null counts for audio recordings, images, definitions, and example sentences.</li>
-              <li><strong>Dynamic Progress Benchmarking:</strong> Implemented live baseline calculations comparing each Mayan language's translated word count against the English corpus (<code>en</code>) to surface real-time completion percentages.</li>
-            </ul>
           </article>
 
           <article class="nb-card pillar-card">
-            <span class="pillar-index">03 // /word-statistics/audit · DATA INTEGRITY</span>
-            <h3>Content Quality Audit Tool &amp; Automated HTML Sanitization</h3>
+            <span class="pillar-index">OUTCOME 03 // DATA INTEGRITY</span>
+            <h3>Live SQL Coverage Across 11,725 Translation Records</h3>
             <p>
-              <strong>The Challenge:</strong> Cross-checking <code>/word-statistics</code> uncovered inflated definition and audio counts in several languages caused by two systemic CMS issues: CKEditor saving invisible empty markup (<code>&lt;p&gt;&lt;/p&gt;</code>, <code>&lt;p&gt;&amp;nbsp;&lt;/p&gt;</code>) that SQL <code>COUNT()</code> treated as non-null, and new translations inheriting source English <code>.mp3</code> references.
+              Replaced manual spreadsheet audits with live benchmarking against the 2,353-word English baseline,
+              exposing exact audio and definition gaps while stopping blank CKEditor tags at save time.
             </p>
-            <ul class="timeline-bullets" style="margin-top: 0.65rem;">
-              <li><strong>Companion Audit Display:</strong> Engineered an unaggregated audit view (<code>/word-statistics/audit</code>) with exposed language dropdowns, grouped <code>Has / Missing</code> status filters, pagination, and one-click edit links.</li>
-              <li><strong>Automated Prevention &amp; Bulk Cleanup:</strong> Implemented <code>hook_entity_presave</code> sanitization to strip empty HTML tags and non-breaking spaces to <code>NULL</code> on save, paired with custom Views Bulk Operations (VBO) workflows to remediate legacy records.</li>
-            </ul>
           </article>
 
           <article class="nb-card pillar-card">
-            <span class="pillar-index">04 // ASSET INJECTOR &amp; CUSTOM MODULES</span>
-            <h3>CMS Frontend Simplification &amp; Editorial Workflow Optimization</h3>
+            <span class="pillar-index">OUTCOME 04 // MAINTAINABLE FRONTEND</span>
+            <h3>Tokenized Styles &amp; 7-Language Editorial Templates</h3>
             <p>
-              <strong>The Challenge:</strong> Legacy inline styles, deeply nested CMS wrappers, and manual administrative steps made frontend updates fragile and slowed down content contributors.
+              Consolidated ad-hoc overrides into <code>variables.css</code> and scoped Asset Injector modules with
+              7-language editorial templates, letting linguistic moderators focus on language preservation instead of
+              layout regressions.
             </p>
-            <ul class="timeline-bullets" style="margin-top: 0.65rem;">
-              <li><strong>Design-System CSS Architecture:</strong> Refactored bloated CMS HTML and CSS overrides across <a href="https://mayanlanguages.wiki" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki</a> via Drupal Asset Injector into clean, maintainable CSS custom properties.</li>
-              <li><strong>Custom Editorial Tooling:</strong> Developed custom Drupal modules and bulk administrative views that streamline day-to-day workflows for linguists and content managers.</li>
-            </ul>
           </article>
+        </div>
+
+        <div class="nb-card nb-card--amber" style="margin-top: var(--space-5);">
+          <span class="eyebrow" style="color: #111315;">Key Engineering Lesson</span>
+          <h3 style="margin-top: 0.35rem;">Work With the CMS Primitives You Already Have</h3>
+          <p style="margin-top: 0.45rem;">
+            Lean on Entity References, Views Aggregation, render cache tags, <code>hook_entity_presave</code>,
+            and modern relational CSS before bolting on a separate client-side API layer. You'll ship faster
+            public pages with far less operational baggage for the team maintaining it next.
+          </p>
         </div>
       </div>
     </section>

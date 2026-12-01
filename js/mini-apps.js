@@ -4,6 +4,7 @@
  * 2. Family Captions: Multi-User Light-Table & Transactional Edit History (#family-mini-app)
  * 3. BeeNight: Dual-Surface TV Broadcast + Mobile Host + Web Audio (#beenight-mini-app)
  * 4. Timeline: 3-Tier Date Resolver, Timezone Guard & Chronicle (#timeline-mini-app)
+ * 5. MLPP Anatomical Model: Hosted English & Español Teaser Embed (#mlpp-mini-app)
  */
 document.addEventListener('DOMContentLoaded', () => {
   const { escapeHtml } = window.PortfolioUtils;
@@ -1263,6 +1264,78 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderTimeline();
+  }
+
+  /* ========================================================================
+     5. MLPP ANATOMICAL MODEL EMBED: Auto-Resize & Live Theme Sync (#mlpp-mini-app)
+     ======================================================================== */
+  const mlppRoot = document.getElementById('mlpp-mini-app');
+  if (mlppRoot) {
+    const MLPP_ORIGIN = 'https://mlpp-anatomical-model-demo.onrender.com';
+    const mlppIframe = document.getElementById('mlpp-embed-iframe');
+    const mlppReloadBtn = document.getElementById('mlpp-reload-iframe-btn');
+
+    const getCurrentTheme = () => {
+      const theme =
+        (window.ThemeManager && window.ThemeManager.getTheme()) ||
+        document.documentElement.dataset.theme ||
+        'light';
+      return theme === 'dark' ? 'dark' : 'light';
+    };
+
+    const buildEmbedUrl = (theme) =>
+      `${MLPP_ORIGIN}/?embed=1&theme=${encodeURIComponent(theme === 'dark' ? 'dark' : 'light')}`;
+
+    const postThemeToMlpp = (theme) => {
+      if (!mlppIframe || !mlppIframe.contentWindow) return;
+      try {
+        mlppIframe.contentWindow.postMessage(
+          { type: 'JAFC_THEME_CHANGE', theme: theme === 'dark' ? 'dark' : 'light' },
+          MLPP_ORIGIN
+        );
+      } catch (_err) {
+        // Ignore cross-origin errors while the frame initializes.
+      }
+    };
+
+    if (mlppIframe) {
+      const expectedSrc = buildEmbedUrl(getCurrentTheme());
+      if (mlppIframe.getAttribute('src') !== expectedSrc) {
+        mlppIframe.src = expectedSrc;
+      }
+
+      mlppIframe.addEventListener('load', () => {
+        postThemeToMlpp(getCurrentTheme());
+      });
+    }
+
+    if (mlppReloadBtn && mlppIframe) {
+      mlppReloadBtn.addEventListener('click', () => {
+        mlppIframe.src = buildEmbedUrl(getCurrentTheme());
+        notify('Reloading embedded Anatomical Model preview...');
+      });
+    }
+
+    window.addEventListener('jafc:themechange', (event) => {
+      const nextTheme =
+        event.detail && event.detail.theme ? event.detail.theme : getCurrentTheme();
+      postThemeToMlpp(nextTheme);
+    });
+
+    window.addEventListener('message', (event) => {
+      if (event.origin !== MLPP_ORIGIN) return;
+      if (
+        event.data &&
+        event.data.type === 'JAFC_MINI_APP_HEIGHT' &&
+        typeof event.data.height === 'number' &&
+        Number.isFinite(event.data.height) &&
+        event.data.height > 0 &&
+        mlppIframe
+      ) {
+        const nextHeight = Math.max(480, Math.min(5000, Math.ceil(event.data.height)));
+        mlppIframe.style.height = `${nextHeight}px`;
+      }
+    });
   }
 });
 
