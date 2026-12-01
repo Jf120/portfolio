@@ -1,0 +1,918 @@
+/* ==========================================================================
+   JAFC Neo-Brutalist Design System — Tertiary "cutTheCrap!" Theme
+   "Usable Modernized" Berkshire Hathaway Homage (Light-Only, Zero Chrome)
+   Active when <html data-nb-variant="cut-the-crap"> is set.
+   ========================================================================== */
+
+/* Hide disabled-mini-app archival notice in Primary Neo-Brutalist mode */
+.ctc-miniapp-notice {
+  display: none;
+}
+
+/* ==========================================================================
+   1. Token Override & Root Palette (Light-Only 4-Color System)
+   ========================================================================== */
+html[data-nb-variant='cut-the-crap'],
+html[data-nb-variant='cut-the-crap'][data-theme='dark'] {
+  --ctc-font-serif: 'Times New Roman', Times, Georgia, serif;
+  --ctc-font-mono: 'Courier New', Courier, ui-monospace, monospace;
+
+  --ctc-bg-page: #ffffff;
+  --ctc-bg-surface: #ffffff;
+  --ctc-bg-muted: #f2f2f2;
+  --ctc-ink-primary: #000080;
+  --ctc-ink-secondary: #333366;
+  --ctc-link: #800080;
+  --ctc-link-visited-aa: #cc0000;
+  --ctc-alert: #ff0000;
+  --ctc-rule: #808080;
+  --ctc-rule-light: #d4d4d4;
+  --ctc-focus-ring: #ff0000;
+
+  /* Remap Primary portfolio tokens */
+  --font-display: var(--ctc-font-serif);
+  --font-body: var(--ctc-font-serif);
+  --font-mono: var(--ctc-font-serif);
+
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.5rem;
+  --text-hero: 2rem;
+
+  --container-max: 900px;
+  --header-height: auto;
+
+  --border-width: 1px;
+  --border-heavy: 1px;
+  --radius-none: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-hover: none;
+
+  --transition-fast: 0s;
+  --transition-med: 0s;
+
+  --accent-amber: #f2f2f2;
+  --accent-orange: #f2f2f2;
+  --accent-sky: #f2f2f2;
+  --accent-teal: #000080;
+  --accent-navy: #000080;
+  --accent-green: #000080;
+  --accent-red: #ff0000;
+
+  --bg-page: var(--ctc-bg-page);
+  --bg-surface: var(--ctc-bg-surface);
+  --bg-muted: var(--ctc-bg-muted);
+  --bg-elevated: var(--ctc-bg-surface);
+
+  --ink-primary: var(--ctc-ink-primary);
+  --ink-secondary: var(--ctc-ink-secondary);
+  --ink-on-accent: var(--ctc-ink-primary);
+  --ink-on-dark: var(--ctc-ink-primary);
+
+  --border-color: var(--ctc-rule);
+  --shadow-color: transparent;
+  --focus-ring: var(--ctc-focus-ring);
+
+  --code-bg: var(--ctc-bg-page);
+  --code-header: var(--ctc-bg-muted);
+  --code-text: var(--ctc-ink-primary);
+  --code-comment: var(--ctc-ink-secondary);
+  --code-keyword: var(--ctc-ink-primary);
+  --code-string: var(--ctc-link);
+  --code-function: var(--ctc-ink-primary);
+  --code-number: var(--ctc-link);
+
+  background-color: var(--ctc-bg-page);
+  color: var(--ctc-ink-primary);
+  scroll-behavior: auto;
+}
+
+/* ==========================================================================
+   2. Base Typography, Zero Chrome & Focus Rules
+   ========================================================================== */
+html[data-nb-variant='cut-the-crap'] body {
+  background-color: var(--ctc-bg-page);
+  background-image: none;
+  color: var(--ctc-ink-primary);
+  font-family: var(--ctc-font-serif);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+html[data-nb-variant='cut-the-crap'] *,
+html[data-nb-variant='cut-the-crap'] *::before,
+html[data-nb-variant='cut-the-crap'] *::after {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+html[data-nb-variant='cut-the-crap'] :focus-visible {
+  outline: 2px solid var(--ctc-focus-ring) !important;
+  outline-offset: 2px !important;
+}
+
+html[data-nb-variant='cut-the-crap'] h1,
+html[data-nb-variant='cut-the-crap'] h2,
+html[data-nb-variant='cut-the-crap'] h3,
+html[data-nb-variant='cut-the-crap'] h4 {
+  font-family: var(--ctc-font-serif);
+  color: var(--ctc-ink-primary);
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+
+html[data-nb-variant='cut-the-crap'] h1 {
+  font-size: 2rem;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+}
+
+html[data-nb-variant='cut-the-crap'] h2 {
+  font-size: 1.5rem;
+}
+
+html[data-nb-variant='cut-the-crap'] h3 {
+  font-size: 1.25rem;
+}
+
+html[data-nb-variant='cut-the-crap'] h4 {
+  font-size: 1.0625rem;
+}
+
+html[data-nb-variant='cut-the-crap'] p,
+html[data-nb-variant='cut-the-crap'] li,
+html[data-nb-variant='cut-the-crap'] dd {
+  color: var(--ctc-ink-primary);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+html[data-nb-variant='cut-the-crap'] code,
+html[data-nb-variant='cut-the-crap'] pre,
+html[data-nb-variant='cut-the-crap'] kbd {
+  font-family: var(--ctc-font-mono);
+  color: var(--ctc-ink-primary);
+  background-color: var(--ctc-bg-muted);
+  padding: 0 0.2em;
+}
+
+html[data-nb-variant='cut-the-crap'] .skip-link {
+  background: var(--ctc-bg-muted);
+  color: var(--ctc-ink-primary);
+  border: 2px outset var(--ctc-rule);
+  font-family: var(--ctc-font-serif);
+}
+
+/* ==========================================================================
+   3. Hyperlinks vs. Utilitarian Outset/Inset Controls
+   ========================================================================== */
+html[data-nb-variant='cut-the-crap'] a {
+  color: var(--ctc-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+html[data-nb-variant='cut-the-crap'] a:visited {
+  color: var(--ctc-link-visited-aa);
+}
+
+html[data-nb-variant='cut-the-crap'] a.btn,
+html[data-nb-variant='cut-the-crap'] .nav-link,
+html[data-nb-variant='cut-the-crap'] .footer-links a,
+html[data-nb-variant='cut-the-crap'] .breadcrumb-link,
+html[data-nb-variant='cut-the-crap'] .download-btn {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  min-height: 36px;
+  padding: 0.2rem 0;
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--ctc-link);
+  font-family: var(--ctc-font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transform: none !important;
+}
+
+html[data-nb-variant='cut-the-crap'] a.btn:visited,
+html[data-nb-variant='cut-the-crap'] .nav-link:visited,
+html[data-nb-variant='cut-the-crap'] .footer-links a:visited,
+html[data-nb-variant='cut-the-crap'] .breadcrumb-link:visited,
+html[data-nb-variant='cut-the-crap'] .download-btn:visited {
+  color: var(--ctc-link-visited-aa);
+}
+
+html[data-nb-variant='cut-the-crap'] button.btn,
+html[data-nb-variant='cut-the-crap'] .ctc-toggle,
+html[data-nb-variant='cut-the-crap'] .filter-btn,
+html[data-nb-variant='cut-the-crap'] .jargon-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  font-family: var(--ctc-font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--ctc-ink-primary);
+  background-color: var(--ctc-bg-muted);
+  border: 2px outset var(--ctc-rule);
+  cursor: pointer;
+  transform: none !important;
+}
+
+html[data-nb-variant='cut-the-crap'] button.btn:hover:not(:disabled),
+html[data-nb-variant='cut-the-crap'] .ctc-toggle:hover:not(:disabled),
+html[data-nb-variant='cut-the-crap'] .filter-btn:hover:not(:disabled),
+html[data-nb-variant='cut-the-crap'] .jargon-toggle-btn:hover:not(:disabled) {
+  background-color: #e6e6e6;
+  color: var(--ctc-ink-primary);
+}
+
+html[data-nb-variant='cut-the-crap'] button.btn:active:not(:disabled),
+html[data-nb-variant='cut-the-crap'] .ctc-toggle:active:not(:disabled),
+html[data-nb-variant='cut-the-crap'] .ctc-toggle[aria-pressed='true'],
+html[data-nb-variant='cut-the-crap'] .filter-btn:active:not(:disabled),
+html[data-nb-variant='cut-the-crap'] .filter-btn.is-active,
+html[data-nb-variant='cut-the-crap'] .jargon-toggle-btn:active:not(:disabled),
+html[data-nb-variant='cut-the-crap'] .jargon-toggle-btn.is-active {
+  border-style: inset !important;
+  background-color: #e6e6e6 !important;
+  color: var(--ctc-ink-primary) !important;
+}
+
+html[data-nb-variant='cut-the-crap'] .jargon-toggle-group {
+  border: 0;
+  background: transparent;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+html[data-nb-variant='cut-the-crap'] .jargon-toggle-btn + .jargon-toggle-btn {
+  border-left: 2px outset var(--ctc-rule);
+}
+
+html[data-nb-variant='cut-the-crap'] .hero-cta-group,
+html[data-nb-variant='cut-the-crap'] .cta-actions,
+html[data-nb-variant='cut-the-crap'] .project-card-actions {
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+}
+
+/* ==========================================================================
+   4. Centered Berkshire Masthead (<app-navbar>)
+   ========================================================================== */
+html[data-nb-variant='cut-the-crap'] .site-header {
+  position: static;
+  background-color: var(--ctc-bg-page);
+  border: 0;
+}
+
+html[data-nb-variant='cut-the-crap'] .site-header::after {
+  content: '';
+  display: block;
+  width: min(var(--container-max), calc(100% - 2rem));
+  height: 0;
+  margin: 0 auto;
+  border-top: 1px solid var(--ctc-rule);
+  border-bottom: 1px solid var(--ctc-rule-light);
+}
+
+@media (min-width: 768px) {
+  html[data-nb-variant='cut-the-crap'] .site-header::after {
+    width: min(var(--container-max), calc(100% - 3rem));
+  }
+}
+
+html[data-nb-variant='cut-the-crap'] .navbar {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  min-height: 0;
+  padding-block: 1rem 0.85rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .brand-mark,
+html[data-nb-variant='cut-the-crap'] #theme-toggle,
+html[data-nb-variant='cut-the-crap'] .menu-toggle-btn,
+html[data-nb-variant='cut-the-crap'] .mobile-drawer {
+  display: none !important;
+}
+
+html[data-nb-variant='cut-the-crap'] .brand-link,
+html[data-nb-variant='cut-the-crap'] .brand-link:visited {
+  text-decoration: none;
+  color: var(--ctc-ink-primary);
+  font-family: var(--ctc-font-serif);
+}
+
+html[data-nb-variant='cut-the-crap'] .brand-text {
+  font-family: var(--ctc-font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  color: var(--ctc-ink-primary);
+}
+
+html[data-nb-variant='cut-the-crap'] .nav-links {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .nav-link[aria-current='page'],
+html[data-nb-variant='cut-the-crap'] .nav-link.is-active {
+  color: var(--ctc-ink-primary) !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+html[data-nb-variant='cut-the-crap'] .nav-actions {
+  justify-content: center;
+}
+
+/* ==========================================================================
+   5. Document Flow, Inset <hr> Section Rules & 2-Column Directories
+   ========================================================================== */
+html[data-nb-variant='cut-the-crap'] .hero-section,
+html[data-nb-variant='cut-the-crap'] .page-hero,
+html[data-nb-variant='cut-the-crap'] .section {
+  padding-block: 1.25rem 0;
+  background-color: var(--ctc-bg-page);
+  border: 0;
+}
+
+html[data-nb-variant='cut-the-crap'] .hero-section > .container::after,
+html[data-nb-variant='cut-the-crap'] .page-hero > .container::after,
+html[data-nb-variant='cut-the-crap'] .section > .container::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 0;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--ctc-rule);
+  border-bottom: 1px solid var(--ctc-rule-light);
+}
+
+html[data-nb-variant='cut-the-crap'] .section-header {
+  border-bottom: 0;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0;
+}
+
+html[data-nb-variant='cut-the-crap'] .hero-grid,
+html[data-nb-variant='cut-the-crap'] .page-hero-grid,
+html[data-nb-variant='cut-the-crap'] .manifesto-grid,
+html[data-nb-variant='cut-the-crap'] .contact-grid {
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .hero-title {
+  font-size: 2rem;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+
+html[data-nb-variant='cut-the-crap'] .hero-title-mark {
+  margin-left: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ctc-ink-primary);
+  border: 0;
+}
+
+html[data-nb-variant='cut-the-crap'] .hero-subtitle {
+  font-family: var(--ctc-font-serif);
+  font-size: 1.25rem;
+  color: var(--ctc-ink-primary);
+}
+
+html[data-nb-variant='cut-the-crap'] .hero-lead,
+html[data-nb-variant='cut-the-crap'] .page-hero-lead {
+  max-width: none;
+  font-size: 1rem;
+  color: var(--ctc-ink-primary);
+}
+
+html[data-nb-variant='cut-the-crap'] .featured-grid,
+html[data-nb-variant='cut-the-crap'] .pillars-strip,
+html[data-nb-variant='cut-the-crap'] .projects-grid,
+html[data-nb-variant='cut-the-crap'] .case-grid-2,
+html[data-nb-variant='cut-the-crap'] .case-grid-3,
+html[data-nb-variant='cut-the-crap'] .skills-grid,
+html[data-nb-variant='cut-the-crap'] .edu-grid,
+html[data-nb-variant='cut-the-crap'] .kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+}
+
+@media (max-width: 639px) {
+  html[data-nb-variant='cut-the-crap'] .featured-grid,
+  html[data-nb-variant='cut-the-crap'] .pillars-strip,
+  html[data-nb-variant='cut-the-crap'] .projects-grid,
+  html[data-nb-variant='cut-the-crap'] .case-grid-2,
+  html[data-nb-variant='cut-the-crap'] .case-grid-3,
+  html[data-nb-variant='cut-the-crap'] .skills-grid,
+  html[data-nb-variant='cut-the-crap'] .edu-grid,
+  html[data-nb-variant='cut-the-crap'] .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+html[data-nb-variant='cut-the-crap'] .edu-card--degree {
+  grid-column: 1 / -1;
+}
+
+html[data-nb-variant='cut-the-crap'] .timeline-item {
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .timeline-bullets {
+  padding-left: 1.25rem;
+  color: var(--ctc-ink-primary);
+}
+
+/* ==========================================================================
+   6. Flatten Cards, Badges, Schematics & Home Discipline Deck
+   ========================================================================== */
+html[data-nb-variant='cut-the-crap'] .nb-card,
+html[data-nb-variant='cut-the-crap'] .nb-card--amber,
+html[data-nb-variant='cut-the-crap'] .nb-card--muted,
+html[data-nb-variant='cut-the-crap'] .cta-banner,
+html[data-nb-variant='cut-the-crap'] .arch-diagram-frame,
+html[data-nb-variant='cut-the-crap'] .arch-node,
+html[data-nb-variant='cut-the-crap'] .gallery-section,
+html[data-nb-variant='cut-the-crap'] .jargon-toggle-bar,
+html[data-nb-variant='cut-the-crap'] .jargon-cta-strip {
+  background-color: var(--ctc-bg-page) !important;
+  color: var(--ctc-ink-primary) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ctc-rule) !important;
+  padding: 0.75rem 0 0 !important;
+  transform: none !important;
+}
+
+html[data-nb-variant='cut-the-crap'] .cta-banner {
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .nb-card--amber a {
+  color: var(--ctc-link) !important;
+}
+
+html[data-nb-variant='cut-the-crap'] .nb-card--amber a:visited {
+  color: var(--ctc-link-visited-aa) !important;
+}
+
+html[data-nb-variant='cut-the-crap'] .kpi-value {
+  font-family: var(--ctc-font-serif);
+  font-size: 1.5rem;
+  color: var(--ctc-ink-primary);
+}
+
+html[data-nb-variant='cut-the-crap'] .eyebrow,
+html[data-nb-variant='cut-the-crap'] .pillar-index,
+html[data-nb-variant='cut-the-crap'] .demo-badge,
+html[data-nb-variant='cut-the-crap'] .project-index-chip,
+html[data-nb-variant='cut-the-crap'] .hero-kicker,
+html[data-nb-variant='cut-the-crap'] .hero-tagline {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: var(--ctc-font-serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ctc-ink-secondary) !important;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+html[data-nb-variant='cut-the-crap'] .nb-tag {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: var(--ctc-font-serif);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ctc-ink-secondary);
+  letter-spacing: normal;
+}
+
+html[data-nb-variant='cut-the-crap'] span.nb-tag {
+  font-weight: 700;
+}
+
+html[data-nb-variant='cut-the-crap'] .tag-list {
+  gap: 0.15rem 0.45rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .tag-list .nb-tag:not(:last-child)::after {
+  content: ' ·';
+}
+
+html[data-nb-variant='cut-the-crap'] .project-schematic {
+  height: auto;
+  background: transparent;
+  border: 0;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0 0 0.25rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .project-schematic svg {
+  display: none !important;
+}
+
+html[data-nb-variant='cut-the-crap'] .project-index-chip,
+html[data-nb-variant='cut-the-crap'] .project-status-chip {
+  position: static;
+}
+
+html[data-nb-variant='cut-the-crap'] .project-card-body {
+  padding: 0.25rem 0 0;
+}
+
+html[data-nb-variant='cut-the-crap'] .project-card-actions {
+  border-top: 0;
+  padding-top: 0.35rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .project-impact-box,
+html[data-nb-variant='cut-the-crap'] .hero-soul-line,
+html[data-nb-variant='cut-the-crap'] .manifesto-quote {
+  background-color: var(--ctc-bg-page) !important;
+  color: var(--ctc-ink-primary) !important;
+  border: 0 !important;
+  border-left: 2px solid var(--ctc-rule) !important;
+  padding: 0.2rem 0 0.2rem 0.75rem !important;
+  font-family: var(--ctc-font-serif);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+/* Home 4-card discipline stack flattened into 2-column document list */
+html[data-nb-variant='cut-the-crap'] .cards {
+  position: static !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+}
+
+@media (max-width: 639px) {
+  html[data-nb-variant='cut-the-crap'] .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+html[data-nb-variant='cut-the-crap'] .cards .card {
+  position: static !important;
+  width: 100% !important;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  cursor: default !important;
+  user-select: text !important;
+  background-color: var(--ctc-bg-page) !important;
+  color: var(--ctc-ink-primary) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--ctc-rule) !important;
+  padding-top: 0.5rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .card-header-bar {
+  background: transparent;
+  color: var(--ctc-ink-secondary);
+  border: 0;
+  padding: 0 0 0.25rem;
+  font-family: var(--ctc-font-serif);
+  font-size: 0.875rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .card-role-badge {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--ctc-ink-secondary);
+  font-size: 0.875rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .card-body {
+  padding: 0;
+}
+
+html[data-nb-variant='cut-the-crap'] .card-body p {
+  color: var(--ctc-ink-primary);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+html[data-nb-variant='cut-the-crap'] .card-metric-line {
+  color: var(--ctc-ink-secondary);
+  font-family: var(--ctc-font-serif);
+  font-size: 0.875rem;
+  border-top: 0;
+  padding-top: 0.15rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .deck-controls {
+  display: none !important;
+}
+
+/* ==========================================================================
+   7. Tables, Facts, Architecture Flows, Code Windows, Photos, Modals & Footer
+   ========================================================================== */
+html[data-nb-variant='cut-the-crap'] .case-table-wrap {
+  border: 0;
+  background-color: var(--ctc-bg-page);
+  overflow-x: auto;
+}
+
+html[data-nb-variant='cut-the-crap'] .case-table th,
+html[data-nb-variant='cut-the-crap'] .case-table td {
+  border: 1px solid var(--ctc-rule);
+  padding: 0.5rem 0.65rem;
+  font-family: var(--ctc-font-serif);
+  font-size: 1rem;
+  color: var(--ctc-ink-primary);
+}
+
+html[data-nb-variant='cut-the-crap'] .case-table th {
+  background-color: var(--ctc-bg-muted);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+html[data-nb-variant='cut-the-crap'] .facts-row {
+  border-bottom: 1px dotted var(--ctc-rule);
+  padding-bottom: 0.25rem;
+  font-size: 1rem;
+  flex-wrap: wrap;
+}
+
+html[data-nb-variant='cut-the-crap'] .facts-row dt {
+  font-family: var(--ctc-font-serif);
+  color: var(--ctc-ink-secondary);
+}
+
+html[data-nb-variant='cut-the-crap'] .facts-row dd {
+  color: var(--ctc-ink-primary);
+  text-align: left;
+}
+
+html[data-nb-variant='cut-the-crap'] .scale-step-num {
+  height: auto;
+  background: transparent;
+  border: 0;
+  justify-content: flex-start;
+  font-family: var(--ctc-font-serif);
+  color: var(--ctc-ink-primary);
+}
+
+html[data-nb-variant='cut-the-crap'] .export-list li {
+  background-color: var(--ctc-bg-page);
+  border: 0;
+  border-top: 1px solid var(--ctc-rule);
+  padding: 0.5rem 0 0;
+}
+
+html[data-nb-variant='cut-the-crap'] .arch-flow {
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .arch-arrow {
+  transform: none;
+  justify-content: flex-start;
+  color: var(--ctc-ink-secondary);
+  font-family: var(--ctc-font-serif);
+  font-size: 0.875rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .code-window {
+  background-color: var(--ctc-bg-page);
+  color: var(--ctc-ink-primary);
+  border: 1px solid var(--ctc-rule);
+}
+
+html[data-nb-variant='cut-the-crap'] .window-dots {
+  display: none;
+}
+
+html[data-nb-variant='cut-the-crap'] .code-window-bar {
+  background-color: var(--ctc-bg-muted);
+  color: var(--ctc-ink-primary);
+  border-bottom: 1px solid var(--ctc-rule);
+  font-family: var(--ctc-font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+html[data-nb-variant='cut-the-crap'] .code-block {
+  background-color: var(--ctc-bg-page);
+  color: var(--ctc-ink-primary);
+  font-family: var(--ctc-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  padding: 0.85rem 1rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .code-block .keyword,
+html[data-nb-variant='cut-the-crap'] .code-block .function {
+  color: var(--ctc-ink-primary);
+  font-weight: 700;
+}
+
+html[data-nb-variant='cut-the-crap'] .code-block .string,
+html[data-nb-variant='cut-the-crap'] .code-block .number {
+  color: var(--ctc-link);
+}
+
+html[data-nb-variant='cut-the-crap'] .code-block .comment {
+  color: var(--ctc-ink-secondary);
+  font-style: italic;
+}
+
+/* Photos & Gallery Grid */
+html[data-nb-variant='cut-the-crap'] .collection-preview-thumb,
+html[data-nb-variant='cut-the-crap'] .gallery-thumb-btn {
+  border: 1px solid var(--ctc-rule);
+  background-color: var(--ctc-bg-muted);
+}
+
+html[data-nb-variant='cut-the-crap'] .collection-preview-card:hover .collection-preview-thumb img,
+html[data-nb-variant='cut-the-crap'] .gallery-item:hover .gallery-thumb-btn img {
+  transform: none;
+}
+
+html[data-nb-variant='cut-the-crap'] .scroll-buttons {
+  display: none;
+}
+
+html[data-nb-variant='cut-the-crap'] .gallery-header {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+html[data-nb-variant='cut-the-crap'] .gallery-scroller {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  overflow: visible;
+  padding-bottom: 0;
+}
+
+html[data-nb-variant='cut-the-crap'] .gallery-item {
+  flex: initial;
+  border: 1px solid var(--ctc-rule);
+  background-color: var(--ctc-bg-page);
+  padding: 0.4rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .gallery-item:hover {
+  transform: none;
+}
+
+html[data-nb-variant='cut-the-crap'] .gallery-item-title {
+  font-family: var(--ctc-font-serif);
+  font-size: 1rem;
+  color: var(--ctc-ink-primary);
+}
+
+html[data-nb-variant='cut-the-crap'] .gallery-zoom-hint {
+  background-color: var(--ctc-bg-muted);
+  color: var(--ctc-ink-primary);
+  border: 1px solid var(--ctc-rule);
+  font-family: var(--ctc-font-serif);
+  font-size: 0.875rem;
+}
+
+/* Modals, Lightbox & Toast */
+html[data-nb-variant='cut-the-crap'] .nb-modal-backdrop {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+html[data-nb-variant='cut-the-crap'] .nb-modal {
+  background-color: var(--ctc-bg-page);
+  color: var(--ctc-ink-primary);
+  border: 2px outset var(--ctc-rule);
+}
+
+html[data-nb-variant='cut-the-crap'] .nb-modal-header {
+  background-color: var(--ctc-bg-muted);
+  border-bottom: 1px solid var(--ctc-rule);
+}
+
+html[data-nb-variant='cut-the-crap'] .lightbox-image-frame {
+  background-color: var(--ctc-bg-muted);
+  border: 1px solid var(--ctc-rule);
+}
+
+html[data-nb-variant='cut-the-crap'] .nb-toast {
+  background-color: var(--ctc-bg-muted);
+  color: var(--ctc-ink-primary);
+  border: 2px outset var(--ctc-rule);
+  font-family: var(--ctc-font-serif);
+}
+
+/* Footer */
+html[data-nb-variant='cut-the-crap'] .site-footer {
+  margin-top: 1rem;
+  background-color: var(--ctc-bg-page);
+  border-top: 0;
+  padding-block: 1rem 1.5rem;
+  color: var(--ctc-ink-secondary);
+  font-size: 0.875rem;
+}
+
+html[data-nb-variant='cut-the-crap'] .footer-heading {
+  font-family: var(--ctc-font-serif);
+  font-size: 0.875rem;
+  color: var(--ctc-ink-primary);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+html[data-nb-variant='cut-the-crap'] .footer-brand p {
+  font-size: 0.875rem;
+  color: var(--ctc-ink-secondary);
+}
+
+html[data-nb-variant='cut-the-crap'] .footer-bottom {
+  border-top: 1px solid var(--ctc-rule);
+  font-family: var(--ctc-font-serif);
+  font-size: 0.875rem;
+  color: var(--ctc-ink-secondary);
+}
+
+/* ==========================================================================
+   8. Disabled Case-Study Mini-Apps
+   ========================================================================== */
+html[data-nb-variant='cut-the-crap'] .sandbox-shell {
+  display: none !important;
+}
+
+html[data-nb-variant='cut-the-crap'] #jmf-mini-app > .container > p,
+html[data-nb-variant='cut-the-crap'] #mlpp-mini-app > .container > p,
+html[data-nb-variant='cut-the-crap'] #family-mini-app > .container > p,
+html[data-nb-variant='cut-the-crap'] #timeline-mini-app > .container > p {
+  display: none;
+}
+
+html[data-nb-variant='cut-the-crap'] .ctc-miniapp-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--ctc-rule);
+  color: var(--ctc-ink-primary);
+}
+
+html[data-nb-variant='cut-the-crap'] .ctc-miniapp-notice-copy {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ctc-ink-primary);
+}
+
+html[data-nb-variant='cut-the-crap'] .ctc-miniapp-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}

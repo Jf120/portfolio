@@ -58,6 +58,17 @@
   display: inline-block;
 }
 
+@media (max-width: 560px) {
+  .navbar {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+  }
+
+  .nav-actions {
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 374px) {
   .brand-text {
     font-size: 0.85rem;
@@ -209,6 +220,40 @@
   flex-shrink: 0;
 }
 
+/* --- Tertiary "cutTheCrap!" Variant Toggle Button --- */
+.ctc-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.72rem;
+  background-color: var(--bg-elevated);
+  color: var(--ink-primary);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: none;
+  letter-spacing: 0;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ctc-toggle:hover {
+  background-color: #ffffff;
+  color: #000080;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--shadow-color);
+}
+
+.ctc-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
 .menu-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -336,6 +381,7 @@
 .nb-card--amber h4,
 .nb-card--amber .eyebrow,
 .nb-card--amber .kpi-value,
+.nb-card--amber a,
 .nb-card--amber code {
   color: var(--ink-on-accent);
 }
@@ -608,6 +654,13 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--ink-secondary);
+}
+
+.footer-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 /* --- Case Study Jargon Toggle (Jargon: OFF / Jargon: ON) --- */

@@ -7,15 +7,16 @@
   <meta name="keywords" content="MLPP, Mayan Language Preservation Project, mayanlanguages.wiki, Drupal 10, Solo Theme, Views, Views Bulk Operations, Entity Reference, Asset Injector, hook_entity_presave, PHP, Twig, SVG, CSS :has(), Jorge Flores">
   <title>MLPP Case Study | mayanlanguages.wiki | jafc.portfolio() - Jorge Flores</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
+  <script src="./js/theme.js"></script>
+  <script src="./js/jargon-toggle.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-  <script src="./js/theme.js"></script>
-  <script src="./js/jargon-toggle.js"></script>
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
   <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/cut-the-crap.css">
   <script defer src="./js/utils.js"></script>
   <script defer src="./js/components.js"></script>
   <script defer src="./js/mini-apps.js"></script>
@@ -247,7 +248,7 @@
         </div>
 
         <div class="nb-card nb-card--amber" style="margin-top: var(--space-5);">
-          <span class="eyebrow" style="color: #111315;">Main Takeaway</span>
+          <span class="eyebrow">Main Takeaway</span>
           <h3 style="margin-top: 0.35rem;">Simple Fixes Built Into Existing Tools Last Longest</h3>
           <p style="margin-top: 0.45rem;">
             You don't always need a giant site rewrite to make things fast and trustworthy. Sometimes the
@@ -278,7 +279,7 @@
       <div class="container">
         <div class="kpi-grid">
           <article class="nb-card nb-card--amber kpi-card">
-            <span class="eyebrow" style="color: #111315;">Corpus Scale</span>
+            <span class="eyebrow">Corpus Scale</span>
             <span class="kpi-value">11,725</span>
             <p>Active translation records across 13 languages, benchmarked against a 2,353-word English baseline.</p>
           </article>
@@ -361,7 +362,7 @@
                 id="mlpp-embed-iframe"
                 class="sandbox-iframe"
                 style="min-height: 480px;"
-                src="https://mlpp-anatomical-model-demo.onrender.com/?embed=1&amp;theme=light"
+                data-ctc-src="https://mlpp-anatomical-model-demo.onrender.com/?embed=1&amp;theme=light"
                 title="Mayan Language Anatomical Model — English and Spanish Interactive Preview"
                 allow="autoplay"
               ></iframe>
@@ -370,8 +371,12 @@
               (function () {
                 var frame = document.getElementById('mlpp-embed-iframe');
                 var theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-                if (frame && theme !== 'light') {
-                  frame.src = 'https://mlpp-anatomical-model-demo.onrender.com/?embed=1&theme=' + theme;
+                var url = 'https://mlpp-anatomical-model-demo.onrender.com/?embed=1&theme=' + theme;
+                if (frame) {
+                  frame.setAttribute('data-ctc-src', url);
+                  if (document.documentElement.dataset.nbVariant !== 'cut-the-crap') {
+                    frame.src = url;
+                  }
                 }
               })();
             </script>
@@ -414,7 +419,7 @@
             <div class="arch-arrow" aria-hidden="true">→</div>
 
             <div class="arch-node arch-node--accent">
-              <span class="eyebrow" style="color: #111315;">Layer 2 // Server Views</span>
+              <span class="eyebrow">Layer 2 // Server Views</span>
               <h3>Drupal Views Engine</h3>
               <p>
                 <code>anatomical_model</code> (<code>page_1</code> + Views Attachment), <code>word_statistics</code>
@@ -438,7 +443,7 @@
             <div class="arch-arrow" aria-hidden="true">→</div>
 
             <div class="arch-node arch-node--sky">
-              <span class="eyebrow" style="color: #111315;">Layer 4 // Browser</span>
+              <span class="eyebrow">Layer 4 // Browser</span>
               <h3>Client Hydration</h3>
               <p>
                 <code>Anatomical/new_model.js</code> parses hidden <code>.views-row</code> DOM into an O(1)
@@ -1007,7 +1012,7 @@
         </div>
 
         <div class="nb-card nb-card--amber" style="margin-top: var(--space-5);">
-          <span class="eyebrow" style="color: #111315;">Key Engineering Lesson</span>
+          <span class="eyebrow">Key Engineering Lesson</span>
           <h3 style="margin-top: 0.35rem;">Work With the CMS Primitives You Already Have</h3>
           <p style="margin-top: 0.45rem;">
             Lean on Entity References, Views Aggregation, render cache tags, <code>hook_entity_presave</code>,
@@ -1022,7 +1027,7 @@
       <div class="container">
         <div class="cta-banner">
           <div>
-            <span class="eyebrow" style="color: #111315;">Explore Live Platform &amp; More Work</span>
+            <span class="eyebrow">Explore Live Platform &amp; More Work</span>
             <h2>Visit mayanlanguages.wiki or check out my other engineering builds</h2>
             <p style="margin-top: 0.75rem;">
               Explore the live Mayan Language Preservation Project dictionary at <strong>mayanlanguages.wiki</strong>,

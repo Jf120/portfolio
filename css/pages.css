@@ -332,7 +332,8 @@
 }
 
 .cta-banner h2,
-.cta-banner p {
+.cta-banner p,
+.cta-banner .eyebrow {
   color: var(--ink-on-accent);
 }
 
@@ -1016,7 +1017,8 @@
 }
 
 .arch-node--accent p,
-.arch-node--accent h3 {
+.arch-node--accent h3,
+.arch-node--accent .eyebrow {
   color: var(--ink-on-accent);
 }
 
@@ -1026,7 +1028,8 @@
 }
 
 .arch-node--sky p,
-.arch-node--sky h3 {
+.arch-node--sky h3,
+.arch-node--sky .eyebrow {
   color: var(--ink-on-accent);
 }
 
@@ -1767,7 +1770,8 @@
 }
 
 .bee-spotlight h4,
-.bee-spotlight p {
+.bee-spotlight p,
+.bee-spotlight .eyebrow {
   color: #111315;
 }
 

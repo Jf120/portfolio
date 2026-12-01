@@ -125,6 +125,17 @@
             <div class="nav-actions">
               <button
                 type="button"
+                id="ctc-toggle"
+                class="ctc-toggle"
+                data-ctc-toggle
+                aria-pressed="false"
+                aria-label="Enable cutTheCrap! raw HTML design"
+              >
+                <span data-ctc-label>cutTheCrap!</span>
+              </button>
+
+              <button
+                type="button"
                 id="theme-toggle"
                 class="theme-toggle"
                 aria-pressed="false"
@@ -176,6 +187,14 @@
           });
         });
       });
+
+      const ctcBtn = this.querySelector('#ctc-toggle');
+      if (window.ThemeManager && ctcBtn) {
+        window.ThemeManager.syncVariantButton(ctcBtn);
+        ctcBtn.addEventListener('click', () => {
+          window.ThemeManager.toggleVariant();
+        });
+      }
 
       const themeBtn = this.querySelector('#theme-toggle');
       if (window.ThemeManager && themeBtn) {
@@ -270,11 +289,30 @@
 
             <div class="footer-bottom">
               <span>© ${displayYear} Jorge Flores (jafc120). Plain HTML, CSS, and JS on GitHub Pages.</span>
-              <a href="#top" class="btn btn-sm btn-surface">↑ Back to top</a>
+              <div class="footer-bottom-actions">
+                <button
+                  type="button"
+                  id="footer-ctc-toggle"
+                  class="btn btn-sm btn-surface ctc-toggle"
+                  data-ctc-toggle
+                  aria-pressed="false"
+                >
+                  <span data-ctc-label>cutTheCrap!</span>
+                </button>
+                <a href="#top" class="btn btn-sm btn-surface">↑ Back to top</a>
+              </div>
             </div>
           </div>
         </footer>
       `;
+
+      const footerCtcBtn = this.querySelector('#footer-ctc-toggle');
+      if (window.ThemeManager && footerCtcBtn) {
+        window.ThemeManager.syncVariantButton(footerCtcBtn);
+        footerCtcBtn.addEventListener('click', () => {
+          window.ThemeManager.toggleVariant();
+        });
+      }
     }
   }
 
@@ -396,6 +434,13 @@
       button.addEventListener('click', () => {
         window.print();
       });
+    });
+
+    document.addEventListener('click', (event) => {
+      const disableCtcBtn = event.target.closest('[data-disable-ctc]');
+      if (disableCtcBtn && window.ThemeManager) {
+        window.ThemeManager.setVariant('default', true);
+      }
     });
   });
 })();

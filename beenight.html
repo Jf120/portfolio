@@ -7,15 +7,16 @@
   <meta name="keywords" content="BeeNight, Spelling Bee, TypeScript, React 18, Socket.IO, BroadcastChannel, Web Audio API, Local-First SaaS, Jorge Flores">
   <title>BeeNight Spelling Bee Case Study | jafc.portfolio() — Jorge Flores</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
+  <script src="./js/theme.js"></script>
+  <script src="./js/jargon-toggle.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-  <script src="./js/theme.js"></script>
-  <script src="./js/jargon-toggle.js"></script>
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
   <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/cut-the-crap.css">
   <script defer src="./js/utils.js"></script>
   <script defer src="./js/components.js"></script>
 </head>
@@ -215,7 +216,7 @@
       <div class="container">
         <div class="kpi-grid">
           <article class="nb-card nb-card--amber kpi-card">
-            <span class="eyebrow" style="color: #111315;">Tab-to-TV Sync</span>
+            <span class="eyebrow">Tab-to-TV Sync</span>
             <span class="kpi-value">&lt; 5ms</span>
             <p>Same-browser <code>BroadcastChannel</code> (<code>beenight_sync_v1</code>) stays instant even if party Wi-Fi drops.</p>
           </article>
@@ -398,7 +399,7 @@
             <div class="arch-arrow" aria-hidden="true">↔</div>
 
             <div class="arch-node arch-node--accent">
-              <span class="eyebrow" style="color: #111315;">Isomorphic Domain Core</span>
+              <span class="eyebrow">Isomorphic Domain Core</span>
               <h3>Pure TS Engine (gameEngine.ts)</h3>
               <p>
                 Scoring math, streak multipliers, sudden-death finals, 25-step undo snapshots, CSV
@@ -420,7 +421,7 @@
             <div class="arch-arrow" aria-hidden="true">↔</div>
 
             <div class="arch-node arch-node--sky">
-              <span class="eyebrow" style="color: #111315;">Mobile Devices (LAN / Web)</span>
+              <span class="eyebrow">Mobile Devices (LAN / Web)</span>
               <h3>Host Remote (/host?room=BEE-XXXX)</h3>
               <p>
                 Capability-token QR pairing (<code>&amp;auth=&lt;sha256&gt;</code>) pairs the emcee's
@@ -661,7 +662,7 @@ notes.<span class="function">forEach</span>((freq, idx) =&gt; {
       <div class="container">
         <div class="cta-banner">
           <div>
-            <span class="eyebrow" style="color: #111315;">Public Live Application</span>
+            <span class="eyebrow">Public Live Application</span>
             <h2>Start a live spelling bee room in under two minutes</h2>
             <p style="margin-top: 0.75rem;">
               BeeNight is live on Render. Add a few contestants, scan the QR code with your phone, and try

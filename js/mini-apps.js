@@ -15,11 +15,76 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const isCtcActive = () => document.documentElement.dataset.nbVariant === 'cut-the-crap';
+
+  const EXTERNAL_DEMO_LINKS = {
+    'jmf-mini-app': {
+      href: 'https://jmfsurvey-demo.onrender.com/',
+      label: 'Open Standalone Demo ↗',
+    },
+    'mlpp-mini-app': {
+      href: 'https://mayanlanguages.wiki/anatomical-model',
+      label: 'Open Full 9-Language Model ↗',
+    },
+    'beenight-mini-app': {
+      href: 'https://spelling-bee-3n84.onrender.com/',
+      label: 'Launch Live BeeNight App ↗',
+    },
+  };
+
+  function ensureDisabledNotices() {
+    Object.keys(EXTERNAL_DEMO_LINKS).concat(['family-mini-app', 'timeline-mini-app']).forEach((id) => {
+      const section = document.getElementById(id);
+      if (!section || section.querySelector('.ctc-miniapp-notice')) return;
+      const shell = section.querySelector('.sandbox-shell');
+      if (!shell || !shell.parentNode) return;
+
+      const ext = EXTERNAL_DEMO_LINKS[id];
+      const extLink = ext
+        ? `<a href="${escapeHtml(ext.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ext.label)}</a>`
+        : '';
+
+      const notice = document.createElement('div');
+      notice.className = 'ctc-miniapp-notice';
+      notice.setAttribute('role', 'note');
+      notice.innerHTML = `
+        <p class="ctc-miniapp-notice-copy">
+          Interactive browser mini-app is disabled in <strong>cutTheCrap!</strong> mode.
+        </p>
+        <div class="ctc-miniapp-notice-actions">
+          ${extLink}
+          <button type="button" class="btn btn-sm" data-disable-ctc>
+            Turn off cutTheCrap! to run mini-app
+          </button>
+        </div>
+      `;
+      shell.parentNode.insertBefore(notice, shell);
+    });
+  }
+
+  let suspendBeeAudio = null;
+
+  function suspendMiniApps() {
+    document.querySelectorAll('.sandbox-iframe').forEach((frame) => {
+      const currentSrc = frame.getAttribute('src');
+      if (currentSrc) {
+        frame.dataset.ctcSrc = currentSrc;
+        frame.removeAttribute('src');
+      }
+    });
+    if (typeof suspendBeeAudio === 'function') {
+      suspendBeeAudio();
+    }
+  }
+
   /* ========================================================================
      1. JMF SURVEY MINI-APP: Peer Selector + Live N×N Matrix Sandbox
      ======================================================================== */
   const jmfRoot = document.getElementById('jmf-mini-app');
-  if (jmfRoot) {
+  let jmfInitialized = false;
+  function initJmf() {
+    if (!jmfRoot || jmfInitialized) return;
+    jmfInitialized = true;
     const ROSTER = [
       { id: 0, code: 'ML', name: 'Maria Lopez', dept: 'Logistics', branch: 'North Hub' },
       { id: 1, code: 'CM', name: 'Carlos Mendez', dept: 'Field Ops', branch: 'Central' },
@@ -266,6 +331,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (embedIframe) {
+      if (!embedIframe.getAttribute('src') && embedIframe.dataset.ctcSrc) {
+        embedIframe.src = embedIframe.dataset.ctcSrc;
+      }
       embedIframe.addEventListener('load', () => {
         try {
           const currentTheme =
@@ -310,7 +378,10 @@ document.addEventListener('DOMContentLoaded', () => {
      2. FAMILY CAPTIONS MINI-APP: Reunion Light-Table + Audit Trail
      ======================================================================== */
   const familyRoot = document.getElementById('family-mini-app');
-  if (familyRoot) {
+  let familyInitialized = false;
+  function initFamily() {
+    if (!familyRoot || familyInitialized) return;
+    familyInitialized = true;
     const PHOTOS = [
       {
         uuid: '8F3A-102C',
@@ -594,7 +665,10 @@ document.addEventListener('DOMContentLoaded', () => {
      3. BEENIGHT MINI-APP: Dual-Surface TV Broadcast + Mobile Host + Web Audio
      ======================================================================== */
   const beeRoot = document.getElementById('beenight-mini-app');
-  if (beeRoot) {
+  let beeInitialized = false;
+  function initBeeNight() {
+    if (!beeRoot || beeInitialized) return;
+    beeInitialized = true;
     const WORDS = [
       {
         word: 'SERENDIPITY',
@@ -641,6 +715,15 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let audioCtx = null;
+    suspendBeeAudio = () => {
+      try {
+        if (audioCtx && audioCtx.state === 'running') {
+          audioCtx.suspend().catch(() => {});
+        }
+      } catch (_err) {
+        // Ignore AudioContext suspend errors.
+      }
+    };
     const playTone = (type) => {
       try {
         const AudioCtor = window.AudioContext || window.webkitAudioContext;
@@ -940,10 +1023,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     5. TIMELINE MINI-APP: 3-Tier Date Resolver, Timezone Guard & Chronicle
+     4. TIMELINE MINI-APP: 3-Tier Date Resolver, Timezone Guard & Chronicle
      ======================================================================== */
   const tlRoot = document.getElementById('timeline-mini-app');
-  if (tlRoot) {
+  let tlInitialized = false;
+  function initTimeline() {
+    if (!tlRoot || tlInitialized) return;
+    tlInitialized = true;
     const createInitialPhotos = () => [
       {
         id: 'mem-1',
@@ -1270,7 +1356,10 @@ document.addEventListener('DOMContentLoaded', () => {
      5. MLPP ANATOMICAL MODEL EMBED: Auto-Resize & Live Theme Sync (#mlpp-mini-app)
      ======================================================================== */
   const mlppRoot = document.getElementById('mlpp-mini-app');
-  if (mlppRoot) {
+  let mlppInitialized = false;
+  function initMlpp() {
+    if (!mlppRoot || mlppInitialized) return;
+    mlppInitialized = true;
     const MLPP_ORIGIN = 'https://mlpp-anatomical-model-demo.onrender.com';
     const mlppIframe = document.getElementById('mlpp-embed-iframe');
     const mlppReloadBtn = document.getElementById('mlpp-reload-iframe-btn');
@@ -1337,5 +1426,49 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  function restoreMiniApps() {
+    initJmf();
+    initFamily();
+    initBeeNight();
+    initTimeline();
+    initMlpp();
+
+    const jmfFrame = document.getElementById('jmf-embed-iframe');
+    if (jmfFrame && !jmfFrame.getAttribute('src') && jmfFrame.dataset.ctcSrc) {
+      jmfFrame.src = jmfFrame.dataset.ctcSrc;
+    }
+
+    const mlppFrame = document.getElementById('mlpp-embed-iframe');
+    if (mlppFrame && !mlppFrame.getAttribute('src')) {
+      const theme =
+        (window.ThemeManager && window.ThemeManager.getTheme()) ||
+        document.documentElement.dataset.theme ||
+        'light';
+      const resolvedTheme = theme === 'dark' ? 'dark' : 'light';
+      const nextUrl = `https://mlpp-anatomical-model-demo.onrender.com/?embed=1&theme=${encodeURIComponent(
+        resolvedTheme
+      )}`;
+      mlppFrame.dataset.ctcSrc = nextUrl;
+      mlppFrame.src = nextUrl;
+    }
+  }
+
+  ensureDisabledNotices();
+
+  if (isCtcActive()) {
+    suspendMiniApps();
+  } else {
+    restoreMiniApps();
+  }
+
+  window.addEventListener('jafc:variantchange', (event) => {
+    const variant = event.detail && event.detail.variant;
+    if (variant === 'cut-the-crap') {
+      suspendMiniApps();
+    } else {
+      restoreMiniApps();
+    }
+  });
 });
 

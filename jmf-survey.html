@@ -7,15 +7,16 @@
   <meta name="keywords" content="JMF Asesores, JMF Survey, Social Network Analysis, SNA, PHP 8.1, MongoDB, Case Study, Jorge Flores">
   <title>JMF Survey Case Study | jafc.portfolio() — Jorge Flores</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
+  <script src="./js/theme.js"></script>
+  <script src="./js/jargon-toggle.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
-  <script src="./js/theme.js"></script>
-  <script src="./js/jargon-toggle.js"></script>
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
   <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/cut-the-crap.css">
   <script defer src="./js/utils.js"></script>
   <script defer src="./js/components.js"></script>
   <script defer src="./js/mini-apps.js"></script>
@@ -202,7 +203,7 @@
       <div class="container">
         <div class="kpi-grid">
           <article class="nb-card nb-card--amber kpi-card">
-            <span class="eyebrow" style="color: #111315;">Concurrency</span>
+            <span class="eyebrow">Concurrency</span>
             <span class="kpi-value">~4,000</span>
             <p>Simultaneous respondents handled during company and municipal launches.</p>
           </article>
@@ -288,12 +289,20 @@
               <iframe
                 id="jmf-embed-iframe"
                 class="sandbox-iframe"
-                src="https://jmfsurvey-demo.onrender.com/?embed=1"
+                data-ctc-src="https://jmfsurvey-demo.onrender.com/?embed=1"
                 title="JMF Survey Interactive SNA Mini-App"
                 loading="lazy"
                 allow="clipboard-write"
               ></iframe>
             </div>
+            <script>
+              (function () {
+                var frame = document.getElementById('jmf-embed-iframe');
+                if (frame && document.documentElement.dataset.nbVariant !== 'cut-the-crap') {
+                  frame.src = frame.getAttribute('data-ctc-src');
+                }
+              })();
+            </script>
 
             <div id="jmf-local-fallback" hidden>
               <div class="sandbox-toolbar" style="margin-bottom: var(--space-4);">
@@ -423,7 +432,7 @@
             <div class="arch-arrow" aria-hidden="true">→</div>
 
             <div class="arch-node arch-node--accent">
-              <span class="eyebrow" style="color: #111315;">Application Tier</span>
+              <span class="eyebrow">Application Tier</span>
               <h3>Custom PHP 8.1 MVC</h3>
               <p>Separates onboarding, respondent JSON APIs, and admin tools in a containerized Apache setup.</p>
             </div>
@@ -439,7 +448,7 @@
             <div class="arch-arrow" aria-hidden="true">→</div>
 
             <div class="arch-node arch-node--sky">
-              <span class="eyebrow" style="color: #111315;">Analytics Tier</span>
+              <span class="eyebrow">Analytics Tier</span>
               <h3>SNA Matrix &amp; Branch Exports</h3>
               <p>Batch-built <em>N × N</em> spreadsheets, open-ended CSVs, and branch completion reports.</p>
             </div>
@@ -685,7 +694,7 @@
       <div class="container">
         <div class="cta-banner">
           <div>
-            <span class="eyebrow" style="color: #111315;">Explore More</span>
+            <span class="eyebrow">Explore More</span>
             <h2>Check out the BeeNight spelling bee or my MLPP internship</h2>
             <p style="margin-top: 0.75rem;">
               Try the live BeeNight game app, test the MLPP, Family Captions, and Timeline mini-apps, or

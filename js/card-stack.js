@@ -15,6 +15,7 @@
   let lastEvent = 0;
   const THROTTLE_MS = 320;
   const totalCards = container.children.length;
+  const isCtc = () => document.documentElement.dataset.nbVariant === 'cut-the-crap';
 
   function updateCounter() {
     if (!counterEl || !container.firstElementChild) return;
@@ -24,6 +25,7 @@
   }
 
   function rotateForward() {
+    if (isCtc()) return;
     const first = container.firstElementChild;
     if (!first || isAnimating) return;
     isAnimating = true;
@@ -37,6 +39,7 @@
   }
 
   function rotateBackward() {
+    if (isCtc()) return;
     const last = container.lastElementChild;
     if (!last || isAnimating) return;
     isAnimating = true;
@@ -50,6 +53,7 @@
   }
 
   function handleWheel(event) {
+    if (isCtc()) return;
     const now = Date.now();
     if (isAnimating || now - lastEvent < THROTTLE_MS) return;
     if (Math.abs(event.deltaY) < 4) return;
@@ -62,7 +66,7 @@
   }
 
   function handleKey(event) {
-    if (isAnimating) return;
+    if (isCtc() || isAnimating) return;
     if (
       event.key === 'ArrowDown' ||
       event.key === 'PageDown' ||
@@ -86,6 +90,7 @@
   container.addEventListener(
     'touchstart',
     (event) => {
+      if (isCtc()) return;
       if (event.touches && event.touches[0]) {
         touchStartY = event.touches[0].clientY;
         touchStartX = event.touches[0].clientX;
@@ -97,6 +102,7 @@
   container.addEventListener(
     'touchend',
     (event) => {
+      if (isCtc()) return;
       if (touchStartY === null || touchStartX === null) return;
       const touch = event.changedTouches && event.changedTouches[0];
       if (!touch) return;
@@ -124,12 +130,17 @@
   container.addEventListener('keydown', handleKey);
 
   container.addEventListener('click', (event) => {
+    if (isCtc()) return;
     if (event.target.closest('.card') === container.firstElementChild) {
       rotateForward();
     }
   });
 
   function syncStackHeight() {
+    if (isCtc()) {
+      container.style.height = '';
+      return;
+    }
     const cards = Array.from(container.children);
     if (!cards.length) return;
     const maxCardHeight = Math.max(...cards.map((card) => card.offsetHeight));
@@ -146,6 +157,7 @@
 
   syncStackHeight();
   window.addEventListener('resize', syncStackHeight);
+  window.addEventListener('jafc:variantchange', syncStackHeight);
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(syncStackHeight);
   }
