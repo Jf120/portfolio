@@ -222,6 +222,7 @@ html[data-nb-variant='cut-the-crap'] .download-btn:visited {
 html[data-nb-variant='cut-the-crap'] button.btn,
 html[data-nb-variant='cut-the-crap'] .ctc-toggle,
 html[data-nb-variant='cut-the-crap'] .filter-btn,
+html[data-nb-variant='cut-the-crap'] .resume-track-btn,
 html[data-nb-variant='cut-the-crap'] .jargon-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -244,6 +245,7 @@ html[data-nb-variant='cut-the-crap'] .jargon-toggle-btn {
 html[data-nb-variant='cut-the-crap'] button.btn:hover:not(:disabled),
 html[data-nb-variant='cut-the-crap'] .ctc-toggle:hover:not(:disabled),
 html[data-nb-variant='cut-the-crap'] .filter-btn:hover:not(:disabled),
+html[data-nb-variant='cut-the-crap'] .resume-track-btn:hover:not(:disabled),
 html[data-nb-variant='cut-the-crap'] .jargon-toggle-btn:hover:not(:disabled) {
   background-color: #e6e6e6;
   color: var(--ctc-ink-primary);
@@ -254,6 +256,8 @@ html[data-nb-variant='cut-the-crap'] .ctc-toggle:active:not(:disabled),
 html[data-nb-variant='cut-the-crap'] .ctc-toggle[aria-pressed='true'],
 html[data-nb-variant='cut-the-crap'] .filter-btn:active:not(:disabled),
 html[data-nb-variant='cut-the-crap'] .filter-btn.is-active,
+html[data-nb-variant='cut-the-crap'] .resume-track-btn:active:not(:disabled),
+html[data-nb-variant='cut-the-crap'] .resume-track-btn[aria-pressed='true'],
 html[data-nb-variant='cut-the-crap'] .jargon-toggle-btn:active:not(:disabled),
 html[data-nb-variant='cut-the-crap'] .jargon-toggle-btn.is-active {
   border-style: inset !important;

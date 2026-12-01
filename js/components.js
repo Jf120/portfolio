@@ -407,7 +407,46 @@
     customElements.define('jargon-toggle', JargonToggle);
   }
 
-  // Bind any copy-email buttons across pages once DOM is ready.
+  function initResumePicker() {
+    document.querySelectorAll('[data-resume-picker]').forEach((picker) => {
+      const buttons = Array.from(picker.querySelectorAll('[data-resume-track]'));
+      const downloadLink = picker.querySelector('[data-resume-download]');
+      const previewLink = picker.querySelector('[data-resume-preview]');
+      const noteDisplay = picker.querySelector('[data-resume-note-display]');
+
+      if (!buttons.length || !downloadLink || !previewLink) return;
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const filename = button.getAttribute('data-resume-file');
+          const track = button.getAttribute('data-resume-track') || 'Resume';
+          const note = button.getAttribute('data-resume-note') || '';
+          if (!filename) return;
+
+          const pdfPath = `./assets/resumes/${filename}`;
+          buttons.forEach((btn) => {
+            btn.setAttribute('aria-pressed', btn === button ? 'true' : 'false');
+          });
+
+          downloadLink.setAttribute('href', pdfPath);
+          downloadLink.setAttribute('download', filename);
+          downloadLink.setAttribute('data-track-label', track);
+          previewLink.setAttribute('href', pdfPath);
+
+          if (noteDisplay) {
+            noteDisplay.textContent = note;
+          }
+        });
+      });
+
+      downloadLink.addEventListener('click', () => {
+        const track = downloadLink.getAttribute('data-track-label') || 'Resume';
+        showToast(`Downloading ${track} Resume (PDF)...`);
+      });
+    });
+  }
+
+  // Bind copy-email buttons, resume picker, and theme reset handlers once DOM is ready.
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-copy-email]').forEach((button) => {
       button.addEventListener('click', async () => {
@@ -430,11 +469,7 @@
       });
     });
 
-    document.querySelectorAll('[data-print-resume]').forEach((button) => {
-      button.addEventListener('click', () => {
-        window.print();
-      });
-    });
+    initResumePicker();
 
     document.addEventListener('click', (event) => {
       const disableCtcBtn = event.target.closest('[data-disable-ctc]');

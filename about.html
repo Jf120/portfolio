@@ -72,13 +72,73 @@
             </div>
             <div class="facts-row">
               <dt>Contact</dt>
-              <dd>jafc120@gmail.com · github.com/Jf120</dd>
+              <dd>jafh.dev · jafc120@gmail.com</dd>
             </div>
           </dl>
 
-          <button type="button" class="btn btn-sm btn-secondary" data-print-resume>
-            Print / Save Resume (PDF)
-          </button>
+          <div class="resume-picker no-print" data-resume-picker>
+            <div class="resume-picker-header">
+              <span class="eyebrow">Download Resume (PDF)</span>
+            </div>
+
+            <div class="resume-track-group" role="group" aria-label="Resume focus version">
+              <button
+                type="button"
+                class="resume-track-btn"
+                data-resume-track="Technical"
+                data-resume-file="Jorge_Flores_Resume_Technical.pdf"
+                data-resume-note="Full-stack engineering, PHP/MongoDB scale, Drupal tooling, and TypeScript systems."
+                aria-pressed="true"
+              >
+                Technical
+              </button>
+              <button
+                type="button"
+                class="resume-track-btn"
+                data-resume-track="Nonprofit &amp; Service"
+                data-resume-file="Jorge_Flores_Resume_Nonprofit_Service.pdf"
+                data-resume-note="Academic advising, 98% FCR support, 500+ volunteer logistics, and bilingual access."
+                aria-pressed="false"
+              >
+                Nonprofit &amp; Service
+              </button>
+              <button
+                type="button"
+                class="resume-track-btn"
+                data-resume-track="Creative Eng"
+                data-resume-file="Jorge_Flores_Resume_Creative_Engineering.pdf"
+                data-resume-note="Frontend craft, interactive web APIs, design systems, and live shipped builds."
+                aria-pressed="false"
+              >
+                Creative Eng
+              </button>
+            </div>
+
+            <p class="resume-track-note" data-resume-note-display>
+              Full-stack engineering, PHP/MongoDB scale, Drupal tooling, and TypeScript systems.
+            </p>
+
+            <div class="resume-actions">
+              <a
+                class="btn btn-sm btn-primary"
+                data-resume-download
+                data-track-label="Technical"
+                href="./assets/resumes/Jorge_Flores_Resume_Technical.pdf"
+                download="Jorge_Flores_Resume_Technical.pdf"
+              >
+                Download PDF ↓
+              </a>
+              <a
+                class="btn btn-sm btn-surface"
+                data-resume-preview
+                href="./assets/resumes/Jorge_Flores_Resume_Technical.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Preview ↗
+              </a>
+            </div>
+          </div>
         </aside>
       </div>
     </section>

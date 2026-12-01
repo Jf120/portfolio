@@ -412,6 +412,63 @@
   text-align: right;
 }
 
+.resume-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--border-color);
+}
+
+.resume-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resume-track-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.resume-track-btn {
+  padding: 0.35rem 0.65rem;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: var(--border-width) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.resume-track-btn:hover {
+  background-color: var(--bg-muted);
+}
+
+.resume-track-btn[aria-pressed='true'] {
+  background-color: var(--accent-amber);
+  color: var(--ink-on-accent);
+  box-shadow: 2px 2px 0 var(--shadow-color);
+}
+
+.resume-track-note {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 .timeline-list {
   display: flex;
   flex-direction: column;
