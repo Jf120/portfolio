@@ -288,7 +288,7 @@
             </div>
 
             <div class="footer-bottom">
-              <span>© ${displayYear} Jorge Flores (jafc120). Plain HTML, CSS, and JS on GitHub Pages.</span>
+              <span>© ${displayYear} Jorge Flores (jafc120). Plain HTML, CSS, and JS.</span>
               <div class="footer-bottom-actions">
                 <button
                   type="button"
