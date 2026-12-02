@@ -5,6 +5,7 @@
  * 3. BeeNight: Dual-Surface TV Broadcast + Mobile Host + Web Audio (#beenight-mini-app)
  * 4. Timeline: 3-Tier Date Resolver, Timezone Guard & Chronicle (#timeline-mini-app)
  * 5. MLPP Anatomical Model: Hosted English & Español Teaser Embed (#mlpp-mini-app)
+ * 6. ElizaPlaybill: Hosted 7-Page Digital Playbill Demo Embed (#playbill-mini-app)
  */
 document.addEventListener('DOMContentLoaded', () => {
   const { escapeHtml } = window.PortfolioUtils;
@@ -29,6 +30,10 @@ document.addEventListener('DOMContentLoaded', () => {
     'beenight-mini-app': {
       href: 'https://spelling-bee-3n84.onrender.com/',
       label: 'Launch Live BeeNight App ↗',
+    },
+    'playbill-mini-app': {
+      href: 'https://playbill-demo.jafh.dev/',
+      label: 'Open Standalone Playbill Demo ↗',
     },
   };
 
@@ -1427,12 +1432,88 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ========================================================================
+     6. ELIZAPLAYBILL DEMO EMBED: Auto-Resize & Live Theme Sync (#playbill-mini-app)
+     ======================================================================== */
+  const playbillRoot = document.getElementById('playbill-mini-app');
+  let playbillInitialized = false;
+  function initPlaybill() {
+    if (!playbillRoot || playbillInitialized) return;
+    playbillInitialized = true;
+    const PLAYBILL_ORIGIN = 'https://playbill-demo.jafh.dev';
+    const playbillIframe = document.getElementById('playbill-embed-iframe');
+    const playbillReloadBtn = document.getElementById('playbill-reload-iframe-btn');
+
+    const getCurrentTheme = () => {
+      const theme =
+        (window.ThemeManager && window.ThemeManager.getTheme()) ||
+        document.documentElement.dataset.theme ||
+        'light';
+      return theme === 'dark' ? 'dark' : 'light';
+    };
+
+    const buildEmbedUrl = (theme) =>
+      `${PLAYBILL_ORIGIN}/?embed=1&theme=${encodeURIComponent(theme === 'dark' ? 'dark' : 'light')}`;
+
+    const postThemeToPlaybill = (theme) => {
+      if (!playbillIframe || !playbillIframe.contentWindow) return;
+      try {
+        playbillIframe.contentWindow.postMessage(
+          { type: 'JAFC_THEME_CHANGE', theme: theme === 'dark' ? 'dark' : 'light' },
+          PLAYBILL_ORIGIN
+        );
+      } catch (_err) {
+        // Ignore cross-origin errors while the frame initializes.
+      }
+    };
+
+    if (playbillIframe) {
+      const expectedSrc = buildEmbedUrl(getCurrentTheme());
+      if (playbillIframe.getAttribute('src') !== expectedSrc) {
+        playbillIframe.src = expectedSrc;
+      }
+
+      playbillIframe.addEventListener('load', () => {
+        postThemeToPlaybill(getCurrentTheme());
+      });
+    }
+
+    if (playbillReloadBtn && playbillIframe) {
+      playbillReloadBtn.addEventListener('click', () => {
+        playbillIframe.src = buildEmbedUrl(getCurrentTheme());
+        notify('Reloading embedded Playbill demo...');
+      });
+    }
+
+    window.addEventListener('jafc:themechange', (event) => {
+      const nextTheme =
+        event.detail && event.detail.theme ? event.detail.theme : getCurrentTheme();
+      postThemeToPlaybill(nextTheme);
+    });
+
+    window.addEventListener('message', (event) => {
+      if (event.origin !== PLAYBILL_ORIGIN) return;
+      if (
+        event.data &&
+        event.data.type === 'JAFC_MINI_APP_HEIGHT' &&
+        typeof event.data.height === 'number' &&
+        Number.isFinite(event.data.height) &&
+        event.data.height > 0 &&
+        playbillIframe
+      ) {
+        const nextHeight = Math.max(640, Math.min(3000, Math.ceil(event.data.height)));
+        playbillIframe.style.height = `${nextHeight}px`;
+      }
+    });
+  }
+
   function restoreMiniApps() {
     initJmf();
     initFamily();
     initBeeNight();
     initTimeline();
     initMlpp();
+    initPlaybill();
 
     const jmfFrame = document.getElementById('jmf-embed-iframe');
     if (jmfFrame && !jmfFrame.getAttribute('src') && jmfFrame.dataset.ctcSrc) {
@@ -1451,6 +1532,20 @@ document.addEventListener('DOMContentLoaded', () => {
       )}`;
       mlppFrame.dataset.ctcSrc = nextUrl;
       mlppFrame.src = nextUrl;
+    }
+
+    const playbillFrame = document.getElementById('playbill-embed-iframe');
+    if (playbillFrame && !playbillFrame.getAttribute('src')) {
+      const theme =
+        (window.ThemeManager && window.ThemeManager.getTheme()) ||
+        document.documentElement.dataset.theme ||
+        'light';
+      const resolvedTheme = theme === 'dark' ? 'dark' : 'light';
+      const nextUrl = `https://playbill-demo.jafh.dev/?embed=1&theme=${encodeURIComponent(
+        resolvedTheme
+      )}`;
+      playbillFrame.dataset.ctcSrc = nextUrl;
+      playbillFrame.src = nextUrl;
     }
   }
 

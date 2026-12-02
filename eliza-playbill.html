@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./css/cut-the-crap.css">
   <script defer src="./js/utils.js"></script>
   <script defer src="./js/components.js"></script>
+  <script defer src="./js/mini-apps.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -50,13 +51,14 @@
           <jargon-toggle></jargon-toggle>
 
           <div class="hero-cta-group">
+            <a class="btn btn-primary" href="#playbill-mini-app">Try Interactive Demo ↓</a>
             <a
-              class="btn btn-primary"
-              href="https://elizaact26.onrender.com"
+              class="btn btn-secondary"
+              href="https://playbill-demo.jafh.dev/"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Launch Live Playbill ↗
+              Open Full Demo App ↗
             </a>
             <a class="btn btn-surface" href="#architecture" data-jargon-view="on">Architecture &amp; Engineering ↓</a>
           </div>
@@ -65,7 +67,7 @@
         <aside class="nb-card profile-facts-card" data-jargon-view="off" aria-label="ElizaPlaybill plain-English summary">
           <div class="collection-preview-meta">
             <span class="nb-tag nb-tag--amber">PLAIN_ENGLISH.SUMMARY</span>
-            <span class="eyebrow">Live Keepsake</span>
+            <span class="eyebrow">Personal Gift + Demo</span>
           </div>
 
           <dl class="facts-list">
@@ -88,14 +90,14 @@
           </dl>
 
           <p style="font-size: var(--text-sm);">
-            Best viewed on a phone (or a narrow window) so you can swipe page by page like a real theater program.
+            The original birthday gift stays private for Eliza, so you can flip through an anonymized interactive demo right below.
           </p>
         </aside>
 
         <aside class="nb-card profile-facts-card" data-jargon-view="on" aria-label="ElizaPlaybill specifications">
           <div class="collection-preview-meta">
             <span class="nb-tag nb-tag--amber">PERSONAL_BUILD.SPEC</span>
-            <span class="eyebrow">Live on Render</span>
+            <span class="eyebrow">Private Gift + Public Demo</span>
           </div>
 
           <dl class="facts-list">
@@ -112,8 +114,8 @@
               <dd>~30 Hours (April 2026)</dd>
             </div>
             <div class="facts-row">
-              <dt>Deployment</dt>
-              <dd>Static HTTPS (Render Free Tier)</dd>
+              <dt>Public Demo</dt>
+              <dd>Static HTTPS (playbill-demo.jafh.dev)</dd>
             </div>
           </dl>
 
@@ -126,7 +128,6 @@
               <li class="nb-tag">TouchEvent API</li>
               <li class="nb-tag">Static JSON</li>
               <li class="nb-tag">Google Fonts</li>
-              <li class="nb-tag">Render Static</li>
             </ul>
           </div>
         </aside>
@@ -180,9 +181,8 @@
             <span class="pillar-index">04 // WHAT CAME OUT OF IT</span>
             <h3>She Loved It (And Now We're Married)</h3>
             <p>
-              I built the whole site in about 30 hours and put it online for free. She can open it
-              anytime on her phone. Best outcome possible: that chapter led straight into us getting
-              married.
+              I built the whole booklet in about 30 hours as a personal birthday keepsake just for her.
+              Best outcome possible: that chapter led straight into us getting married.
             </p>
           </article>
         </div>
@@ -227,6 +227,85 @@
             <span class="kpi-value">0 AI</span>
             <p>Zero templates and zero external JS packages (100% personal writing and inside jokes).</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="playbill-mini-app" aria-labelledby="playbill-demo-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">Interactive Mini-App Demo</span>
+            <h2 id="playbill-demo-heading">Interactive Digital Playbill Demo</h2>
+          </div>
+          <span class="demo-badge">Embedded Mini-App</span>
+        </div>
+
+        <p style="margin-bottom: var(--space-4); max-width: 72ch;">
+          To keep Eliza's personal birthday gift private, this embedded mini-app runs an anonymized
+          7-page theater program (<strong>The Starlight Revue</strong>). Swipe, drag, or use arrow keys
+          to turn pages, tap musical numbers to open cast notes, cycle the 4-scene gallery, and toggle
+          between Desktop and Mobile views.
+        </p>
+
+        <div class="sandbox-shell" role="region" aria-label="Interactive Digital Playbill 7-page demo">
+          <div class="sandbox-bar">
+            <div class="sandbox-bar-title">
+              <div class="window-dots" aria-hidden="true">
+                <span class="window-dot window-dot--orange"></span>
+                <span class="window-dot window-dot--amber"></span>
+                <span class="window-dot window-dot--sky"></span>
+              </div>
+              <span id="playbill-sandbox-bar-label" style="min-width: 0; overflow-wrap: anywhere;">playbill-demo.jafh.dev</span>
+            </div>
+            <span id="playbill-embed-status">DEMO // 7-PAGE PLAYBILL</span>
+          </div>
+
+          <div class="sandbox-body">
+            <div class="sandbox-toolbar">
+              <div class="sandbox-field-group">
+                <span class="sandbox-label">Anonymized 7-Page Program · Swipe, Tap Songs &amp; Desktop/Mobile Views</span>
+              </div>
+
+              <div class="sandbox-field-group">
+                <button type="button" class="btn btn-sm btn-surface" id="playbill-reload-iframe-btn">
+                  Reload Demo ↻
+                </button>
+                <a
+                  class="btn btn-sm btn-primary"
+                  href="https://playbill-demo.jafh.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open Full Screen ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="sandbox-iframe-wrap" id="playbill-iframe-container">
+              <iframe
+                id="playbill-embed-iframe"
+                class="sandbox-iframe"
+                style="min-height: 640px;"
+                data-ctc-src="https://playbill-demo.jafh.dev/?embed=1&amp;theme=light"
+                title="ElizaPlaybill Interactive 7-Page Digital Program Demo"
+                loading="lazy"
+              ></iframe>
+            </div>
+            <script>
+              (function () {
+                var frame = document.getElementById('playbill-embed-iframe');
+                var theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+                var url = 'https://playbill-demo.jafh.dev/?embed=1&theme=' + theme;
+                if (frame) {
+                  frame.setAttribute('data-ctc-src', url);
+                  if (document.documentElement.dataset.nbVariant !== 'cut-the-crap') {
+                    frame.src = url;
+                  }
+                }
+              })();
+            </script>
+          </div>
         </div>
       </div>
     </section>
@@ -516,18 +595,16 @@ carouselImg.<span class="function">addEventListener</span>(<span class="string">
               <h3>From First Birthday Surprise to Marriage</h3>
               <p>
                 ElizaPlaybill turned blank-card paralysis into a personal keepsake built around Eliza's love
-                for Broadway and New York (hosted free over HTTPS with zero maintenance). Coding has always
+                for Broadway and New York. Coding has always
                 been how I speak from the heart, and that chapter led straight into us getting married.
               </p>
             </div>
             <a
               class="btn btn-surface"
-              href="https://elizaact26.onrender.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#playbill-mini-app"
               style="width: fit-content;"
             >
-              Visit Live Playbill (elizaact26.onrender.com) ↗
+              Try Interactive Playbill Demo ↑
             </a>
           </article>
 
@@ -537,7 +614,7 @@ carouselImg.<span class="function">addEventListener</span>(<span class="string">
               <h3>Right-Sizing Tech Beats Framework Overkill</h3>
               <p>
                 Skipping bundlers and heavy SPA frameworks for a 30-hour weekend build kept the whole app
-                tiny (~9 KB total JS + CSS), instant to host on Render's free tier, and genuinely fun to
+                tiny (~9 KB total JS + CSS), fast to load on a phone, and genuinely fun to
                 write. Clear state boundaries and clean constraints make personal projects just as
                 satisfying as work systems.
               </p>

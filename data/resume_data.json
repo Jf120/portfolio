@@ -237,8 +237,8 @@
         {
           "name": "ElizaPlaybill (Interactive Birthday Booklet)",
           "meta": "Semantic HTML5, SCSS, Vanilla ES6+ JS, TouchEvent API",
-          "url": "https://elizaact26.onrender.com",
-          "url_label": "elizaact26.onrender.com",
+          "url": "https://playbill-demo.jafh.dev/",
+          "url_label": "playbill-demo.jafh.dev",
           "bullets": [
             "Turned a birthday gift into a 7-page swipeable Broadway Playbill site from scratch (~4.1 KB JS, ~4.8 KB CSS) with clean vertical-vs-horizontal touch detection."
           ]

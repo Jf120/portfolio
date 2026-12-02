@@ -893,7 +893,8 @@ html[data-nb-variant='cut-the-crap'] .sandbox-shell {
 html[data-nb-variant='cut-the-crap'] #jmf-mini-app > .container > p,
 html[data-nb-variant='cut-the-crap'] #mlpp-mini-app > .container > p,
 html[data-nb-variant='cut-the-crap'] #family-mini-app > .container > p,
-html[data-nb-variant='cut-the-crap'] #timeline-mini-app > .container > p {
+html[data-nb-variant='cut-the-crap'] #timeline-mini-app > .container > p,
+html[data-nb-variant='cut-the-crap'] #playbill-mini-app > .container > p {
   display: none;
 }
 

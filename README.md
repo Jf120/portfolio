@@ -17,6 +17,7 @@ Inspired by the builder craft in Linus Torvalds's *Just for Fun*, coding isn't c
   3. **MLPP Glossary (`mlpp-glossary.html`):** Fall 2026 Drupal Web Development Internship case study with direct links to the live platform at [mayanlanguages.wiki](https://mayanlanguages.wiki).
   4. **Family Captions (`family-captions.html`):** Reunion light-table, multi-contributor switcher, transactional `caption_history` snapshot log on note edits, and live `.txt` sidecar generation.
   5. **Timeline (`timeline.html`):** 3-tier EXIF/regex/review date resolver, lazy `heic2any` drop simulator, UTC-midnight vs. `parseLocalDateInput` timezone guard, and `IndexedDB` (`by-timestamp`) chronicle stepper.
+  6. **ElizaPlaybill (`eliza-playbill.html`):** Embedded 7-page interactive Playbill demo hosted at [playbill-demo.jafh.dev](https://playbill-demo.jafh.dev/) with swipe/drag/keyboard page turning, clickable song tributes, and Desktop/Mobile views.
 * **Data-Driven Catalogs:** JSON manifests inside `data/projects_data.json` and `data/gallery_data.json`.
 
 ```text
@@ -27,7 +28,7 @@ Inspired by the builder craft in Linus Torvalds's *Just for Fun*, coding isn't c
 ├── mlpp-glossary.html    # Case study: MLPP (mayanlanguages.wiki) Fall 2026 Drupal Web Dev Internship
 ├── family-captions.html  # Case study + Light-Table Mini-App: React + Express + node:sqlite (WAL) 20k+ photo archive
 ├── timeline.html         # Case study + Date/Timezone Mini-App: Local-first React 19, TypeScript 6 & IndexedDB photo chronicle
-├── eliza-playbill.html   # Case study: Zero-dependency 7-page Broadway Playbill birthday SPA
+├── eliza-playbill.html   # Case study + Playbill Mini-App: Zero-dependency 7-page Broadway Playbill birthday SPA
 ├── about.html            # Full reverse-chronological CV, Summer 2027 Ensign/BYU-I credentials, toolkit, and print-ready styles
 ├── photos.html           # 27 original road & landscape mobile wallpapers with lightbox and downloads
 ├── personal.html         # Graceful redirect -> ./projects.html?category=personal
