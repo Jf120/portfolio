@@ -1,6 +1,6 @@
 {
   "profile": {
-    "name": "Jorge Flores",
+    "name": "Jorge Flores Hammond",
     "location": "Salt Lake City, UT",
     "phone": "+1 385-436-0495",
     "phone_href": "tel:+13854360495",
@@ -37,7 +37,7 @@
       "label": "Technical",
       "picker_note": "Highlights full-stack engineering, Next.js/Supabase v2 refactor, PHP/MongoDB scale, Drupal tooling, and TypeScript systems.",
       "subtitle": "Full-Stack & Frontend Software Engineer",
-      "summary": "B.A.S. Software Engineering student (Summer 2027) with full-time production experience scaling PHP, MongoDB, TypeScript, and PostgreSQL platforms to ~4,000 concurrent users. Currently preparing a Jan 2027 JMF Survey v2 enterprise rollout after completing a Fall 2026 Web Dev Internship at MLPP.",
+      "summary": "B.A.S. Software Engineering student (Summer 2027) scaling PHP, MongoDB, TypeScript, and PostgreSQL apps for 4,000-employee rollouts (~1,500-2,000 concurrent peak). Staging a Jan 2027 JMF Survey v2 rollout after a Fall 2026 Web Dev Internship at MLPP.",
       "section_order": ["summary", "skills", "experience", "projects", "education"],
       "skills": [
         {
@@ -58,11 +58,11 @@
           "organization": "JMF Asesores",
           "role": "Full-Stack Engineer & Technical Architect (Contract)",
           "location": "Remote",
-          "dates": "Jan 2027",
+          "dates": "Dec 2026 - Present",
           "bullets": [
-            "Rebuilt JMF Survey v2 from PHP/MongoDB into TypeScript, React 19, Next.js 15, Supabase PostgreSQL + Drizzle ORM, and Vercel for a Central American enterprise logistics rollout—cutting client onboarding from days to minutes via a live /c/[slug] studio.",
-            "Forensically audited ~5,300 lines of legacy PHP with AI-assisted analysis to reconstruct a 14-table relational schema, fix PII leaks, enforce PostgreSQL FOR UPDATE + self-nomination triggers, and add Vitest coverage.",
-            "Shipped offline IndexedDB roster caching, S3 Sharp headshot matching, Vercel Workflow + direct Meta WhatsApp v21.0 batching, daily Resend digests, and O(5N) sparse edge-list CSVs (99.875% cell reduction)."
+            "Rebuilt JMF Survey v2 in Dec 2026 (TypeScript, React 19, Next.js 15, Supabase PostgreSQL + Drizzle ORM, Vercel), staging for a Jan 2027 anonymous logistics rollout and cutting setup from days to minutes via /c/[slug].",
+            "Audited ~5,300 lines of legacy PHP to reconstruct a 14-table schema, fix PII leaks, enforce PostgreSQL FOR UPDATE + self-nomination triggers, and add Vitest tests.",
+            "Shipped IndexedDB caching, S3 Sharp photo matching, Vercel Workflow + Meta WhatsApp v21.0 batching, Resend digests, and O(5N) sparse CSVs (99.875% modeled cell reduction at 4K scale)."
           ]
         },
         {
@@ -71,18 +71,18 @@
           "location": "mayanlanguages.wiki",
           "dates": "Fall 2026 (Sep - Dec)",
           "bullets": [
-            "Shipped a public interactive anatomical model (/anatomical-model) linking 29+ body parts to canonical Word nodes via Entity References, SVG hotspots, and dual-language HTML5 audio.",
-            "Built Drupal Views analytics (/word-statistics) across 2,000+ glossary entries and 13+ languages, plus /word-statistics/audit with hook_entity_presave sanitization and VBO cleanup."
+            "Shipped a public anatomical model (/anatomical-model) linking 32 body parts (50 SVG hotspots) to canonical Word nodes via Entity References and dual-language audio (9 languages live so far).",
+            "Built Views analytics (/word-statistics) across 11,725 records, 2,353 English base words, and 13 languages, plus /word-statistics/audit with hook_entity_presave and VBO cleanup."
           ]
         },
         {
           "organization": "JMF Asesores",
-          "role": "Lead Full-Stack Programmer & Contract Developer",
+          "role": "Full-Stack Programmer & Contract Developer",
           "location": "Guatemala City / Remote",
           "dates": "Jan 2023 - Dec 2026",
           "bullets": [
-            "Built a custom PHP 8.1 MVC and multi-tenant MongoDB survey platform scaling to ~4,000 concurrent users (+300% collection efficiency) in ~3 DB round trips via browser caching and AWS S3 headshots.",
-            "Delivered weighted N×N sociometric matrix exports for 15+ clients (-30% analysis time) and maintained wave stability through 2026."
+            "Built JMF Survey v1 (Jul-Aug 2024) in PHP 8.1 MVC + MongoDB for rollouts up to 4,000 employees (~1,500-2,000 concurrent peak) in ~3 DB trips, replacing paper forms and manual Excel entry.",
+            "Automated N×N matrix exports for 15+ clients and supported survey waves through Dec 2026."
           ]
         },
         {
@@ -91,16 +91,16 @@
           "location": "Guatemala City",
           "dates": "2021 - 2023",
           "bullets": [
-            "Led the company WordPress redesign with a custom responsive HTML5, CSS3, and PHP template improving mobile usability."
+            "Redesigned the WordPress site solo with a custom responsive HTML5/CSS3/PHP template, plus ongoing maintenance."
           ]
         },
         {
           "organization": "Grupo Provea",
-          "role": "Inventory Automation & Operations",
+          "role": "Inventory Automation & Digital Campaigns",
           "location": "Guatemala City",
           "dates": "2019 - 2020",
           "bullets": [
-            "Automated weekly inventory checks with Python, SQL, and Excel scripts (+25% reconciliation productivity, fewer SKU mismatches)."
+            "Automated inventory checks with Python/SQL/Excel (+25% productivity), and led ads for a 3-day culinary event (+40% conversions)."
           ]
         }
       ],
@@ -120,7 +120,7 @@
           "url": "https://jafh.dev/family-captions.html",
           "url_label": "jafh.dev/family-captions",
           "bullets": [
-            "Built a zero-login reunion photo captioning app backed by a 4-table SQLite WAL schema with edit audit history and streaming ZIP exports for 20,000+ photos."
+            "Built a zero-login photo captioning app backed by a 4-table SQLite WAL schema with edit history and streaming ZIP exports for 20,000+ photos (tested with my father-in-law Chris; inspired my portfolio's high-contrast UI)."
           ]
         }
       ]
@@ -153,19 +153,19 @@
           "organization": "Ensign College",
           "role": "Academic Advisor / Student Advisor",
           "location": "Salt Lake City, UT",
-          "dates": "Present",
+          "dates": "Apr 2026 - Present",
           "bullets": [
             "Advise students 1-on-1 on course planning and degree progress, evaluating student cases and graduation applications with care.",
-            "Write clear, reader-focused case notes so students and staff know exact next steps and don't run into confusion."
+            "Write clear, reader-focused case notes so students and staff know exact next steps without confusion."
           ]
         },
         {
-          "organization": "Miguel Vargas Association",
+          "organization": "Miguel Vargas Association (Family Nonprofit)",
           "role": "Expedition Logistics Lead (Volunteer)",
           "location": "Coban, Guatemala",
-          "dates": "2016 - Present",
+          "dates": "2016 - 2025",
           "bullets": [
-            "Organized transport, housing, and supply lists for 500+ volunteers across 20+ rural water and school workshops reaching 5,000+ community members.",
+            "Organized transport, housing, and supply lists for 500+ volunteers across 20+ rural water and school workshops reaching 5,000+ community members (paused on-site trips after moving to Utah in 2025).",
             "Built repeatable staging schedules and on-the-ground handoff plans so multi-week rural trips stayed on track."
           ]
         },
@@ -175,26 +175,26 @@
           "location": "mayanlanguages.wiki",
           "dates": "Fall 2026 (Sep - Dec)",
           "bullets": [
-            "Built a public interactive anatomical dictionary (/anatomical-model) with dual-language audio comparison so learners and linguists don't need staff logins.",
-            "Audited and cleaned 2,000+ glossary entries across 13+ languages, fixing hidden formatting issues so preservation counts stay accurate."
+            "Built a public interactive anatomical dictionary (/anatomical-model) with 32 body parts, 50 SVG hotspots, and dual-language audio comparison so learners don't need staff logins.",
+            "Audited and cleaned 11,725 glossary records across 13 languages, fixing hidden formatting issues so preservation counts stay accurate."
           ]
         },
         {
           "organization": "JMF Asesores",
           "role": "Full-Stack Developer & Client Support",
           "location": "Guatemala City / Remote",
-          "dates": "2021 - Jan 2027",
+          "dates": "2021 - Present",
           "bullets": [
-            "Partnered with 15+ client organizations to run company-wide peer surveys (~4,000 concurrent users), and built a self-serve onboarding studio, automated WhatsApp invites, and daily consultant digests for a Jan 2027 enterprise logistics rollout."
+            "Partnered with 15+ client organizations to run company-wide peer surveys (up to 4,000 employees, ~1,500-2,000 concurrent peak), and currently staging v2 with a self-serve studio, automated WhatsApp invites, and daily digests for Jan 2027."
           ]
         },
         {
           "organization": "Clipboard Health",
-          "role": "Technical & Chat Support Specialist",
+          "role": "Customer Service Representative",
           "location": "Remote",
           "dates": "2020 - 2021",
           "bullets": [
-            "Solved 50+ live app and scheduling issues a day for clinicians and partner facilities with 98% first-contact resolution, cutting workflow downtime by 30%."
+            "Resolved 50+ live app and nurse-scheduling issues a day for clinicians and partner facilities while holding 98% first-contact resolution."
           ]
         }
       ],
@@ -205,7 +205,7 @@
           "url": "https://jafh.dev/family-captions.html",
           "url_label": "jafh.dev/family-captions",
           "bullets": [
-            "Used thick borders, sharp corners, and large touch targets with zero logins so older relatives could easily add names and stories to 20,000+ reunion photos from their phones."
+            "Used thick borders, sharp corners, and large touch targets with zero logins so older relatives could easily add names and stories to 20,000+ photos from their phones (tested with Chris; inspired this site's UI)."
           ]
         }
       ]
@@ -278,16 +278,16 @@
           "location": "mayanlanguages.wiki",
           "dates": "Fall 2026 (Sep - Dec)",
           "bullets": [
-            "Built a public interactive anatomical diagram (/anatomical-model) with percentage-anchored SVG hotspots, dual-language HTML5 audio cards, and maintainable CSS custom properties."
+            "Built a public interactive anatomical diagram (/anatomical-model) with 32 body parts, 50 native SVG hotspots, dual-language HTML5 audio cards, and maintainable CSS custom properties."
           ]
         },
         {
           "organization": "JMF Asesores",
-          "role": "Lead Full-Stack & Front-End Developer",
+          "role": "Full-Stack & Front-End Developer",
           "location": "Guatemala City / Remote",
-          "dates": "2021 - Jan 2027",
+          "dates": "2021 - Present",
           "bullets": [
-            "Rebuilt the ~4,000-user survey platform from PHP/MongoDB into Next.js 15, React 19, TypeScript, and Supabase PostgreSQL for a Jan 2027 rollout—shipping a split-screen Welcome Studio (/c/[slug]), offline IndexedDB caching, and a custom WordPress redesign."
+            "Rebuilt the survey platform (4,000-employee rollouts, ~1,500-2,000 concurrent peak) from PHP/MongoDB into Next.js 15, React 19, TypeScript, and Supabase PostgreSQL (staging for Jan 2027), shipping a split-screen Welcome Studio (/c/[slug]), offline IndexedDB caching, and a solo WordPress redesign."
           ]
         }
       ]

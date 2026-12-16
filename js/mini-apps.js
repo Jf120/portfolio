@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (selectionChips) {
         if (!currentNominees.length) {
           selectionChips.innerHTML =
-            '<span class="eyebrow">No peers selected yet — click up to 3 cards above.</span>';
+            '<span class="eyebrow">No peers selected yet. Click up to 3 cards above.</span>';
         } else {
           selectionChips.innerHTML = currentNominees
             .map((id, idx) => {
@@ -258,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
           list.splice(existingIdx, 1);
         } else {
           if (list.length >= WEIGHTS.length) {
-            notify(`Max ${WEIGHTS.length} ranked picks reached — remove one first.`);
+            notify(`Max ${WEIGHTS.length} ranked picks reached (remove one first).`);
             return;
           }
           list.push(nomineeId);
@@ -994,7 +994,7 @@ document.addEventListener('DOMContentLoaded', () => {
           state.hintsRevealed = 1;
           playTone('wrong');
           state.lastEvent = `judge:WRONG (Streak reset · Buzzer SFX)`;
-          notify(`${player.name} missed — streak reset`);
+          notify(`${player.name} missed (streak reset)`);
         } else if (action === 'skip') {
           state.wordIdx = (state.wordIdx + 1) % WORDS.length;
           state.turnIdx = (state.turnIdx + 1) % state.players.length;
@@ -1053,7 +1053,7 @@ document.addEventListener('DOMContentLoaded', () => {
         id: 'mem-2',
         filename: 'IMG_20140719_162044.jpg',
         title: 'Cobán Highland Roadtrip',
-        caption: 'EXIF stripped by messaging app—recovered via filename regex.',
+        caption: 'EXIF stripped by messaging app, recovered via filename regex.',
         tier: 'Tier 2 · Filename Regex (IMG_YYYYMMDD)',
         dateIso: '2014-07-19',
         year: 2014,

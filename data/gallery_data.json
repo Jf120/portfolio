@@ -189,9 +189,9 @@
         "fallback_path": "./assets/no_image.png"
       },
       {
-        "title": "Floatingman",
+        "title": "Floating Man",
         "filename": "floatingMan.jpg",
-        "alt": "Floatingman - moab",
+        "alt": "Floating Man - moab",
         "image_path": "./assets/wallpapers/moab/floatingMan-min.jpg",
         "download_path": "./assets/wallpapers/moab/floatingMan.jpg",
         "fallback_path": "./assets/no_image.png"
@@ -213,17 +213,17 @@
         "fallback_path": "./assets/no_image.png"
       },
       {
-        "title": "Takemegosh",
+        "title": "Take Me Gosh",
         "filename": "takeMeGosh.jpg",
-        "alt": "Takemegosh - moab",
+        "alt": "Take Me Gosh - moab",
         "image_path": "./assets/wallpapers/moab/takeMeGosh-min.jpg",
         "download_path": "./assets/wallpapers/moab/takeMeGosh.jpg",
         "fallback_path": "./assets/no_image.png"
       },
       {
-        "title": "Timothygreen",
+        "title": "Timothy Green",
         "filename": "timothyGreen.jpg",
-        "alt": "Timothygreen - moab",
+        "alt": "Timothy Green - moab",
         "image_path": "./assets/wallpapers/moab/timothyGreen-min.jpg",
         "download_path": "./assets/wallpapers/moab/timothyGreen.jpg",
         "fallback_path": "./assets/no_image.png"

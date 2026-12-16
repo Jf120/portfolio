@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Chapter 2 Case Study for JMF Survey v2 — ground-up refactor from PHP 8.1 / MongoDB to TypeScript, React 19, Next.js 15, Supabase PostgreSQL, Drizzle ORM, and Vercel.">
-  <meta name="keywords" content="JMF Asesores, JMF Survey v2, Next.js 15, React 19, TypeScript, Supabase, PostgreSQL, Drizzle ORM, Vercel Workflow, Meta WhatsApp Cloud API, Case Study, Jorge Flores">
-  <title>JMF Survey v2 Refactor Case Study | jafc.portfolio() — Jorge Flores</title>
+  <meta name="description" content="Chapter 2 Case Study for JMF Survey v2 by Jorge Flores Hammond: ground-up refactor from PHP 8.1 and MongoDB to TypeScript, React 19, Next.js 15, Supabase PostgreSQL, Drizzle ORM, and Vercel.">
+  <meta name="keywords" content="JMF Asesores, JMF Survey v2, Next.js 15, React 19, TypeScript, Supabase, PostgreSQL, Drizzle ORM, Vercel Workflow, Meta WhatsApp Cloud API, Case Study, Jorge Flores Hammond">
+  <title>JMF Survey v2 Refactor Case Study | jafc.portfolio() | Jorge Flores Hammond</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
   <script src="./js/theme.js"></script>
   <script src="./js/jargon-toggle.js"></script>
@@ -36,17 +36,19 @@
           <h1>JMF Survey v2</h1>
 
           <p class="page-hero-lead" data-jargon-view="off">
-            After the old PHP and MongoDB database was lost—and setting up each new client company still
-            took days of manual code edits—I rebuilt <strong>JMF Survey</strong> from scratch in TypeScript,
-            React, Next.js, and PostgreSQL. Client onboarding now takes minutes, spotty phone signal won't
-            drop answers, and consultants get instant daily progress emails and lighter spreadsheets.
+            The old PHP/MongoDB database got lost. On top of that, setting up each new client still took
+            days of hand-coding custom pages. So in December 2026 I rebuilt <strong>JMF Survey</strong> from
+            scratch in TypeScript, React, Next.js, and PostgreSQL (currently in staging for a January 2027
+            logistics rollout). New company setups now take minutes in a visual studio. Spotty phone signal
+            won't wipe answers, and consultants get daily progress emails plus way lighter spreadsheets.
           </p>
 
           <p class="page-hero-lead" data-jargon-view="on">
             A ground-up architectural refactor of <strong>JMF Asesores'</strong> multi-tenant Social Network
-            Analysis (SNA) platform—moving from ~5,300 lines of untyped PHP 8.1 and a lost MongoDB database
+            Analysis (SNA) platform, moving from ~5,300 lines of untyped PHP 8.1 and a lost MongoDB database
             to <strong>TypeScript, React 19, Next.js 15, Supabase PostgreSQL + Drizzle ORM, and Vercel</strong>.
-            Built to onboard enterprise logistics rollouts in minutes and handle ~4,000+ concurrent respondents.
+            Started in Dec 2026 and currently in staging for a Jan 2027 enterprise logistics rollout
+            (4,000-employee rollouts, ~1,500–2,000+ concurrent peak).
           </p>
 
           <jargon-toggle></jargon-toggle>
@@ -80,7 +82,7 @@
             </div>
             <div class="facts-row">
               <dt>Big upgrade</dt>
-              <dd>Offline-safe phone saving &amp; 99.875% lighter exports</dd>
+              <dd>Offline-safe phone saving &amp; 99.875% lighter exports (at 4K scale)</dd>
             </div>
           </dl>
 
@@ -103,15 +105,15 @@
             </div>
             <div class="facts-row">
               <dt>Client</dt>
-              <dd>JMF Asesores (Enterprise Rollout)</dd>
+              <dd>JMF Asesores (Anonymous Logistics Client)</dd>
             </div>
             <div class="facts-row">
               <dt>Timeline</dt>
-              <dd>v2 Refactor · Jan 2027 Launch</dd>
+              <dd>Dec 2026 – Present (Staging for Jan 2027)</dd>
             </div>
             <div class="facts-row">
               <dt>Scale Target</dt>
-              <dd>~4,000+ Concurrent Respondents</dd>
+              <dd>4,000 Rollout · ~1,500–2,000+ Peak</dd>
             </div>
           </dl>
 
@@ -148,9 +150,9 @@
             <h3>A Lost Database &amp; Developer-Blocked Onboarding</h3>
             <p>
               The v1 PHP app worked under heavy traffic, but it ran on an undocumented MongoDB setup that was
-              eventually lost, and onboarding every new client company meant hand-coding custom welcome pages
-              and redeploying servers. Worse, re-uploading an updated employee spreadsheet could wipe finished
-              answers, and spotty cellular signal on delivery routes still caused lost progress.
+              eventually lost. Onboarding every new client also meant hand-coding welcome pages and
+              redeploying servers. Worse, re-uploading an employee spreadsheet could wipe finished answers,
+              and spotty cellular signal on delivery routes still dropped progress.
             </p>
           </article>
 
@@ -158,11 +160,11 @@
             <span class="pillar-index">02 // SELF-SERVE STUDIO &amp; OFFLINE UX</span>
             <h3>Visual Client Setup &amp; Automatic Photo Matching</h3>
             <p>
-              I replaced manual coding with a split-screen Welcome Studio where consultants upload a logo,
-              pick colors, set login rules (like National ID + birthday for staff without work emails), and
-              preview the live survey immediately. A smart photo matcher automatically pairs folders of
-              messily named employee headshots to spreadsheets, while the survey app caches the directory
-              right in the browser and auto-retries saves whenever cell service returns.
+              I replaced manual coding with a split-screen Welcome Studio. Consultants upload a logo, pick
+              colors, set login rules (like National ID + birthday), and preview the live survey right away.
+              A smart photo matcher pairs folders of messy employee headshots to spreadsheets automatically.
+              Meanwhile, the survey caches the directory in your browser and auto-retries saves when cell
+              service returns.
             </p>
           </article>
 
@@ -170,11 +172,10 @@
             <span class="pillar-index">03 // PRAGMATIC AI ENGINEERING</span>
             <h3>Using AI as an Audit Partner, Not an Autopilot</h3>
             <p>
-              Instead of blindly prompting new screens, I used AI to forensically audit all ~5,300 lines
-              of old PHP, map out the lost database structure, stress-test architecture trade-offs, and
-              speed up boilerplate and automated tests. Human judgment stayed in charge of security rules,
-              real-world mobile network limits, and practical calls like dropping Twilio to talk directly to
-              Meta's WhatsApp API.
+              Instead of blindly prompting screens, I used AI to audit all ~5,300 lines of old PHP. That
+              mapped out the lost database, stress-tested trade-offs, and sped up boilerplate and unit tests.
+              I stayed in charge of security rules and mobile network limits. That's also why I dropped Twilio
+              to talk directly to Meta's WhatsApp API.
             </p>
           </article>
 
@@ -182,10 +183,10 @@
             <span class="pillar-index">04 // WHAT CAME OUT OF IT</span>
             <h3>Minutes to Launch, Lighter Exports, Daily Visibility</h3>
             <p>
-              Setting up a new enterprise rollout dropped from days of developer work to minutes in the
-              browser. Consultants now get an automated daily summary email showing response velocity and
-              any invalid WhatsApp numbers to follow up on, plus a sparse edge-list export that cuts
-              spreadsheet size by 99.875% at 4,000-employee scale.
+              Setting up a new rollout dropped from days of developer work to minutes in the browser.
+              Consultants now get a daily summary email with response speed and any invalid WhatsApp numbers.
+              At 4,000-employee scale, the sparse edge-list export also cuts cell count by 99.875% (80,000
+              edge rows instead of 64 million matrix cells).
             </p>
           </article>
         </div>
@@ -216,7 +217,7 @@
           <article class="nb-card kpi-card">
             <span class="eyebrow">Sparse Graph Export</span>
             <span class="kpi-value">99.875%</span>
-            <p>Cell reduction via <em>O(5N)</em> edge-list CSV (64M dense cells → 80K edges at <em>N</em> = 4,000).</p>
+            <p>Modeled cell reduction via <em>O(5N)</em> edge-list CSV at 4,000-employee scale (64M dense cells → 80K edge rows).</p>
           </article>
 
           <article class="nb-card kpi-card">
@@ -327,7 +328,7 @@
         <div class="section-header">
           <div class="section-header-copy">
             <span class="eyebrow">02 // Pragmatic AI Engineering</span>
-            <h2 id="ai-heading">Using AI to Accelerate &amp; Elevate Product Engineering</h2>
+            <h2 id="ai-heading">Using AI to Speed Up &amp; Sharpen Engineering</h2>
           </div>
           <span class="nb-tag nb-tag--amber">Human Judgment First</span>
         </div>
@@ -337,9 +338,9 @@
             <span class="pillar-index">01 // FORENSIC LEGACY AUDIT</span>
             <h3>Reconstructing a Lost Database from ~5,300 Lines of PHP</h3>
             <p>
-              Because the legacy MongoDB database was lost and undocumented, AI was used systematically to
-              audit every PHP controller, query, and HTML view—surfacing implicit collections, hidden field
-              shapes, and critical bugs that manual skimming would miss: a full-roster PII/token leak in
+              Because the legacy MongoDB database was lost and undocumented, I used AI to systematically
+              audit every PHP controller, query, and HTML view. That surfaced implicit collections, hidden
+              field shapes, and critical bugs manual skimming would miss: a full-roster PII/token leak in
               <code>/get_all_employees</code>, destructive Excel re-uploads resetting completion flags, and
               missing server-side validation on pick counts and campaign expiration.
             </p>
@@ -349,11 +350,11 @@
             <span class="pillar-index">02 // TRADE-OFF STRESS-TESTING</span>
             <h3>Validating Scale &amp; Cost Decisions Before Writing Code</h3>
             <p>
-              Used AI as an architectural sounding board to stress-test constraints at 4,000-user spikes:
-              benchmarking Drizzle ORM vs. Prisma serverless cold starts on Supavisor transaction pooling,
-              deciding when to keep dense <em>N × N</em> <code>.xlsx</code> generation in an async Vercel
-              Workflow vs. introducing an <em>O(5N)</em> sparse edge-list CSV (64M → 80K cells), and verifying
-              sliding-window rate limits with Upstash Redis.
+              I used AI as an architectural sounding board to stress-test constraints at 1,500–2,000+
+              concurrent user spikes: benchmarking Drizzle ORM vs. Prisma serverless cold starts on
+              Supavisor transaction pooling, deciding when to keep dense <em>N × N</em> <code>.xlsx</code>
+              generation in an async Vercel Workflow vs. introducing an <em>O(5N)</em> sparse edge-list CSV
+              (64M → 80K cells at 4,000 employees), and verifying sliding-window rate limits with Upstash Redis.
             </p>
           </article>
 
@@ -361,9 +362,9 @@
             <span class="pillar-index">03 // VELOCITY &amp; COVERAGE</span>
             <h3>Faster TypeScript, Drizzle &amp; Vitest Rigor</h3>
             <p>
-              Once the 14-table PostgreSQL schema and API contracts were locked, AI accelerated scaffolding
-              across strict TypeScript route handlers, Zod schemas, Drizzle migrations, and a comprehensive
-              <strong>Vitest</strong> unit test suite—covering Unicode NFD search, ambiguous photo matching,
+              Once the 14-table PostgreSQL schema and API contracts were locked, AI sped up scaffolding
+              across strict TypeScript route handlers, Zod schemas, Drizzle migrations, and a
+              <strong>Vitest</strong> unit test suite covering Unicode NFD search, ambiguous photo matching,
               E.164 phone parsing, CSV formula-injection neutralization (<code>=</code>, <code>+</code>,
               <code>-</code>, <code>@</code>), matrix export shaping, and AES-256-GCM token cryptography.
             </p>
@@ -373,11 +374,11 @@
             <span class="pillar-index">04 // HUMAN OWNERSHIP</span>
             <h3>Client Constraints &amp; Security Stayed Engineer-Owned</h3>
             <p>
-              AI didn't make the product calls—real-world client constraints did. Knowing field staff answer on
+              AI didn't make the product calls (real-world client constraints did). Knowing field staff answer on
               spotty mobile networks drove the <code>idb-keyval</code> IndexedDB cache + <code>online</code>
               auto-retry queue. Knowing early Twilio prototypes added SDK bloat and cost led directly to
               migrating onto <strong>Meta's WhatsApp Cloud API v21.0</strong> with timing-safe webhook
-              signatures, and all security invariants were enforced directly in PostgreSQL and reviewed line by line.
+              signatures, and I enforced all security invariants directly in PostgreSQL and reviewed them line by line.
             </p>
           </article>
         </div>
@@ -437,9 +438,9 @@
 });</code></pre>
             </aside>
             <p>
-              <strong>Why it was written this way:</strong> Locking the participant row with <code>FOR UPDATE</code>
+              <strong>Why I built it this way:</strong> Locking the participant row with <code>FOR UPDATE</code>
               prevents race conditions when a respondent double-taps on a slow cellular connection or when the
-              offline retry queue replays a request that actually succeeded—returning <code>already_completed</code>
+              offline retry queue replays a request that actually succeeded, returning <code>already_completed</code>
               cleanly instead of throwing a 500 or corrupting weighted graph edges.
             </p>
           </article>
@@ -479,7 +480,7 @@
 }</code></pre>
             </aside>
             <p>
-              <strong>Why it was written this way:</strong> Latin American rosters mix accented characters
+              <strong>Why I built it this way:</strong> Latin American rosters mix accented characters
               (<code>José</code>, <code>María</code>, <code>Región</code>), underscores in photo filenames, and
               compound names (<code>Juan Carlos Pérez López</code> vs. <code>Juan_Perez.jpg</code>). Normalizing
               NFD diacritics and falling back to multi-word subset matching powers both zero-DB-query IndexedDB
@@ -560,7 +561,7 @@
               </aside>
             </div>
             <p>
-              <strong>Why it was written this way:</strong> Sending 4,000 WhatsApp templates inside a single HTTP
+              <strong>Why I built it this way:</strong> Sending 4,000 WhatsApp templates inside a single HTTP
               route would time out serverless functions and hit Meta rate limits. Separating durable orchestration
               (<code>"use workflow"</code>) from Node.js API steps makes blasts crash-safe and auditable, while
               <code>crypto.timingSafeEqual</code> verifies delivery callbacks (<code>sent</code>, <code>delivered</code>,
@@ -635,7 +636,7 @@
             <h3>Resilience Matters in Enterprise Apps</h3>
             <p>
               Caching directories in IndexedDB and decoupling draft persistence from final atomic submission
-              turns spotty logistics-route coverage into a seamless background retry.
+              turns spotty logistics-route coverage into a quiet background retry.
             </p>
           </article>
 

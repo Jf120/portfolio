@@ -263,7 +263,7 @@
                   <span class="brand-text">jafc.portfolio()</span>
                 </a>
                 <p>
-                  Jorge Flores (Ensign College '27). Software engineer in Salt Lake City who builds things for work, family, and fun.
+                  Jorge Flores Hammond (Ensign College '27). Software engineer in Salt Lake City who builds things for work, family, and fun.
                 </p>
               </div>
 
@@ -289,7 +289,7 @@
             </div>
 
             <div class="footer-bottom">
-              <span>© ${displayYear} Jorge Flores (jafc120). Plain HTML, CSS, and JS.</span>
+              <span>© ${displayYear} Jorge Flores Hammond (jafc120). Plain HTML, CSS, and JS.</span>
               <div class="footer-bottom-actions">
                 <button
                   type="button"

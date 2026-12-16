@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal Case Study: Family Captions — a collaborative mobile-first reunion web app built with React 18, Express 4, node:sqlite WAL, Sharp, and Apple Photos bridging across 20,000+ photos.">
-  <meta name="keywords" content="Family Captions, Case Study, React 18, Node.js, node:sqlite, Sharp, osxphotos, Neo-Brutalism, Genealogy, Jorge Flores">
-  <title>Family Captions Case Study | jafc.portfolio() — Jorge Flores</title>
+  <meta name="description" content="Case Study 04: Family Captions by Jorge Flores Hammond. Collaborative mobile-first reunion photo app built with React 18, Express 4, node:sqlite WAL, Sharp, and Apple Photos bridging across 20,000+ photos.">
+  <meta name="keywords" content="Family Captions, Case Study, React 18, Node.js, node:sqlite, Sharp, osxphotos, Neo-Brutalism, Genealogy, Jorge Flores Hammond">
+  <title>Family Captions Case Study | jafc.portfolio() | Jorge Flores Hammond</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
   <script src="./js/theme.js"></script>
   <script src="./js/jargon-toggle.js"></script>
@@ -33,22 +33,23 @@
             <a class="breadcrumb-link" href="./projects.html">← All Projects</a>
             <a class="breadcrumb-link" href="./projects.html?category=personal">Personal Builds</a>
           </div>
-          <span class="eyebrow">Personal Case Study 02 // Family Photo Story App</span>
+          <span class="eyebrow">Case Study 04 // Family Photo Story App</span>
           <h1>Family Captions</h1>
 
           <p class="page-hero-lead" data-jargon-view="off">
             My father-in-law <strong>Chris</strong> had thousands of old family photos. He wanted a way
-            for aunts, uncles, and grandparents to sit together at a family reunion and type in who's in
-            each picture before those stories are forgotten. I took his early prototype and made it sturdy
-            enough for <strong>20,000+ photos</strong> and every relative's phone (and fell in love with
-            this chunky high-contrast design style along the way).
+            for aunts, uncles, and grandparents to sit together at a reunion and type in who's in each
+            picture before those stories fade. I took his early prototype and made it sturdy enough for
+            <strong>20,000+ photos</strong> and every relative's phone. The reunion ended up not using it
+            (only Chris and I tested it). Still, building it shaped my whole approach to high-contrast UI.
           </p>
 
           <p class="page-hero-lead" data-jargon-view="on">
             A mobile-first collaborative web app built ahead of a family reunion to capture stories across
             <strong>20,000+ photos</strong>. I took an early prototype started by my father-in-law
-            <strong>Chris</strong> and hardened it into a multi-user React and SQLite archive with zero
-            vendor lock-in (which also inspired this whole site's <strong>Neo-Brutalist</strong> style).
+            <strong>Chris</strong> and hardened it into a multi-user React and SQLite archive (tested
+            between Chris and me, though the reunion itself didn't end up using it), which also inspired
+            this site's <strong>Neo-Brutalist</strong> style.
           </p>
 
           <jargon-toggle></jargon-toggle>
@@ -78,6 +79,10 @@
             <div class="facts-row">
               <dt>Photo count</dt>
               <dd>20,000+ family pictures</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Status</dt>
+              <dd>Tested by Chris &amp; me (no public demo yet)</dd>
             </div>
             <div class="facts-row">
               <dt>Design impact</dt>
@@ -176,12 +181,12 @@
 
           <article class="nb-card pillar-card">
             <span class="pillar-index">04 // WHAT CAME OUT OF IT</span>
-            <h3>20,000+ Photos Ready &amp; A New Favorite Design Style</h3>
+            <h3>Tested Together &amp; a New Favorite Design Style</h3>
             <p>
-              It bridged Chris's Mac photo library with everyone else's phones and Windows laptops, and
-              saved every edit with full history. Seeing how well bold, no-nonsense buttons worked for
-              my family changed how I design websites. That's the exact reason this entire portfolio looks
-              the way it does.
+              It bridged Chris's Mac photo library with phones and Windows laptops. Every edit also saved with
+              full history. Even though the reunion skipped the app and only Chris and I used it, seeing how
+              well bold buttons worked for older eyes changed how I design sites. That's why this entire
+              portfolio looks the way it does.
             </p>
           </article>
         </div>
@@ -354,7 +359,7 @@
         <div class="case-grid-2">
           <article class="nb-card pillar-card">
             <span class="pillar-index">01 // FROM PROTOTYPE TO SHIPPABLE PRODUCT</span>
-            <h3>Elevating Chris's Foundation</h3>
+            <h3>Building on Chris's Prototype</h3>
             <p>
               Chris came up with the idea, wrote the reunion brief, and built an early prototype on his
               Mac to save fading family stories. Instead of throwing his work away and starting over, I
@@ -405,7 +410,7 @@
             <span class="eyebrow">02 // System Architecture</span>
             <h2 id="architecture-heading">Temporary Work Surface &amp; Concurrent Data Layer</h2>
           </div>
-          <span class="nb-tag nb-tag--sky">GDPR-Ready Low-Cost EU VPS Spec</span>
+          <span class="nb-tag nb-tag--sky">Local-First SQLite WAL Spec</span>
         </div>
 
         <div class="arch-diagram-frame" role="region" aria-label="Temporary Work Surface architecture flow">
@@ -501,9 +506,9 @@
             <div class="timeline-content">
               <h3>Zero-Compile Portability Using Native <code>node:sqlite</code></h3>
               <p>
-                Native C++ bindings (<code>better-sqlite3</code>) failed to compile on Chris's Node v26
-                setup. Moving to Node's built-in <code>node:sqlite</code> (<code>DatabaseSync</code>)
-                with <code>WAL</code> mode removed native build steps across both macOS and Linux hosting.
+                Native C++ bindings (<code>better-sqlite3</code>) failed to compile on Chris's machine.
+                Moving to Node's built-in <code>node:sqlite</code> (<code>DatabaseSync</code>) with
+                <code>WAL</code> mode removed native build steps across both macOS and Linux environments.
               </p>
             </div>
           </article>
@@ -614,8 +619,8 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Node v26 SQLite Builds</strong></td>
-                <td>Native C++ addons failed to compile against Node v26 headers across dev machines.</td>
+                <td><strong>Native SQLite Addon Builds</strong></td>
+                <td>Native C++ addons failed to compile reliably across local dev machines.</td>
                 <td>Switched to built-in <code>node:sqlite</code> (<code>DatabaseSync</code>) with WAL concurrency so there are zero native build steps.</td>
               </tr>
               <tr>

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Case study for JMF Survey — a multi-tenant Social Network Analysis (SNA) web platform built in PHP 8.1, MongoDB, and Vanilla JavaScript supporting ~4,000 concurrent users.">
-  <meta name="keywords" content="JMF Asesores, JMF Survey, Social Network Analysis, SNA, PHP 8.1, MongoDB, Case Study, Jorge Flores">
-  <title>JMF Survey Case Study | jafc.portfolio() — Jorge Flores</title>
+  <meta name="description" content="Case study for JMF Survey v1 by Jorge Flores Hammond: a multi-tenant Social Network Analysis (SNA) web platform built in PHP 8.1, MongoDB, and Vanilla JavaScript for 4,000-employee rollouts (~1,500-2,000 concurrent users at peak).">
+  <meta name="keywords" content="JMF Asesores, JMF Survey, Social Network Analysis, SNA, PHP 8.1, MongoDB, Case Study, Jorge Flores Hammond">
+  <title>JMF Survey Case Study | jafc.portfolio() | Jorge Flores Hammond</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
   <script src="./js/theme.js"></script>
   <script src="./js/jargon-toggle.js"></script>
@@ -37,17 +37,18 @@
           <h1>JMF Survey</h1>
 
           <p class="page-hero-lead" data-jargon-view="off">
-            Ever wondered who people at a big company actually go to when they need help? I built a
-            survey website for <strong>JMF Asesores</strong> where employees pick their trusted coworkers
-            by face and name. It handled up to ~4,000 people at once and turned their picks into
-            relationship spreadsheets for consultants.
+            Before I built this app, company surveys meant handing out paper sheets to employees everywhere.
+            Then we'd collect them back, type every answer into Excel, and build giant grids by hand.
+            So in mid-2024 I built a visual survey site for <strong>JMF Asesores</strong>. Employees pick
+            coworkers by face and name. Links go out to up to 4,000 people at once (~1,500–2,000 at peak),
+            and the app exports the finished relationship grids automatically.
           </p>
 
           <p class="page-hero-lead" data-jargon-view="on">
-            A multi-tenant web platform I built from scratch for <strong>JMF Asesores</strong> to run company
-            Social Network Analysis (SNA) surveys. Thousands of employees can search and verify coworkers by
-            headshot, rank their top picks, and generate weighted <em>N × N</em> relationship matrices for the
-            consulting team.
+            A multi-tenant web platform I built from scratch for <strong>JMF Asesores</strong> in Jul–Aug 2024
+            to run company Social Network Analysis (SNA) surveys. Employees search and verify coworkers by
+            headshot, rank their top picks, and generate weighted <em>N × N</em> relationship matrices
+            automatically across client rollouts up to 4,000 employees (~1,500–2,000 concurrent users at peak).
           </p>
 
           <jargon-toggle></jargon-toggle>
@@ -77,12 +78,12 @@
               <dd>JMF Asesores &amp; 15+ client companies</dd>
             </div>
             <div class="facts-row">
-              <dt>Biggest test</dt>
-              <dd>~4,000 people taking it at once</dd>
+              <dt>Biggest rollout</dt>
+              <dd>4,000 employees (~1,500–2,000 at peak)</dd>
             </div>
             <div class="facts-row">
-              <dt>Result</dt>
-              <dd>3x faster collection, 30% less report prep</dd>
+              <dt>What changed</dt>
+              <dd>Replaced paper handouts &amp; manual Excel matrices</dd>
             </div>
           </dl>
 
@@ -100,7 +101,7 @@
           <dl class="facts-list">
             <div class="facts-row">
               <dt>Role</dt>
-              <dd>Lead Full-Stack Programmer</dd>
+              <dd>Full-Stack Programmer</dd>
             </div>
             <div class="facts-row">
               <dt>Client</dt>
@@ -108,11 +109,11 @@
             </div>
             <div class="facts-row">
               <dt>Timeline</dt>
-              <dd>Jan 2023 – Aug 2024 (FT) · Aug 2024 – Mar 2026</dd>
+              <dd>Jul – Aug 2024 (v1 Build) · Sep 2024 – Dec 2026 (Contract)</dd>
             </div>
             <div class="facts-row">
               <dt>Peak Scale</dt>
-              <dd>~4,000 Concurrent Users</dd>
+              <dd>4,000 Rollout · ~1,500–2,000 Concurrent</dd>
             </div>
           </dl>
 
@@ -142,9 +143,9 @@
               Rebuilt from PHP &amp; MongoDB to TypeScript, React 19, Next.js 15, Supabase PostgreSQL &amp; Vercel
             </h2>
             <p style="font-size: var(--text-sm); margin-top: 0.3rem;">
-              After the legacy database was lost, I forensically audited ~5,300 lines of PHP and architected
+              After the legacy database was lost, I audited ~5,300 lines of PHP in December 2026 and rebuilt
               JMF Survey v2 with a 14-table relational schema, live client onboarding studio, offline IndexedDB
-              sync, and direct Meta WhatsApp batching.
+              sync, and direct Meta WhatsApp batching (currently in staging for Jan 2027).
             </p>
           </div>
           <a class="btn btn-surface" href="./jmf-survey-v2.html">Read Chapter 2: v2 Refactor →</a>
@@ -187,20 +188,21 @@
             <span class="pillar-index">03 // HOW IT WORKS</span>
             <h3>Fast Search on Your Phone, One Save at the End</h3>
             <p>
-              Sometimes 4,000 employees open the survey in the same company meeting. To keep the server
-              from crashing, your browser loads the directory once and lets you search right on your
-              device (even without typing Spanish accents). Your picks save on your phone as you go, so
-              bad cell signal won't wipe your progress.
+              Sometimes 1,500 to 2,000 employees open the survey in the same company meeting (out of a
+              4,000-person rollout). To keep the server from crashing, your browser loads the directory once.
+              You search right on your phone, even without typing Spanish accents. Your picks also save
+              locally as you go, so bad cell signal won't wipe your progress.
             </p>
           </article>
 
           <article class="nb-card pillar-card">
             <span class="pillar-index">04 // WHAT CAME OUT OF IT</span>
-            <h3>Thousands of Responses Without Crashing</h3>
+            <h3>From Paper Handouts to Instant Links &amp; Auto-Grids</h3>
             <p>
-              We launched this across logistics, farming, microfinance, and city government teams. It ran
-              smoothly for ~4,000 people at once. It also sped up survey collection by 300% and cut
-              spreadsheet prep time by 30% across 15+ clients.
+              Before v1, the team had to hand out paper forms to employees wherever they worked. They'd
+              collect every sheet back, type answers into Excel, and build the matrix by hand. After
+              launching across logistics, farming, microfinance, and city teams (15+ clients, up to 4,000
+              employees each), we can send every link at once and export finished matrices with one click.
             </p>
           </article>
         </div>
@@ -223,9 +225,9 @@
       <div class="container">
         <div class="kpi-grid">
           <article class="nb-card nb-card--amber kpi-card">
-            <span class="eyebrow">Concurrency</span>
-            <span class="kpi-value">~4,000</span>
-            <p>Simultaneous respondents handled during company and municipal launches.</p>
+            <span class="eyebrow">Rollout &amp; Peak</span>
+            <span class="kpi-value">4,000 / 2K</span>
+            <p>Up to 4,000 employees per rollout, with ~1,500–2,000 hitting the server concurrently at peak.</p>
           </article>
 
           <article class="nb-card kpi-card">
@@ -511,7 +513,7 @@
         <div class="section-header">
           <div class="section-header-copy">
             <span class="eyebrow">03 // Performance Engineering</span>
-            <h2 id="scale-heading">How It Scaled to ~4,000 Concurrent Users</h2>
+            <h2 id="scale-heading">How It Handled 4,000-Employee Rollouts (~2,000 Concurrent Peak)</h2>
           </div>
         </div>
 
@@ -656,8 +658,8 @@
             <tbody>
               <tr>
                 <td><strong>1. Core Platform &amp; Genesis</strong></td>
-                <td><code>Aug – Sep 2024</code></td>
-                <td>Built custom PHP MVC backend, MongoDB multi-tenant isolation, token links, chunked roster uploads, browser search &amp; pagination, and initial <em>N × N</em> matrix exports.</td>
+                <td><code>Jul – Aug 2024</code></td>
+                <td>Built custom PHP MVC backend, MongoDB multi-tenant isolation, token links, chunked roster uploads, browser search &amp; pagination, and automated <em>N × N</em> matrix exports for JMF's largest client to date (replacing paper forms and manual Excel entry).</td>
               </tr>
               <tr>
                 <td><strong>2. Dynamic Multi-Client Support</strong></td>
@@ -672,7 +674,7 @@
               <tr>
                 <td><strong>4. Enterprise Scale Rollout</strong></td>
                 <td><code>Feb – Mar 2026</code></td>
-                <td>Replaced SMS links with National ID sign-in, added open-ended questions, branch (<em>sucursal</em>) search &amp; reporting, bulk lifecycle controls, and batch <code>fromArray()</code> matrix exports for ~4,000 concurrent users.</td>
+                <td>Replaced SMS links with National ID sign-in, added open-ended questions, branch (<em>sucursal</em>) search &amp; reporting, bulk lifecycle controls, and batch <code>fromArray()</code> matrix exports for 4,000-employee rollouts (~1,500–2,000 concurrent peak).</td>
               </tr>
             </tbody>
           </table>
@@ -703,7 +705,7 @@
             <h3>Zero Binary Traffic on PHP Workers</h3>
             <p>
               Pre-shrinking headshots to 300×320 JPEGs and serving them straight from AWS S3 kept PHP
-              and Apache threads focused strictly on small JSON payloads during ~4,000-user launches.
+              and Apache threads focused strictly on small JSON payloads during 1,500–2,000 concurrent user spikes.
             </p>
           </article>
         </div>
@@ -718,7 +720,8 @@
             <h2>Read Chapter 2 (the TypeScript / Next.js / Supabase v2 refactor)</h2>
             <p style="margin-top: 0.75rem;">
               See how I rebuilt JMF Survey from PHP and MongoDB into TypeScript, React 19, Next.js 15,
-              Supabase PostgreSQL, and Vercel—or check out BeeNight, MLPP, and my full resume.
+              Supabase PostgreSQL, and Vercel (currently in staging for Jan 2027), or check out BeeNight,
+              MLPP, and my full resume.
             </p>
           </div>
           <div class="cta-actions">

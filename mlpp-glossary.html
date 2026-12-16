@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Case Study: Mayan Language Preservation Project (mayanlanguages.wiki) - Fall 2026 Web Development Internship covering Drupal 10 + Solo Theme architecture, a public Interactive Anatomical Model (32 body parts, 50 SVG hotspots), SQL-backed Views analytics across 13 languages and 11,725 records, hook_entity_presave + VBO auditing, and tokenized relational CSS.">
-  <meta name="keywords" content="MLPP, Mayan Language Preservation Project, mayanlanguages.wiki, Drupal 10, Solo Theme, Views, Views Bulk Operations, Entity Reference, Asset Injector, hook_entity_presave, PHP, Twig, SVG, CSS :has(), Jorge Flores">
-  <title>MLPP Case Study | mayanlanguages.wiki | jafc.portfolio() - Jorge Flores</title>
+  <meta name="description" content="Case Study: Mayan Language Preservation Project (mayanlanguages.wiki) by Jorge Flores Hammond. Fall 2026 Web Development Internship covering Drupal 10 + Solo Theme architecture, a public Interactive Anatomical Model (32 body parts, 50 SVG hotspots, 9 languages translated so far), SQL-backed Views analytics across 13 languages and 11,725 records, hook_entity_presave + VBO auditing, and tokenized relational CSS.">
+  <meta name="keywords" content="MLPP, Mayan Language Preservation Project, mayanlanguages.wiki, Drupal 10, Solo Theme, Views, Views Bulk Operations, Entity Reference, Asset Injector, hook_entity_presave, PHP, Twig, SVG, CSS :has(), Jorge Flores Hammond">
+  <title>MLPP Case Study | mayanlanguages.wiki | jafc.portfolio() | Jorge Flores Hammond</title>
   <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
   <script src="./js/theme.js"></script>
   <script src="./js/jargon-toggle.js"></script>
@@ -318,8 +318,9 @@
         <p style="margin-bottom: var(--space-4); max-width: 72ch;">
           This embedded sandbox is a decoupled <strong>English &amp; Español teaser</strong> (29 body
           landmarks with live glossary audio) built so you can test the interactive stage right here. The
-          full <strong>9-language production version</strong> (including Kʼicheʼ, Qʼeqchiʼ, Kaqchikel, Mam,
-          Qʼanjobʼal, Akateko, and Chuj) is live at
+          full <strong>9-language production version</strong> (9 of the site's 13 languages have body-part
+          translations live so far, including Kʼicheʼ, Qʼeqchiʼ, Kaqchikel, Mam, Qʼanjobʼal, Akateko,
+          and Chuj) is live at
           <a href="https://mayanlanguages.wiki/anatomical-model" target="_blank" rel="noopener noreferrer">mayanlanguages.wiki/anatomical-model</a>.
         </p>
 
@@ -459,7 +460,7 @@
             <h3>Zero-Duplication Modeling via <code>field_word</code></h3>
             <p>
               Previously, anatomical vocabulary lived in disconnected fields on its own content type, risking
-              drift from the main glossary across 29+ legacy landmarks and 13 languages. By pointing
+              drift from the main glossary across 32 body parts and 13 languages. By pointing
               <code>Anatomical Model Body Parts</code> to canonical <code>Word</code> entities through an Entity
               Reference (<code>field_word</code>) with a required Views relationship and language filters, every
               body part pulls headwords, definitions, examples, images, and audio straight from the canonical glossary.
@@ -879,7 +880,7 @@
               <p style="margin-top: 0.45rem;">
                 <strong>The Problem:</strong> The legacy tool (<code>Anatomical/old_model.js</code>) queried an
                 authenticated internal <code>/jsonapi</code> endpoint that anonymous visitors couldn't reach, and
-                stored body-part text separately from the main glossary across 29+ landmarks and 13+ languages.<br>
+                stored body-part text separately from the main glossary across 32 body parts and 13 languages.<br>
                 <strong>What I Changed:</strong> Connected <code>Anatomical Model Body Parts</code> nodes to
                 canonical <code>Word</code> entities via <code>field_word</code> and moved data delivery to a
                 public, server-rendered Drupal View (<code>anatomical_model</code>) hydrated into an in-memory
@@ -985,7 +986,7 @@
             <span class="pillar-index">OUTCOME 02 // SINGLE SOURCE OF TRUTH</span>
             <h3>Unified 32 Body Parts &amp; 50 Hotspots Across 13 Languages</h3>
             <p>
-              Replaced disconnected anatomical text fields (covering all 29+ legacy landmarks) with direct
+              Replaced disconnected anatomical text fields (covering all 32 body parts) with direct
               <code>field_word</code> references to canonical <code>Word</code> entries, eliminating drift across
               all 13 languages.
             </p>
@@ -1002,10 +1003,10 @@
 
           <article class="nb-card pillar-card">
             <span class="pillar-index">OUTCOME 04 // MAINTAINABLE FRONTEND</span>
-            <h3>Tokenized Styles &amp; 7-Language Editorial Templates</h3>
+            <h3>Tokenized, Scoped Styles Across 12+ Views</h3>
             <p>
-              Consolidated ad-hoc overrides into <code>variables.css</code> and scoped Asset Injector modules with
-              7-language editorial templates, letting linguistic moderators focus on language preservation instead of
+              Consolidated ad-hoc overrides into <code>variables.css</code> and View-scoped Asset Injector
+              stylesheets so linguistic moderators can focus on language preservation instead of fighting
               layout regressions.
             </p>
           </article>
