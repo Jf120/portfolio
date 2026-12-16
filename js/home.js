@@ -25,6 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
               ? 'Read Case Study →'
               : 'Inspect Project →';
 
+            const v2StudyBtn = project.v2_case_study_url
+              ? `<a class="btn btn-sm btn-secondary" href="${escapeHtml(project.v2_case_study_url)}">${escapeHtml(
+                  project.v2_case_study_label || 'Chapter 2: v2 →'
+                )}</a>`
+              : '';
+
             const secondaryLiveBtn =
               project.live_url && project.live_url.startsWith('http')
                 ? `<a class="btn btn-sm btn-surface" href="${escapeHtml(
@@ -56,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   >
                     ${primaryLabel}
                   </a>
+                  ${v2StudyBtn}
                   ${secondaryLiveBtn}
                   ${!secondaryLiveBtn ? demoTag : ''}
                 </div>

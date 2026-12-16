@@ -13,6 +13,7 @@
   const PROJECT_SLUGS = new Set([
     'projects',
     'jmf-survey',
+    'jmf-survey-v2',
     'beenight',
     'mlpp-glossary',
     'eliza-playbill',

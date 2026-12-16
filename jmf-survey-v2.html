@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chapter 2 Case Study for JMF Survey v2 — ground-up refactor from PHP 8.1 / MongoDB to TypeScript, React 19, Next.js 15, Supabase PostgreSQL, Drizzle ORM, and Vercel.">
+  <meta name="keywords" content="JMF Asesores, JMF Survey v2, Next.js 15, React 19, TypeScript, Supabase, PostgreSQL, Drizzle ORM, Vercel Workflow, Meta WhatsApp Cloud API, Case Study, Jorge Flores">
+  <title>JMF Survey v2 Refactor Case Study | jafc.portfolio() — Jorge Flores</title>
+  <link rel="icon" type="image/x-icon" href="./assets/pixeled_phone.ico">
+  <script src="./js/theme.js"></script>
+  <script src="./js/jargon-toggle.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/pages.css">
+  <link rel="stylesheet" href="./css/cut-the-crap.css">
+  <script defer src="./js/utils.js"></script>
+  <script defer src="./js/components.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <app-navbar></app-navbar>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-grid">
+        <div class="page-hero-copy">
+          <div class="breadcrumb-row">
+            <a class="breadcrumb-link" href="./projects.html">← All Projects</a>
+            <a class="breadcrumb-link" href="./jmf-survey.html">← Chapter 1: JMF Survey v1</a>
+          </div>
+          <span class="eyebrow">Case Study 01B // Chapter 2 · Ground-Up v2 Refactor</span>
+          <h1>JMF Survey v2</h1>
+
+          <p class="page-hero-lead" data-jargon-view="off">
+            After the old PHP and MongoDB database was lost—and setting up each new client company still
+            took days of manual code edits—I rebuilt <strong>JMF Survey</strong> from scratch in TypeScript,
+            React, Next.js, and PostgreSQL. Client onboarding now takes minutes, spotty phone signal won't
+            drop answers, and consultants get instant daily progress emails and lighter spreadsheets.
+          </p>
+
+          <p class="page-hero-lead" data-jargon-view="on">
+            A ground-up architectural refactor of <strong>JMF Asesores'</strong> multi-tenant Social Network
+            Analysis (SNA) platform—moving from ~5,300 lines of untyped PHP 8.1 and a lost MongoDB database
+            to <strong>TypeScript, React 19, Next.js 15, Supabase PostgreSQL + Drizzle ORM, and Vercel</strong>.
+            Built to onboard enterprise logistics rollouts in minutes and handle ~4,000+ concurrent respondents.
+          </p>
+
+          <jargon-toggle></jargon-toggle>
+
+          <div class="hero-cta-group">
+            <a class="btn btn-primary" href="./jmf-survey.html#jmf-mini-app">← Chapter 1 &amp; Live Mini-App</a>
+            <a class="btn btn-surface" href="#architecture" data-jargon-view="on">System Architecture ↓</a>
+            <a class="btn btn-surface" href="#ai-workflow" data-jargon-view="on">AI-Assisted Engineering ↓</a>
+            <a class="btn btn-surface" href="#code-highlights" data-jargon-view="on">Code Highlights ↓</a>
+          </div>
+        </div>
+
+        <aside class="nb-card profile-facts-card" data-jargon-view="off" aria-label="JMF Survey v2 plain-English summary">
+          <div class="collection-preview-meta">
+            <span class="nb-tag nb-tag--amber">PLAIN_ENGLISH.SUMMARY</span>
+            <span class="eyebrow">Chapter 2 // Rebuild</span>
+          </div>
+
+          <dl class="facts-list">
+            <div class="facts-row">
+              <dt>What changed</dt>
+              <dd>Full rewrite from PHP/MongoDB to TypeScript/PostgreSQL</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Who it's for</dt>
+              <dd>JMF Asesores &amp; enterprise rollouts</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Setup speed</dt>
+              <dd>Days of code edits → minutes in a visual studio</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Big upgrade</dt>
+              <dd>Offline-safe phone saving &amp; 99.875% lighter exports</dd>
+            </div>
+          </dl>
+
+          <p style="font-size: var(--text-sm);">
+            Want to play with the interactive peer-selector and live relationship grid? Head back to
+            <a href="./jmf-survey.html#jmf-mini-app">Chapter 1's embedded demo</a>.
+          </p>
+        </aside>
+
+        <aside class="nb-card profile-facts-card" data-jargon-view="on" aria-label="v2 Case study specifications">
+          <div class="collection-preview-meta">
+            <span class="nb-tag nb-tag--amber">CASE_STUDY_V2.SPEC</span>
+            <span class="eyebrow">Private Client Codebase</span>
+          </div>
+
+          <dl class="facts-list">
+            <div class="facts-row">
+              <dt>Role</dt>
+              <dd>Sole Full-Stack Engineer &amp; Architect</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Client</dt>
+              <dd>JMF Asesores (Enterprise Rollout)</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Timeline</dt>
+              <dd>v2 Refactor · Jan 2027 Launch</dd>
+            </div>
+            <div class="facts-row">
+              <dt>Scale Target</dt>
+              <dd>~4,000+ Concurrent Respondents</dd>
+            </div>
+          </dl>
+
+          <div>
+            <span class="eyebrow" style="display: block; margin-bottom: 0.5rem;">v2 Stack</span>
+            <ul class="tag-list">
+              <li class="nb-tag nb-tag--sky">Next.js 15</li>
+              <li class="nb-tag nb-tag--amber">React 19 + TS</li>
+              <li class="nb-tag">Supabase PostgreSQL</li>
+              <li class="nb-tag">Drizzle ORM</li>
+              <li class="nb-tag">Vercel Workflow</li>
+              <li class="nb-tag">AWS S3 + Sharp</li>
+              <li class="nb-tag">Meta WhatsApp v21</li>
+              <li class="nb-tag">Resend</li>
+              <li class="nb-tag">Vitest</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" data-jargon-view="off" aria-labelledby="v2-plain-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">Plain English // Chapter 2</span>
+            <h2 id="v2-plain-heading">Why We Rebuilt JMF Survey From the Ground Up</h2>
+          </div>
+        </div>
+
+        <div class="case-grid-2">
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">01 // WHY REBUILD IT</span>
+            <h3>A Lost Database &amp; Developer-Blocked Onboarding</h3>
+            <p>
+              The v1 PHP app worked under heavy traffic, but it ran on an undocumented MongoDB setup that was
+              eventually lost, and onboarding every new client company meant hand-coding custom welcome pages
+              and redeploying servers. Worse, re-uploading an updated employee spreadsheet could wipe finished
+              answers, and spotty cellular signal on delivery routes still caused lost progress.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">02 // SELF-SERVE STUDIO &amp; OFFLINE UX</span>
+            <h3>Visual Client Setup &amp; Automatic Photo Matching</h3>
+            <p>
+              I replaced manual coding with a split-screen Welcome Studio where consultants upload a logo,
+              pick colors, set login rules (like National ID + birthday for staff without work emails), and
+              preview the live survey immediately. A smart photo matcher automatically pairs folders of
+              messily named employee headshots to spreadsheets, while the survey app caches the directory
+              right in the browser and auto-retries saves whenever cell service returns.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">03 // PRAGMATIC AI ENGINEERING</span>
+            <h3>Using AI as an Audit Partner, Not an Autopilot</h3>
+            <p>
+              Instead of blindly prompting new screens, I used AI to forensically audit all ~5,300 lines
+              of old PHP, map out the lost database structure, stress-test architecture trade-offs, and
+              speed up boilerplate and automated tests. Human judgment stayed in charge of security rules,
+              real-world mobile network limits, and practical calls like dropping Twilio to talk directly to
+              Meta's WhatsApp API.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">04 // WHAT CAME OUT OF IT</span>
+            <h3>Minutes to Launch, Lighter Exports, Daily Visibility</h3>
+            <p>
+              Setting up a new enterprise rollout dropped from days of developer work to minutes in the
+              browser. Consultants now get an automated daily summary email showing response velocity and
+              any invalid WhatsApp numbers to follow up on, plus a sparse edge-list export that cuts
+              spreadsheet size by 99.875% at 4,000-employee scale.
+            </p>
+          </article>
+        </div>
+
+        <div class="nb-card jargon-cta-strip">
+          <div>
+            <strong>Want the full PostgreSQL schema, AI audit breakdown, and TypeScript code?</strong>
+            <p style="font-size: var(--text-sm); margin-top: 0.2rem;">
+              Flip Jargon ON for the 14-table Drizzle architecture, Vercel Workflow WhatsApp batching, and TypeScript snippets.
+            </p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" data-set-jargon="on" data-scroll-top>
+            Turn Jargon: ON →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-jargon-view="on" aria-label="v2 key architecture metrics">
+      <div class="container">
+        <div class="kpi-grid">
+          <article class="nb-card nb-card--amber kpi-card">
+            <span class="eyebrow">Relational Integrity</span>
+            <span class="kpi-value">14 Tables</span>
+            <p>Normalized Supabase PostgreSQL + Drizzle ORM schema with GIN-indexed <code>jsonb</code> and DB triggers.</p>
+          </article>
+
+          <article class="nb-card kpi-card">
+            <span class="eyebrow">Sparse Graph Export</span>
+            <span class="kpi-value">99.875%</span>
+            <p>Cell reduction via <em>O(5N)</em> edge-list CSV (64M dense cells → 80K edges at <em>N</em> = 4,000).</p>
+          </article>
+
+          <article class="nb-card kpi-card">
+            <span class="eyebrow">Client Onboarding</span>
+            <span class="kpi-value">Days → Mins</span>
+            <p>Dynamic <code>/c/[slug]</code> Welcome Studio + dual S3 photo ETL (embedded Excel &amp; ZIP matcher).</p>
+          </article>
+
+          <article class="nb-card kpi-card">
+            <span class="eyebrow">Test &amp; Type Safety</span>
+            <span class="kpi-value">Vitest + TS</span>
+            <p>Strict TypeScript, Zod validation, and unit suites for NFD search, E.164, CSV safety, and crypto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" data-jargon-view="on" aria-labelledby="architecture-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">01 // System Architecture</span>
+            <h2 id="architecture-heading">From Undocumented MongoDB to Normalized PostgreSQL &amp; Durable Workflows</h2>
+          </div>
+          <span class="nb-tag nb-tag--sky">Next.js 15 · React 19 · Vercel</span>
+        </div>
+
+        <div class="arch-diagram-frame" role="region" aria-label="JMF Survey v2 system architecture flow">
+          <div class="arch-flow">
+            <div class="arch-node">
+              <span class="eyebrow">Client &amp; Admin Tier</span>
+              <h3>Offline-First Browsers</h3>
+              <p>IndexedDB roster cache (<code>idb-keyval</code>), scoped drafts, auto-retry queue, plus split-screen Welcome Studio &amp; Recharts analytics.</p>
+            </div>
+
+            <div class="arch-arrow" aria-hidden="true">→</div>
+
+            <div class="arch-node arch-node--accent">
+              <span class="eyebrow">Vercel &amp; Auth Layer</span>
+              <h3>Next.js 15 + Durable Jobs</h3>
+              <p>Supabase SSR for consultants; stateless <code>jose</code> JWT + Upstash Redis for respondents; Vercel Workflow SDK &amp; Schedules.</p>
+            </div>
+
+            <div class="arch-arrow" aria-hidden="true">→</div>
+
+            <div class="arch-node">
+              <span class="eyebrow">Data &amp; Media Tier</span>
+              <h3>PostgreSQL + AWS S3</h3>
+              <p>14-table Supabase DB via Supavisor pooler + Drizzle ORM; S3 stores logos, 300×320 <code>sharp</code> headshots, and async <code>.xlsx</code> exports.</p>
+            </div>
+
+            <div class="arch-arrow" aria-hidden="true">→</div>
+
+            <div class="arch-node arch-node--sky">
+              <span class="eyebrow">Messaging &amp; Ops</span>
+              <h3>Meta Cloud API &amp; Resend</h3>
+              <p>Direct Meta WhatsApp v21.0 templates + HMAC-SHA256 delivery webhooks; Resend sends daily consultant digest summaries.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-grid-3">
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">01 // DATABASE INTEGRITY</span>
+            <h3>14-Table PostgreSQL + Drizzle ORM</h3>
+            <p>
+              Replaced per-tenant MongoDB collections (<code>{company}_*</code>) with normalized relational
+              tables paired with GIN-indexed <code>jsonb</code> for custom client attributes
+              (<code>sucursal</code>, <code>department</code>, <code>region</code>). Unique constraints and a
+              <code>BEFORE INSERT OR UPDATE</code> trigger (<code>prevent_invalid_nomination</code>) block
+              self-nomination and cross-tenant edges at the database layer. Drizzle eliminated Prisma's Rust
+              cold-start overhead on Vercel while keeping full SQL control for 500-row <code>ON CONFLICT DO UPDATE</code>
+              upserts.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">02 // ZERO-TRUST AUTH</span>
+            <h3>Dual-Boundary Auth &amp; Sanitized Bootstrap</h3>
+            <p>
+              Only internal JMF consultants hold Supabase Auth accounts (<code>middleware.ts</code> +
+              <code>requireAdmin()</code>). Respondents sign in via 128-bit Magic Links (<code>tokenHash</code>
+              lookup + AES-256-GCM recovery) or Upstash-rate-limited National ID + DOB checks with generic
+              error responses to prevent ID enumeration. Verified sessions get a stateless <code>HttpOnly</code>
+              <code>jose</code> HS256 JWT cookie so 4,000+ concurrent requests require zero session-store reads,
+              while <code>/api/survey/bootstrap</code> strips all tokens, phones, and DOBs.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">03 // STUDIO &amp; MEDIA ETL</span>
+            <h3>Dynamic <code>/c/[slug]</code> Studio &amp; Dual S3 Pipeline</h3>
+            <p>
+              Consultants no longer wait on custom PHP views. A split-screen <strong>Live Welcome Studio</strong>
+              persists logo (S3), accent color, copy, <code>auth_mode</code>, and <code>default_country_code</code>
+              (E.164 normalization via <code>libphonenumber-js</code> for <code>+504</code>/<code>+502</code>),
+              rendering <code>/c/[slug]</code> dynamically. A dual photo pipeline extracts embedded Excel
+              images via <code>exceljs</code> or matches messy folder/ZIP filenames via NFD normalization before
+              <code>sharp</code> compresses headshots to <code>300×320</code> JPEG on S3.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ai-workflow" data-jargon-view="on" aria-labelledby="ai-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">02 // Pragmatic AI Engineering</span>
+            <h2 id="ai-heading">Using AI to Accelerate &amp; Elevate Product Engineering</h2>
+          </div>
+          <span class="nb-tag nb-tag--amber">Human Judgment First</span>
+        </div>
+
+        <div class="case-grid-2">
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">01 // FORENSIC LEGACY AUDIT</span>
+            <h3>Reconstructing a Lost Database from ~5,300 Lines of PHP</h3>
+            <p>
+              Because the legacy MongoDB database was lost and undocumented, AI was used systematically to
+              audit every PHP controller, query, and HTML view—surfacing implicit collections, hidden field
+              shapes, and critical bugs that manual skimming would miss: a full-roster PII/token leak in
+              <code>/get_all_employees</code>, destructive Excel re-uploads resetting completion flags, and
+              missing server-side validation on pick counts and campaign expiration.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">02 // TRADE-OFF STRESS-TESTING</span>
+            <h3>Validating Scale &amp; Cost Decisions Before Writing Code</h3>
+            <p>
+              Used AI as an architectural sounding board to stress-test constraints at 4,000-user spikes:
+              benchmarking Drizzle ORM vs. Prisma serverless cold starts on Supavisor transaction pooling,
+              deciding when to keep dense <em>N × N</em> <code>.xlsx</code> generation in an async Vercel
+              Workflow vs. introducing an <em>O(5N)</em> sparse edge-list CSV (64M → 80K cells), and verifying
+              sliding-window rate limits with Upstash Redis.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">03 // VELOCITY &amp; COVERAGE</span>
+            <h3>Faster TypeScript, Drizzle &amp; Vitest Rigor</h3>
+            <p>
+              Once the 14-table PostgreSQL schema and API contracts were locked, AI accelerated scaffolding
+              across strict TypeScript route handlers, Zod schemas, Drizzle migrations, and a comprehensive
+              <strong>Vitest</strong> unit test suite—covering Unicode NFD search, ambiguous photo matching,
+              E.164 phone parsing, CSV formula-injection neutralization (<code>=</code>, <code>+</code>,
+              <code>-</code>, <code>@</code>), matrix export shaping, and AES-256-GCM token cryptography.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">04 // HUMAN OWNERSHIP</span>
+            <h3>Client Constraints &amp; Security Stayed Engineer-Owned</h3>
+            <p>
+              AI didn't make the product calls—real-world client constraints did. Knowing field staff answer on
+              spotty mobile networks drove the <code>idb-keyval</code> IndexedDB cache + <code>online</code>
+              auto-retry queue. Knowing early Twilio prototypes added SDK bloat and cost led directly to
+              migrating onto <strong>Meta's WhatsApp Cloud API v21.0</strong> with timing-safe webhook
+              signatures, and all security invariants were enforced directly in PostgreSQL and reviewed line by line.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="code-highlights" data-jargon-view="on" aria-labelledby="code-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">03 // Production Code Snippets</span>
+            <h2 id="code-heading">Concurrency Locks, NFD Matching &amp; Durable Dispatch</h2>
+          </div>
+        </div>
+
+        <div class="scale-list">
+          <article class="nb-card pillar-card">
+            <div class="collection-preview-meta">
+              <span class="pillar-index">01 // TRANSACTIONAL SUBMIT</span>
+              <span class="nb-tag nb-tag--sky">PostgreSQL FOR UPDATE</span>
+            </div>
+            <h3>Idempotent Submission &amp; Server-Side Integrity</h3>
+            <aside class="code-window" aria-label="Transactional survey submission with row-level lock">
+              <div class="code-window-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span class="window-dot window-dot--orange"></span>
+                  <span class="window-dot window-dot--amber"></span>
+                  <span class="window-dot window-dot--sky"></span>
+                </div>
+                <span>src/app/api/survey/submit/route.ts</span>
+              </div>
+              <pre class="code-block"><code><span class="keyword">const</span> result = <span class="keyword">await</span> db.<span class="function">transaction</span>(<span class="keyword">async</span> (tx) =&gt; {
+  <span class="keyword">const</span> [participant] = <span class="keyword">await</span> tx
+    .<span class="function">select</span>()
+    .<span class="function">from</span>(schema.participants)
+    .<span class="function">where</span>(<span class="function">eq</span>(schema.participants.id, session.participantId))
+    .<span class="function">for</span>(<span class="string">'update'</span>);
+
+  <span class="keyword">if</span> (!participant) {
+    <span class="keyword">return</span> { kind: <span class="string">'error'</span> <span class="keyword">as const</span>, status: <span class="number">404</span>, message: <span class="string">'Participante no encontrado.'</span> };
+  }
+
+  <span class="comment">// Idempotent completion check (prevents double-click 500s)</span>
+  <span class="keyword">if</span> (participant.status === <span class="string">'completed'</span>) {
+    <span class="keyword">return</span> { kind: <span class="string">'already_completed'</span> <span class="keyword">as const</span> };
+  }
+
+  <span class="keyword">const</span> [campaign] = <span class="keyword">await</span> tx
+    .<span class="function">select</span>()
+    .<span class="function">from</span>(schema.campaigns)
+    .<span class="function">where</span>(<span class="function">eq</span>(schema.campaigns.id, session.campaignId));
+
+  <span class="keyword">if</span> (!campaign || campaign.status !== <span class="string">'active'</span> || <span class="keyword">new</span> <span class="function">Date</span>() &gt; campaign.closesAt) {
+    <span class="keyword">return</span> { kind: <span class="string">'expired'</span> <span class="keyword">as const</span> };
+  }
+  <span class="comment">// ... validates exact cardinality, uniqueness, no self-nomination, and ranked weights</span>
+});</code></pre>
+            </aside>
+            <p>
+              <strong>Why it was written this way:</strong> Locking the participant row with <code>FOR UPDATE</code>
+              prevents race conditions when a respondent double-taps on a slow cellular connection or when the
+              offline retry queue replays a request that actually succeeded—returning <code>already_completed</code>
+              cleanly instead of throwing a 500 or corrupting weighted graph edges.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <div class="collection-preview-meta">
+              <span class="pillar-index">02 // NFD SEARCH &amp; PHOTO ETL</span>
+              <span class="nb-tag nb-tag--amber">Shared Deterministic Module</span>
+            </div>
+            <h3>Client-Offloaded Spanish Search &amp; Automated Photo Matching</h3>
+            <aside class="code-window" aria-label="Unicode NFD normalizer and photo filename matcher">
+              <div class="code-window-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span class="window-dot window-dot--orange"></span>
+                  <span class="window-dot window-dot--amber"></span>
+                  <span class="window-dot window-dot--sky"></span>
+                </div>
+                <span>src/lib/search.ts</span>
+              </div>
+              <pre class="code-block"><code><span class="keyword">export function</span> <span class="function">normalizeText</span>(value: <span class="keyword">string</span>): <span class="keyword">string</span> {
+  <span class="keyword">return</span> value
+    .<span class="function">normalize</span>(<span class="string">'NFD'</span>)
+    .<span class="function">replace</span>(<span class="string">/[\u0300-\u036f]/g</span>, <span class="string">''</span>)
+    .<span class="function">toLowerCase</span>()
+    .<span class="function">replace</span>(<span class="string">/[_-]+/g</span>, <span class="string">' '</span>)
+    .<span class="function">replace</span>(<span class="string">/\s+/g</span>, <span class="string">' '</span>)
+    .<span class="function">trim</span>();
+}
+
+<span class="comment">// Fallback inside matchPhotoFilesToEmployees() when filename omits middle names:</span>
+<span class="keyword">const</span> stemWords = normStem.<span class="function">split</span>(<span class="string">' '</span>).<span class="function">filter</span>(<span class="function">Boolean</span>);
+<span class="keyword">const</span> partialCandidates: <span class="keyword">string</span>[] = [];
+<span class="keyword">for</span> (<span class="keyword">const</span> [empKey, ids] <span class="keyword">of</span> index.<span class="function">entries</span>()) {
+  <span class="keyword">if</span> (stemWords.length &gt;= <span class="number">2</span> &amp;&amp; stemWords.<span class="function">every</span>((w) =&gt; empKey.<span class="function">includes</span>(w))) {
+    partialCandidates.<span class="function">push</span>(...ids);
+  }
+}</code></pre>
+            </aside>
+            <p>
+              <strong>Why it was written this way:</strong> Latin American rosters mix accented characters
+              (<code>José</code>, <code>María</code>, <code>Región</code>), underscores in photo filenames, and
+              compound names (<code>Juan Carlos Pérez López</code> vs. <code>Juan_Perez.jpg</code>). Normalizing
+              NFD diacritics and falling back to multi-word subset matching powers both zero-DB-query IndexedDB
+              browser search and chaotic client photo folders through one unit-tested module.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <div class="collection-preview-meta">
+              <span class="pillar-index">03 // META CLOUD API + WORKFLOW</span>
+              <span class="nb-tag nb-tag--sky">HMAC-SHA256 &amp; Durable Pacing</span>
+            </div>
+            <h3>Signed Meta WhatsApp Webhooks &amp; Throttled Batch Dispatch</h3>
+            <div class="case-grid-2">
+              <aside class="code-window" aria-label="Timing-safe Meta WhatsApp webhook signature verification">
+                <div class="code-window-bar">
+                  <div class="window-dots" aria-hidden="true">
+                    <span class="window-dot window-dot--orange"></span>
+                    <span class="window-dot window-dot--amber"></span>
+                    <span class="window-dot window-dot--sky"></span>
+                  </div>
+                  <span>src/lib/whatsapp.ts</span>
+                </div>
+                <pre class="code-block"><code><span class="keyword">export function</span> <span class="function">verifyMetaWebhookSignature</span>(
+  rawBody: <span class="keyword">string</span>,
+  signatureHeader: <span class="keyword">string</span> | <span class="keyword">null</span>,
+  appSecretOverride?: <span class="keyword">string</span>
+): <span class="keyword">boolean</span> {
+  <span class="keyword">const</span> appSecret = appSecretOverride ?? process.env.WHATSAPP_APP_SECRET;
+  <span class="keyword">if</span> (!appSecret || !signatureHeader) <span class="keyword">return false</span>;
+  <span class="keyword">if</span> (!signatureHeader.<span class="function">startsWith</span>(<span class="string">'sha256='</span>)) <span class="keyword">return false</span>;
+
+  <span class="keyword">const</span> providedHex = signatureHeader.<span class="function">slice</span>(<span class="number">7</span>).<span class="function">trim</span>().<span class="function">toLowerCase</span>();
+  <span class="keyword">if</span> (!<span class="string">/^[0-9a-f]{64}$/</span>.<span class="function">test</span>(providedHex)) <span class="keyword">return false</span>;
+
+  <span class="keyword">const</span> expectedHex = crypto
+    .<span class="function">createHmac</span>(<span class="string">'sha256'</span>, appSecret)
+    .<span class="function">update</span>(rawBody, <span class="string">'utf8'</span>)
+    .<span class="function">digest</span>(<span class="string">'hex'</span>);
+
+  <span class="keyword">const</span> providedBuf = Buffer.<span class="function">from</span>(providedHex, <span class="string">'hex'</span>);
+  <span class="keyword">const</span> expectedBuf = Buffer.<span class="function">from</span>(expectedHex, <span class="string">'hex'</span>);
+  <span class="keyword">if</span> (providedBuf.length !== expectedBuf.length) <span class="keyword">return false</span>;
+
+  <span class="keyword">return</span> crypto.<span class="function">timingSafeEqual</span>(providedBuf, expectedBuf);
+}</code></pre>
+              </aside>
+
+              <aside class="code-window" aria-label="Vercel Workflow SDK throttled WhatsApp batch dispatch">
+                <div class="code-window-bar">
+                  <div class="window-dots" aria-hidden="true">
+                    <span class="window-dot window-dot--orange"></span>
+                    <span class="window-dot window-dot--amber"></span>
+                    <span class="window-dot window-dot--sky"></span>
+                  </div>
+                  <span>src/workflows/jobs.ts</span>
+                </div>
+                <pre class="code-block"><code><span class="keyword">export async function</span> <span class="function">whatsappDispatchWorkflow</span>(input: {
+  messageIds: <span class="keyword">string</span>[];
+  messageType: <span class="string">'invitation'</span> | <span class="string">'reminder'</span>;
+}) {
+  <span class="string">"use workflow"</span>;
+  <span class="keyword">const</span> chunkSize = <span class="number">25</span>;
+  <span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; input.messageIds.length; i += chunkSize) {
+    <span class="keyword">const</span> slice = input.messageIds.<span class="function">slice</span>(i, i + chunkSize);
+    <span class="keyword">const</span> rows = <span class="keyword">await</span> <span class="function">fetchWhatsappBatch</span>(slice);
+
+    <span class="keyword">for</span> (<span class="keyword">const</span> row <span class="keyword">of</span> rows) {
+      <span class="keyword">await</span> <span class="function">dispatchSingleWhatsapp</span>(row, input.messageType);
+    }
+
+    <span class="keyword">if</span> (i + chunkSize &lt; input.messageIds.length) {
+      <span class="keyword">await</span> <span class="function">sleep</span>(<span class="string">'1s'</span>);
+    }
+  }
+  <span class="keyword">return</span> { dispatched: input.messageIds.length };
+}</code></pre>
+              </aside>
+            </div>
+            <p>
+              <strong>Why it was written this way:</strong> Sending 4,000 WhatsApp templates inside a single HTTP
+              route would time out serverless functions and hit Meta rate limits. Separating durable orchestration
+              (<code>"use workflow"</code>) from Node.js API steps makes blasts crash-safe and auditable, while
+              <code>crypto.timingSafeEqual</code> verifies delivery callbacks (<code>sent</code>, <code>delivered</code>,
+              <code>read</code>, <code>failed</code>) and feeds a one-click Failed/Invalid Numbers CSV + daily
+              <strong>Resend</strong> consultant digest.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="challenges-heading" data-jargon-view="on" aria-labelledby="challenges-title">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <span class="eyebrow">04 // v1 vs v2 Comparison</span>
+            <h2 id="challenges-title">Legacy Root Causes &amp; v2 Engineering Solutions</h2>
+          </div>
+        </div>
+
+        <div class="case-table-wrap">
+          <table class="case-table">
+            <thead>
+              <tr>
+                <th>Challenge</th>
+                <th>Root Cause in Legacy v1 (PHP / MongoDB)</th>
+                <th>Engineering Solution in v2 (Next.js / PostgreSQL)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Lost MongoDB &amp; Implicit Schema</strong></td>
+                <td>Production DB was lost; implicit <code>{company}_*</code> collections had no schema definitions or migrations.</td>
+                <td>Forensically audited all PHP code to reconstruct 14 normalized PostgreSQL tables + GIN-indexed <code>jsonb</code> via Drizzle migrations.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Developer-Blocked Onboarding</strong></td>
+                <td>Each new client required hand-coding <code>welcome{Company}.php</code>, custom login forms, and redeploying containers.</td>
+                <td>Built split-screen <strong>Live Welcome Studio</strong> storing branding, copy, <code>auth_mode</code>, and country code in DB to render <code>/c/[slug]</code> dynamically.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Broken Re-Uploads &amp; Leaked PII</strong></td>
+                <td>Excel re-uploads wiped completed survey flags and rotated tokens; <code>/get_all_employees</code> exposed coworker login tokens to browsers.</td>
+                <td>Non-destructive 500-row <code>ON CONFLICT DO UPDATE</code> upserts preserve progress; <code>/api/survey/bootstrap</code> returns a sanitized projection (zero tokens/phones/DOBs).</td>
+              </tr>
+              <tr>
+                <td><strong>4. Flaky Mobile Connections</strong></td>
+                <td><code>sessionStorage</code> lost active question index on reload and failed silently on cellular drops.</td>
+                <td>Cached rosters in IndexedDB (<code>idb-keyval</code>), synced scoped <code>localStorage</code> + debounced <code>PATCH /api/survey/draft</code>, and added auto-retry on <code>online</code> events.</td>
+              </tr>
+              <tr>
+                <td><strong>5. <em>O(N²)</em> Timeouts &amp; CSV Safety</strong></td>
+                <td>Building 16M-cell <code>.xlsx</code> matrices timed out HTTP requests; open-ended prompts output zero matrices; unescaped CSVs risked formula injection.</td>
+                <td>Moved large <code>matrix_xlsx</code> jobs to Vercel Workflow + S3 presigned URLs, added <em>O(5N)</em> sparse edge-list CSV (-99.875% cells), and neutralized <code>=,+,-,@</code> prefixes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="case-grid-3" style="margin-top: var(--space-6);">
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">LESSON 01 // SCHEMA</span>
+            <h3>Make Invalid States Unrepresentable</h3>
+            <p>
+              App-level validation alone breaks under concurrency. Combining Drizzle <code>FOR UPDATE</code>
+              transactions with PostgreSQL unique constraints and triggers enforces graph integrity at rest.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">LESSON 02 // OFFLINE-FIRST</span>
+            <h3>Resilience Matters in Enterprise Apps</h3>
+            <p>
+              Caching directories in IndexedDB and decoupling draft persistence from final atomic submission
+              turns spotty logistics-route coverage into a seamless background retry.
+            </p>
+          </article>
+
+          <article class="nb-card pillar-card">
+            <span class="pillar-index">LESSON 03 // DURABLE JOBS</span>
+            <h3>Separate Workflows from HTTP Routes</h3>
+            <p>
+              Offloading throttled WhatsApp blasts and multi-megabyte Excel matrix generation to Vercel
+              Workflow SDK keeps respondent and admin endpoints fast under launch spikes.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Case study navigation">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <span class="eyebrow">Continue Exploring</span>
+            <h2>Try the Chapter 1 interactive mini-app or check out my other builds</h2>
+            <p style="margin-top: 0.75rem;">
+              Head back to Chapter 1 to test the live peer-disambiguation grid, explore BeeNight and MLPP,
+              or view my updated resume.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-surface" href="./jmf-survey.html#jmf-mini-app">← Chapter 1: v1 + Mini-App</a>
+            <a class="btn btn-surface" href="./beenight.html">BeeNight (TS) Case Study →</a>
+            <a class="btn btn-surface" href="./mlpp-glossary.html">MLPP Case Study →</a>
+            <a class="btn btn-surface" href="./about.html">About &amp; Resume</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <app-footer></app-footer>
+</body>
+</html>

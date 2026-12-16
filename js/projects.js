@@ -53,6 +53,12 @@ document.addEventListener('DOMContentLoaded', () => {
           ? `<a class="btn btn-sm btn-primary" href="${escapeHtml(project.case_study_url)}">${caseStudyLabel}</a>`
           : '';
 
+        const v2CaseStudyBtn = project.v2_case_study_url
+          ? `<a class="btn btn-sm btn-secondary" href="${escapeHtml(project.v2_case_study_url)}">${escapeHtml(
+              project.v2_case_study_label || 'Chapter 2: v2 →'
+            )}</a>`
+          : '';
+
         const repoButton = project.repo_url
           ? `<a class="btn btn-sm btn-surface" href="${escapeHtml(project.repo_url)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
           : project.repo_label
@@ -91,6 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
               <div class="project-card-actions">
                 ${caseStudyPageBtn}
+                ${v2CaseStudyBtn}
                 <button
                   type="button"
                   class="btn btn-sm ${project.case_study_url ? 'btn-surface' : 'btn-primary'}"
@@ -120,6 +127,12 @@ document.addEventListener('DOMContentLoaded', () => {
       ? `<a class="btn btn-sm btn-primary" href="${escapeHtml(project.case_study_url)}">${
           project.has_interactive_demo ? 'Open Case Study + Mini-App →' : 'Open Full Case Study →'
         }</a>`
+      : '';
+
+    const v2StudyLink = project.v2_case_study_url
+      ? `<a class="btn btn-sm btn-secondary" href="${escapeHtml(project.v2_case_study_url)}">${escapeHtml(
+          project.v2_case_study_label || 'Chapter 2: v2 Refactor →'
+        )}</a>`
       : '';
 
     const repoLink = project.repo_url
@@ -159,6 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="project-card-actions" style="padding-top: 1rem;">
         ${fullStudyLink}
+        ${v2StudyLink}
         ${liveLink}
         ${repoLink}
       </div>

@@ -7,6 +7,7 @@
   const STORAGE_KEY = 'jafc-jargon';
   const TECH_HASHES = new Set([
     '#architecture',
+    '#ai-workflow',
     '#code-highlights',
     '#scale',
     '#scale-heading',

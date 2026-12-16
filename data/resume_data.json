@@ -35,45 +35,54 @@
       "slug": "Technical",
       "filename": "Jorge_Flores_Resume_Technical.pdf",
       "label": "Technical",
-      "picker_note": "Highlights full-stack engineering, PHP/MongoDB scale, Drupal tooling, and TypeScript systems.",
+      "picker_note": "Highlights full-stack engineering, Next.js/Supabase v2 refactor, PHP/MongoDB scale, Drupal tooling, and TypeScript systems.",
       "subtitle": "Full-Stack & Frontend Software Engineer",
-      "summary": "I'm a B.A.S. Software Engineering student (Summer 2027) with full-time production experience scaling PHP, MongoDB, JavaScript, and SQL apps for ~4,000 concurrent users. Right now, I'm building public interactive tools and data-integrity pipelines as a Web Development Intern at MLPP.",
+      "summary": "B.A.S. Software Engineering student (Summer 2027) with full-time production experience scaling PHP, MongoDB, TypeScript, and PostgreSQL platforms to ~4,000 concurrent users. Currently preparing a Jan 2027 JMF Survey v2 enterprise rollout after completing a Fall 2026 Web Dev Internship at MLPP.",
       "section_order": ["summary", "skills", "experience", "projects", "education"],
       "skills": [
         {
           "category": "Languages",
-          "items": "TypeScript, JavaScript (ES6+), PHP 8, Python, SQL, HTML5, CSS3"
+          "items": "TypeScript, JavaScript (ES6+), PHP 8, Python, SQL (PostgreSQL), HTML5, CSS3"
         },
         {
           "category": "Frameworks & Data",
-          "items": "React, Node.js, Socket.IO, Express, Drupal (Views, VBO, Entity Reference), MongoDB, SQLite (WAL)"
+          "items": "Next.js 15, React 18/19, Supabase, Drizzle ORM, Node.js, Socket.IO, Drupal (Views/VBO), MongoDB, SQLite"
         },
         {
           "category": "Tools & Practices",
-          "items": "Docker, AWS S3, Git, Vite, REST APIs, Schema Normalization, Backend Data Auditing, Bilingual (English & Spanish)"
+          "items": "Vercel Workflow, Docker, AWS S3, Vitest, Git, Schema Normalization, Data Auditing, Bilingual (English & Spanish)"
         }
       ],
       "experience": [
+        {
+          "organization": "JMF Asesores",
+          "role": "Full-Stack Engineer & Technical Architect (Contract)",
+          "location": "Remote",
+          "dates": "Jan 2027",
+          "bullets": [
+            "Rebuilt JMF Survey v2 from PHP/MongoDB into TypeScript, React 19, Next.js 15, Supabase PostgreSQL + Drizzle ORM, and Vercel for a Central American enterprise logistics rollout—cutting client onboarding from days to minutes via a live /c/[slug] studio.",
+            "Forensically audited ~5,300 lines of legacy PHP with AI-assisted analysis to reconstruct a 14-table relational schema, fix PII leaks, enforce PostgreSQL FOR UPDATE + self-nomination triggers, and add Vitest coverage.",
+            "Shipped offline IndexedDB roster caching, S3 Sharp headshot matching, Vercel Workflow + direct Meta WhatsApp v21.0 batching, daily Resend digests, and O(5N) sparse edge-list CSVs (99.875% cell reduction)."
+          ]
+        },
         {
           "organization": "Mayan Language Preservation Project (MLPP)",
           "role": "Web Development Intern",
           "location": "mayanlanguages.wiki",
           "dates": "Fall 2026 (Sep - Dec)",
           "bullets": [
-            "Replaced an employee-only prototype with a public interactive anatomical model (/anatomical-model). Linked 29+ body parts to canonical Word nodes using field_word Entity References, SVG hotspots, and dual-language HTML5 audio cards.",
-            "Built aggregated Drupal Views dashboards (/word-statistics) tracking 2,000+ glossary entries across 13+ languages with COUNT(DISTINCT nid) benchmarked against the English corpus.",
-            "Caught inflated translation counts caused by invisible CKEditor tags and inherited English .mp3 files. Shipped /word-statistics/audit with hook_entity_presave sanitization and Views Bulk Operations (VBO) cleanup."
+            "Shipped a public interactive anatomical model (/anatomical-model) linking 29+ body parts to canonical Word nodes via Entity References, SVG hotspots, and dual-language HTML5 audio.",
+            "Built Drupal Views analytics (/word-statistics) across 2,000+ glossary entries and 13+ languages, plus /word-statistics/audit with hook_entity_presave sanitization and VBO cleanup."
           ]
         },
         {
           "organization": "JMF Asesores",
           "role": "Lead Full-Stack Programmer & Contract Developer",
           "location": "Guatemala City / Remote",
-          "dates": "Jan 2023 - Present",
+          "dates": "Jan 2023 - Dec 2026",
           "bullets": [
-            "Built a custom PHP 8.1 MVC backend and multi-tenant MongoDB database for weighted peer-nomination surveys. Increased data collection efficiency by 300% and scaled to ~4,000 concurrent users.",
-            "Cut database work down to ~3 round trips per completed survey using browser-side roster caching and AWS S3 headshots. Shipped N×N sociometric matrix exports for 15+ clients (-30% analysis time).",
-            "Handle ongoing platform stability, survey launch prep, and matrix export tuning for client waves."
+            "Built a custom PHP 8.1 MVC and multi-tenant MongoDB survey platform scaling to ~4,000 concurrent users (+300% collection efficiency) in ~3 DB round trips via browser caching and AWS S3 headshots.",
+            "Delivered weighted N×N sociometric matrix exports for 15+ clients (-30% analysis time) and maintained wave stability through 2026."
           ]
         },
         {
@@ -82,7 +91,7 @@
           "location": "Guatemala City",
           "dates": "2021 - 2023",
           "bullets": [
-            "Led the company WordPress redesign by writing a custom responsive template from scratch in HTML5, CSS3, and PHP, improving mobile layouts and text readability."
+            "Led the company WordPress redesign with a custom responsive HTML5, CSS3, and PHP template improving mobile usability."
           ]
         },
         {
@@ -91,7 +100,7 @@
           "location": "Guatemala City",
           "dates": "2019 - 2020",
           "bullets": [
-            "Wrote Python, SQL, and Excel scripts to automate weekly inventory checks, lifting reconciliation productivity by 25% and cutting SKU mismatches."
+            "Automated weekly inventory checks with Python, SQL, and Excel scripts (+25% reconciliation productivity, fewer SKU mismatches)."
           ]
         }
       ],
@@ -174,9 +183,9 @@
           "organization": "JMF Asesores",
           "role": "Full-Stack Developer & Client Support",
           "location": "Guatemala City / Remote",
-          "dates": "2021 - Present",
+          "dates": "2021 - Jan 2027",
           "bullets": [
-            "Partnered with 15+ client organizations to run company-wide peer surveys (up to ~4,000 concurrent users) and deliver clear reporting exports."
+            "Partnered with 15+ client organizations to run company-wide peer surveys (~4,000 concurrent users), and built a self-serve onboarding studio, automated WhatsApp invites, and daily consultant digests for a Jan 2027 enterprise logistics rollout."
           ]
         },
         {
@@ -213,15 +222,15 @@
       "skills": [
         {
           "category": "Frontend & Craft",
-          "items": "TypeScript, React 18/19, Vanilla ES6+ JS, HTML5, CSS3/SCSS, Tailwind CSS, Design Systems, WCAG Accessibility"
+          "items": "TypeScript, Next.js 15, React 18/19, Vanilla ES6+ JS, HTML5, CSS3/SCSS, Tailwind CSS, Design Systems, WCAG Accessibility"
         },
         {
           "category": "Interactive Web APIs",
-          "items": "Web Audio API, SVG Hotspots, BroadcastChannel, IndexedDB, TouchEvent API, Leaflet Maps, Web Components"
+          "items": "Web Audio API, SVG Hotspots, BroadcastChannel, IndexedDB (idb-keyval), TouchEvent API, Leaflet Maps, Web Components"
         },
         {
           "category": "Backend & Support",
-          "items": "Node.js, Socket.IO, PHP 8, Drupal, SQLite, MongoDB, Bilingual (English & Spanish)"
+          "items": "Node.js, Socket.IO, Supabase PostgreSQL, Drizzle ORM, PHP 8, Drupal, SQLite, MongoDB, Bilingual (English & Spanish)"
         }
       ],
       "projects": [
@@ -276,9 +285,9 @@
           "organization": "JMF Asesores",
           "role": "Lead Full-Stack & Front-End Developer",
           "location": "Guatemala City / Remote",
-          "dates": "2021 - Present",
+          "dates": "2021 - Jan 2027",
           "bullets": [
-            "Designed a custom responsive WordPress template in HTML5/CSS3/PHP and shipped a browser-cached peer-nomination UI scaling to ~4,000 concurrent users."
+            "Rebuilt the ~4,000-user survey platform from PHP/MongoDB into Next.js 15, React 19, TypeScript, and Supabase PostgreSQL for a Jan 2027 rollout—shipping a split-screen Welcome Studio (/c/[slug]), offline IndexedDB caching, and a custom WordPress redesign."
           ]
         }
       ]
